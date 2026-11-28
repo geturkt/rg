@@ -32,8 +32,9 @@ h1{font-size:22px;margin:0}
 @media(max-width:1020px){.microgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.microgrid{grid-template-columns:1fr}}
 .mic{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
-.mic .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700}
-.mic .mv{font-size:13.5px;font-weight:700;margin-top:2px}
+.mic .mh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12px;font-weight:700}
+.mic .mh .tpct{font-size:11px;font-weight:600;color:var(--accent);background:#fdf1e3;border:1px solid #f4d8b5;border-radius:6px;padding:1px 5px;white-space:nowrap}
+.mic .mv{font-size:13.5px;font-weight:700;margin-top:3px}
 .mic .ms{font-size:11px;color:var(--muted)}
 .mbar{height:6px;border-radius:5px;background:#efe9dd;overflow:hidden;margin-top:5px}
 .mbar i{display:block;height:100%;background:var(--accent2);transition:.2s}
@@ -189,7 +190,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v2.1</strong><span>Updated 2026-11-27</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v2.2</strong><span>Updated 2026-11-28</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -265,9 +266,9 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 </div>
 
 <details style="margin-top:12px">
-<summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — Today vs. Trailing 30-day average <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented)</span></summary>
+<summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — Today's intake % (top right) vs. Trailing 30-day average (bar) <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented)</span></summary>
 <div class="microgrid" id="microGrid"></div>
-<div class="note" style="margin-top:8px">Values reflect bioavailable food intake per 100 g net edible portion (USDA FoodData Central). Trailing 30-day average blends completed days in your 30-day log with today's active intake.</div>
+<div class="note" style="margin-top:8px">Values reflect bioavailable food intake per 100 g net edible portion (USDA FoodData Central). Top-right percentage badges show <strong>today's daily intake</strong> as a share of the daily target; the bottom progress bar tracks your <strong>30-day trailing average</strong> (blending completed days in your 30-day log with today's active intake).</div>
 </details>
 </div>
 
@@ -505,13 +506,6 @@ otherfish:'<path d="M7 24c9-10 23-10 29 0-6 10-20 10-29 0z" fill="#c8d8e4"/><pat
 const svg=(k,s)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 44 44">'+(ICON[k]||'')+'</svg>';
 
 /* ---------- food database, per 100 g net edible portion ---------- */
-/* Audited against USDA FoodData Central (edible portion without peels, shells, pits, or bones).
-   Meats & fish are standardized to raw net weight (except shrimp: cooked, peeled).
-   Eggs use USDA peeled net edible weights: Large = 50 g, Medium = 44 g.
-   Fried eggs include +2.5 g butter per egg:
-   - Fried Large (50g egg + 2.5g butter = 52.5g): 95.4 kcal, 0.55g C, 6.32g P, 7.33g F, 0.76g PUFA -> per 100g: 181.8 kcal, 1.05 C, 12.04 P, 13.96 F, 1.44 PUFA
-   - Fried Medium (44g egg + 2.5g butter = 46.5g): 86.1 kcal, 0.49g C, 5.57g P, 6.69g F, 0.67g PUFA -> per 100g: 185.2 kcal, 1.05 C, 11.97 P, 14.39 F, 1.45 PUFA
-*/
 const FOODS=[
 {id:'oj',n:'Orange juice',cat:'drink',ic:'juice',kcal:45,c:10.4,p:0.7,f:0.2,pufa:0.04,std:250,step:25,ex:[]},
 {id:'pomj',n:'Pomegranate juice',cat:'drink',ic:'pom',kcal:54,c:13.1,p:0.2,f:0.3,pufa:0.05,std:200,step:25,ex:[]},
@@ -1599,19 +1593,23 @@ $('pufatrack').firstElementChild.style.width='0%';
 $('pufastatus').innerHTML='PUFA so far: <strong>'+round(t.pufa,2)+' g</strong> — complete Row 1 for a ceiling.';
 $('remain').textContent='';}
 
-/* Render Row 2 Micronutrients Grid */
+/* Render Row 2 Micronutrients Grid:
+   - Top-right badge: Today's daily intake % of target
+   - Bottom progress bar: 30-day trailing average % of target */
 const isFem=S.gender==='female';
 $('microGrid').innerHTML=MICRO_DEFS.map(m=>{
 const rda=(isFem&&m.rdaF)?m.rdaF:m.rda;
 const cur=mToday[m.k]||0;
 const avg=avg30.days?(avg30.micros[m.k]||0):0;
-const pct=rda>0?Math.min(100,cur/rda*100):0;
-const barCls=cur<rda*0.5?' low':(m.k==='na'&&cur>2300?' high':'');
+const todayPct=rda>0?round(cur/rda*100):0;
+const avgPct=rda>0?round(avg/rda*100):0;
+const barWidth=rda>0?Math.min(100,avg/rda*100):0;
+const barCls=avg<rda*0.5?' low':(m.k==='na'&&avg>2300?' high':'');
 return '<div class="mic">'+
-'<div class="mh"><span>'+m.n+'</span><span class="hint">'+round(cur/rda*100)+'%</span></div>'+
-'<div class="mv">'+round(cur,m.d)+' <span class="ms">/ '+rda+' '+m.u+'</span></div>'+
-'<div class="ms">30d avg: <strong>'+round(avg,m.d)+' '+m.u+'</strong></div>'+
-'<div class="mbar'+barCls+'"><i style="width:'+pct+'%"></i></div>'+
+'<div class="mh"><span>'+m.n+'</span><span class="tpct" title="Today\'s daily intake percentage of daily target">Today: '+todayPct+'%</span></div>'+
+'<div class="mv">'+round(cur,m.d)+' <span class="ms">/ '+rda+' '+m.u+' today</span></div>'+
+'<div class="ms">30d trailing avg: <strong>'+round(avg,m.d)+' '+m.u+'</strong> ('+avgPct+'%)</div>'+
+'<div class="mbar'+barCls+'" title="30-day trailing average: '+avgPct+'% of daily target"><i style="width:'+barWidth+'%"></i></div>'+
 '</div>';}).join('');
 
 autosave();}
