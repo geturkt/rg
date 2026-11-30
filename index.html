@@ -94,8 +94,16 @@ input:focus,select:focus{outline:2px solid #f0c48a;border-color:var(--accent)}
 .food.off{opacity:.32;pointer-events:none;filter:grayscale(1)}
 .flag{font-size:9px;font-weight:700;color:#9a5a12;background:#fbe6cd;border-radius:6px;padding:1px 4px}
 .food .flag{position:absolute;top:3px;left:4px}
+.food .flag.cust,.dchip .flag.cust{background:#e4f2ed;color:var(--accent2)}
+.dchip .flag{position:absolute;top:3px;left:4px}
 .qadd{position:absolute;top:2px;right:3px;width:22px;height:22px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--accent2);font-size:15px;line-height:1;cursor:pointer;padding:0;font-weight:700}
 .qadd:hover{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.qedit{position:absolute;top:26px;right:3px;width:22px;height:20px;border-radius:6px;border:1px solid var(--line);background:#fffdf9;color:var(--muted);font-size:11px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.qedit:hover{border-color:var(--accent);color:var(--accent);background:#fdf1e3}
+.cathead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.cathead h3{margin:0;font-size:14.5px}
+.additembtn{border:1px solid var(--line);background:#fff;color:var(--accent2);border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.additembtn:hover{border-color:var(--accent2);background:#eef7f3}
 .meals{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
 .meal{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;position:relative;transition:.12s}
 .meal:hover{border-color:var(--accent2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -190,7 +198,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v2.2</strong><span>Updated 2026-11-28</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v2.3</strong><span>Updated 2026-11-30</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -292,11 +300,12 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <section class="row">
 <details class="rowdet" id="row4Det" open>
 <summary class="rowhead"><span class="step">4. Custom Food Library <span class="arr">▸</span></span>
-<span class="hint">Tap a card to select · tap <strong>+</strong> to add that food on its own · drinks live in Section 5</span></summary>
+<span class="hint">Tap a card to select · <strong>+</strong> to add · <strong>✎</strong> to edit defaults · <strong>+ New</strong> to create custom items</span></summary>
 <div class="grid g3" id="library"></div>
 <div class="actions">
 <button class="btn green" id="addSel" disabled>Add Selected</button>
 <button class="btn" id="gen" disabled>Generate recipe from selected</button>
+<button class="btn ghost sm" id="newCustomFoodBtn">+ Add custom food</button>
 <button class="btn ghost sm" id="auto">Auto-pick a balanced set</button>
 <button class="btn ghost sm" id="clearSel">Clear selection</button>
 <span class="hint" id="selcount">0 items selected</span>
@@ -310,10 +319,10 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <section class="row">
 <details class="rowdet" id="row5Det" open>
 <summary class="rowhead"><span class="step teal">5. Drinks &amp; smoothie builder <span class="arr">▸</span></span>
-<span class="hint">Pick any drink as the base, then dial in the add-ins · <strong>+</strong> adds a drink plain</span></summary>
+<span class="hint">Pick any drink as the base, then dial in the add-ins · <strong>+</strong> adds plain · <strong>✎</strong> edits defaults</span></summary>
 <div class="drinkbar">
-<h3>Drinks / smoothies</h3>
-<div class="cap hint">Juices, milks and coffee varieties. Tap to select for the generator, or <strong>+</strong> to log one on its own.</div>
+<div class="cathead"><h3>Drinks / smoothies</h3><button type="button" class="additembtn" id="newCustomDrinkBtn">+ Add custom drink</button></div>
+<div class="cap hint">Juices, milks and coffee varieties. Tap to select for the generator, <strong>+</strong> to log plain, or <strong>✎</strong> to edit kcal &amp; macros.</div>
 <div class="dgrid" id="drinkGrid"></div>
 </div>
 <div class="grid g3">
@@ -426,6 +435,75 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <button class="btn ghost sm" id="eReset">Reset to default</button>
 <button class="btn ghost sm" id="eCancel">Cancel</button>
 <button class="btn green sm" id="eSave">Save changes</button>
+</div>
+</div>
+</div>
+
+<!-- LIBRARY ITEM DEFAULTS & CUSTOM ITEM MODAL -->
+<div class="mask" id="libMask">
+<div class="modal">
+<h3 id="lTitle">Edit Default Food Values</h3>
+<div class="sub2" id="lSub">Edit per-100 g defaults. Changes persist across reloads.</div>
+<div class="editgrid">
+<div>
+<label class="f" for="lName">Item Name</label>
+<input id="lName" type="text" placeholder="e.g. Raw honey">
+</div>
+<div>
+<label class="f" for="lCat">Category</label>
+<select id="lCat">
+<option value="carb">Carbohydrates</option>
+<option value="prot">Proteins</option>
+<option value="other">Other optional essentials</option>
+<option value="drink">Drinks / smoothies</option>
+</select>
+</div>
+</div>
+<div class="editgrid">
+<div>
+<label class="f" for="lStd">Standard portion (g)</label>
+<input id="lStd" type="number" min="1" max="2000" step="1">
+</div>
+<div>
+<label class="f" for="lKcal">Energy (kcal / 100 g)</label>
+<input id="lKcal" type="number" min="0" max="1000" step="0.1">
+</div>
+</div>
+<div class="editgrid" style="grid-template-columns:repeat(3,1fr)">
+<div>
+<label class="f" for="lCarb">Carbs (g / 100 g)</label>
+<input id="lCarb" type="number" min="0" max="100" step="0.1">
+</div>
+<div>
+<label class="f" for="lProt">Protein (g / 100 g)</label>
+<input id="lProt" type="number" min="0" max="100" step="0.1">
+</div>
+<div>
+<label class="f" for="lFat">Fat (g / 100 g)</label>
+<input id="lFat" type="number" min="0" max="100" step="0.1">
+</div>
+</div>
+<div style="margin-bottom:10px">
+<label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+<input type="checkbox" id="lAutoKcal" style="width:15px;height:15px;accent-color:var(--accent)">
+Auto-calculate kcal from macros (4 × C + 4 × P + 9 × F)
+</label>
+</div>
+<div id="lExclWrap" style="margin-bottom:12px">
+<label class="f">Exclusions / tags (optional)</label>
+<div class="chips" id="lExcl">
+<span class="chip" data-lx="dairy">Dairy</span><span class="chip" data-lx="egg">Eggs</span>
+<span class="chip" data-lx="shellfish">Shellfish</span><span class="chip" data-lx="beef">Beef/lamb</span>
+<span class="chip" data-lx="fish">Fish</span><span class="chip" data-lx="gluten">Gluten</span>
+<span class="chip" data-lx="caffeine">Caffeine</span>
+</div>
+</div>
+<div class="editbox" id="lPreview"></div>
+<div class="mact">
+<button class="btn ghost sm" id="lDelete" style="color:var(--warn);border-color:#f0c4b8;margin-right:auto">Delete item</button>
+<button class="btn ghost sm" id="lReset" style="margin-right:auto">Reset to built-in default</button>
+<button class="btn ghost sm" id="lCancel">Cancel</button>
+<button class="btn green sm" id="lSave">Save</button>
 </div>
 </div>
 </div>
@@ -581,6 +659,88 @@ const FMAP={};FOODS.forEach(f=>FMAP[f.id]=f);
 // Backward compatibility aliases
 FMAP.egg_l=FMAP.egglarge;
 FMAP.egg_m=FMAP.eggmedium;
+
+/* Snapshot original built-in defaults so they can be restored anytime */
+const BASE_FOODS={};
+FOODS.forEach(f=>{
+BASE_FOODS[f.id]={n:f.n,cat:f.cat,kcal:f.kcal,c:f.c,p:f.p,f:f.f,std:f.std,ex:[...(f.ex||[])]};
+});
+const LIB_STORE_KEY='peatPlannerLibrary_v1';
+let foodOverrides={}; // { [id]: { n, cat, kcal, c, p, f, std, ex } }
+let customFoods=[];   // [ { id, n, cat, ic, kcal, c, p, f, pufa, std, step, milky, ex, custom:true } ]
+
+function loadLibraryStorage(){
+try{
+const ls=window.localStorage;
+if(!ls)return;
+const raw=JSON.parse(ls.getItem(LIB_STORE_KEY)||'null');
+if(raw&&typeof raw==='object'){
+foodOverrides=raw.overrides&&typeof raw.overrides==='object'?raw.overrides:{};
+customFoods=Array.isArray(raw.custom)?raw.custom:[];
+}
+}catch(e){}
+applyLibraryState();
+}
+
+function saveLibraryStorage(){
+try{
+const ls=window.localStorage;
+if(!ls)return;
+ls.setItem(LIB_STORE_KEY,JSON.stringify({overrides:foodOverrides,custom:customFoods}));
+}catch(e){}
+}
+
+function applyLibraryState(){
+// 1. Remove any previously injected custom foods from FOODS & FMAP
+for(let i=FOODS.length-1;i>=0;i--){
+if(FOODS[i].custom){
+delete FMAP[FOODS[i].id];
+FOODS.splice(i,1);
+}
+}
+// 2. Restore built-in foods to BASE_FOODS, then apply foodOverrides
+FOODS.forEach(f=>{
+const base=BASE_FOODS[f.id];
+if(!base)return;
+f.n=base.n;f.cat=base.cat;f.kcal=base.kcal;f.c=base.c;f.p=base.p;f.f=base.f;f.std=base.std;f.ex=[...base.ex];
+delete f.editedDefault;
+const ov=foodOverrides[f.id];
+if(ov){
+if(typeof ov.n==='string'&&ov.n.trim())f.n=ov.n.trim();
+if(ov.cat)f.cat=ov.cat;
+if(typeof ov.kcal==='number')f.kcal=ov.kcal;
+if(typeof ov.c==='number')f.c=ov.c;
+if(typeof ov.p==='number')f.p=ov.p;
+if(typeof ov.f==='number')f.f=ov.f;
+if(typeof ov.std==='number'&&ov.std>0)f.std=ov.std;
+if(Array.isArray(ov.ex))f.ex=[...ov.ex];
+f.editedDefault=true;
+}
+});
+// 3. Re-append customFoods
+const catIcons={carb:'potato',prot:'cheese',other:'butter',drink:'smoothie'};
+customFoods.forEach(cf=>{
+if(!cf||!cf.id)return;
+const item={
+id:cf.id,
+n:cf.n||'Custom item',
+cat:cf.cat||'carb',
+ic:cf.ic||catIcons[cf.cat]||'potato',
+kcal:Number(cf.kcal)||0,
+c:Number(cf.c)||0,
+p:Number(cf.p)||0,
+f:Number(cf.f)||0,
+pufa:Number(cf.pufa)||0,
+std:Math.max(1,Number(cf.std)||100),
+step:cf.step||5,
+milky:cf.cat==='drink'?(cf.milky!==undefined?cf.milky:true):false,
+ex:Array.isArray(cf.ex)?[...cf.ex]:[],
+custom:true
+};
+FOODS.push(item);
+FMAP[item.id]=item;
+});
+}
 
 /* ---------- Essential Food Micronutrients (per 100g net edible portion, Vitamin D excluded) ---------- */
 /* Keys: ca (mg), mg (mg), k (mg), na (mg), fe (mg), zn (mg), cu (mg), se (mcg),
@@ -898,7 +1058,129 @@ document.addEventListener('keydown',e=>{
 if(e.key==='Escape'){
 if($('mask').classList.contains('show'))closeModal();
 if($('editMask').classList.contains('show'))closeMacroEditor();
+if($('libMask').classList.contains('show'))closeLibModal();
 }});
+
+/* ---------- Library Item Defaults & Custom Item Modal ---------- */
+let libCtx=null; // { mode: 'edit'|'create', id: string|null }
+function openLibModal(mode,id,defaultCat){
+libCtx={mode,id:id||null};
+const isCreate=mode==='create';
+const f=isCreate?null:FMAP[id];
+if(!isCreate&&!f)return;
+const isCustom=isCreate||(f&&f.custom);
+$('lTitle').textContent=isCreate?'Add Custom Food or Drink':(f.custom?'Edit Custom Item':'Edit Default Values: '+f.n);
+$('lSub').textContent=isCreate
+?'Create a new item for your library. Values are per 100 g and persist across page reloads.'
+:(f.custom?'Modify this custom item or delete it from your library.':'Customize default per-100 g values for this built-in item across reloads.');
+$('lName').value=isCreate?'':f.n;
+$('lCat').value=isCreate?(defaultCat||'carb'):f.cat;
+$('lCat').disabled=!isCreate&&!f.custom; // Keep built-in category locked to avoid breaking meal references
+$('lStd').value=isCreate?((defaultCat==='drink')?250:100):f.std;
+$('lCarb').value=isCreate?0:round(f.c,1);
+$('lProt').value=isCreate?0:round(f.p,1);
+$('lFat').value=isCreate?0:round(f.f,1);
+$('lKcal').value=isCreate?0:round(f.kcal,1);
+$('lAutoKcal').checked=isCreate;
+$('lKcal').readOnly=isCreate;
+const activeEx=new Set(isCreate?[]:(f.ex||[]));
+[...$('lExcl').children].forEach(ch=>ch.classList.toggle('on',activeEx.has(ch.dataset.lx)));
+$('lDelete').style.display=(!isCreate&&f.custom)?'inline-block':'none';
+$('lReset').style.display=(!isCreate&&!f.custom&&foodOverrides[f.id])?'inline-block':'none';
+updateLibPreview();
+$('libMask').classList.add('show');
+$('lName').focus();
+}
+function closeLibModal(){$('libMask').classList.remove('show');libCtx=null;}
+function updateLibPreview(){
+const c=Math.max(0,parseFloat($('lCarb').value)||0);
+const p=Math.max(0,parseFloat($('lProt').value)||0);
+const f=Math.max(0,parseFloat($('lFat').value)||0);
+if($('lAutoKcal').checked){
+$('lKcal').value=round(c*4+p*4+f*9,1);
+}
+const k=Math.max(0,parseFloat($('lKcal').value)||0);
+const std=Math.max(1,parseFloat($('lStd').value)||100);
+$('lPreview').innerHTML=
+'<strong>Per 100 g:</strong> '+round(k,1)+' kcal · Carbs '+round(c,1)+' g · Protein '+round(p,1)+' g · Fat '+round(f,1)+' g<br>'+
+'<strong>Standard portion ('+round(std)+' g):</strong> '+round(k*std/100)+' kcal · C '+round(c*std/100,1)+' g · P '+round(p*std/100,1)+' g · F '+round(f*std/100,1)+' g';
+}
+['lCarb','lProt','lFat','lKcal','lStd'].forEach(id=>$(id).addEventListener('input',updateLibPreview));
+$('lAutoKcal').addEventListener('change',e=>{
+$('lKcal').readOnly=e.target.checked;
+updateLibPreview();
+});
+$('lExcl').addEventListener('click',e=>{
+const ch=e.target.closest('.chip');if(!ch)return;
+ch.classList.toggle('on');
+});
+$('lCancel').onclick=closeLibModal;
+$('libMask').addEventListener('click',e=>{if(e.target===$('libMask'))closeLibModal();});
+$('lReset').onclick=()=>{
+if(!libCtx||libCtx.mode!=='edit'||!libCtx.id)return;
+delete foodOverrides[libCtx.id];
+saveLibraryStorage();
+applyLibraryState();
+S.recipes.forEach(r=>recalc(r));
+renderAll();
+closeLibModal();
+toast('Reset to built-in default values.');
+};
+$('lDelete').onclick=()=>{
+if(!libCtx||libCtx.mode!=='edit'||!libCtx.id)return;
+const id=libCtx.id;
+const f=FMAP[id];
+if(!f||!f.custom)return;
+customFoods=customFoods.filter(x=>x.id!==id);
+S.sel.delete(id);
+S.topOrder=S.topOrder.filter(x=>x!==id);
+saveLibraryStorage();
+applyLibraryState();
+renderAll();
+closeLibModal();
+toast('Deleted "'+f.n+'".');
+};
+$('lSave').onclick=()=>{
+if(!libCtx)return;
+const name=($('lName').value||'').trim();
+if(!name){toast('Please enter an item name.');$('lName').focus();return;}
+const cat=$('lCat').value||'carb';
+const std=Math.max(1,round(parseFloat($('lStd').value)||100));
+const c=round(Math.max(0,Math.min(100,parseFloat($('lCarb').value)||0)),1);
+const p=round(Math.max(0,Math.min(100,parseFloat($('lProt').value)||0)),1);
+const f=round(Math.max(0,Math.min(100,parseFloat($('lFat').value)||0)),1);
+const k=$('lAutoKcal').checked?round(c*4+p*4+f*9,1):round(Math.max(0,parseFloat($('lKcal').value)||0),1);
+const ex=[...$('lExcl').querySelectorAll('.chip.on')].map(ch=>ch.dataset.lx);
+if(libCtx.mode==='create'){
+const id='cust_'+uid();
+customFoods.push({id,n:name,cat,kcal:k,c,p,f,pufa:0,std,step:cat==='drink'?25:5,milky:cat==='drink',ex,custom:true});
+saveLibraryStorage();
+applyLibraryState();
+renderAll();
+closeLibModal();
+toast('Added "'+name+'" to '+cat+'.');
+}else if(libCtx.mode==='edit'&&libCtx.id){
+const target=FMAP[libCtx.id];
+if(!target)return;
+if(target.custom){
+const cf=customFoods.find(x=>x.id===libCtx.id);
+if(cf){
+cf.n=name;cf.cat=cat;cf.std=std;cf.kcal=k;cf.c=c;cf.p=p;cf.f=f;cf.ex=ex;
+}
+}else{
+const base=BASE_FOODS[target.id];
+const isSame=base&&base.n===name&&base.std===std&&round(base.kcal,1)===k&&round(base.c,1)===c&&round(base.p,1)===p&&round(base.f,1)===f&&JSON.stringify(base.ex)===JSON.stringify(ex);
+if(isSame)delete foodOverrides[target.id];
+else foodOverrides[target.id]={n:name,cat:target.cat,std,kcal:k,c,p,f,ex};
+}
+saveLibraryStorage();
+applyLibraryState();
+S.recipes.forEach(r=>recalc(r));
+renderAll();
+closeLibModal();
+toast('Saved defaults for "'+name+'".');
+}
+};
 
 function assessEntry(items){
 const T=S.targets,u=usedTotals(),t=totalsOf(items),w=[];
@@ -1013,13 +1295,17 @@ return ia-ib;
 function foodCard(f){
 const off=blocked(f),on=S.sel.has(f.id)?' on':'';
 const portion=f.unit==='egg'?(f.std/(f.eggG||50))+' eggs':f.std+' g';
-const flag=f.mod?'<span class="flag" title="Moderate PUFA / Peat-cautionary">MOD</span>':'';
+let flag='';
+if(f.custom)flag='<span class="flag cust" title="Custom user item">CUSTOM</span>';
+else if(f.editedDefault)flag='<span class="flag cust" title="Edited default values">EDITED</span>';
+else if(f.mod)flag='<span class="flag" title="Moderate PUFA / Peat-cautionary">MOD</span>';
 const plus=off?'':'<button class="qadd" data-add="'+f.id+'" title="Add '+f.n+' on its own">+</button>';
+const editBtn='<button type="button" class="qedit" data-edit-lib="'+f.id+'" title="Edit default kcal &amp; macros">✎</button>';
 const extra=f.butterPerEgg?(' · '+f.butterPerEgg+'g butter/egg'):'';
-return '<div class="food'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g'+extra+'">'+flag+plus+svg(f.ic,44)+'<div class="n">'+f.n+'</div><div class="p">'+portion+' · PUFA '+round(f.pufa*f.std/100,2)+' g</div></div>';}
+return '<div class="food'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g'+extra+'">'+flag+plus+editBtn+svg(f.ic,44)+'<div class="n">'+f.n+'</div><div class="p">'+portion+' · '+round(f.kcal*f.std/100)+' kcal</div></div>';}
 function renderLibrary(){
 $('library').innerHTML=CATS.map(c=>
-'<div class="cat"><h3>'+c.t+'</h3><div class="cap">'+c.cap+'</div><div class="foods">'+
+'<div class="cat"><div class="cathead"><h3>'+c.t+'</h3><button type="button" class="additembtn" data-new-cat="'+c.k+'">+ Add</button></div><div class="cap">'+c.cap+'</div><div class="foods">'+
 sortByTop(FOODS.filter(f=>f.cat===c.k&&!f.hidden)).map(foodCard).join('')+'</div></div>').join('');
 refreshSelCount();}
 function refreshSelCount(){
@@ -1028,10 +1314,16 @@ $('addSel').disabled=S.sel.size===0;
 $('gen').disabled=!S.targets||S.sel.size===0;
 $('slotHint').innerHTML=S.sel.size?('Add Selected will group these as <strong>'+slotName(slotNow())+'</strong> at standard portions.'):'Select items to group them into a meal.';}
 $('library').addEventListener('click',e=>{
+const newCat=e.target.closest('[data-new-cat]');
+if(newCat){e.stopPropagation();openLibModal('create',null,newCat.dataset.newCat);return;}
+const ed=e.target.closest('[data-edit-lib]');
+if(ed){e.stopPropagation();openLibModal('edit',ed.dataset.editLib);return;}
 const plus=e.target.closest('[data-add]');
 if(plus){e.stopPropagation();quickAdd(plus.dataset.add);return;}
 const el=e.target.closest('.food');if(!el||el.classList.contains('off'))return;
 const id=el.dataset.id;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);renderLibrary();renderDrinks();update();});
+$('newCustomFoodBtn').onclick=()=>openLibModal('create',null,'carb');
+$('newCustomDrinkBtn').onclick=()=>openLibModal('create',null,'drink');
 function quickAdd(id){
 const f=FMAP[id];if(!f)return;
 const items=[makeItem(f)],w=assessEntry(items);
@@ -1057,9 +1349,15 @@ else commit();};
 function renderDrinks(){
 $('drinkGrid').innerHTML=sortByTop(FOODS.filter(f=>f.cat==='drink')).map(f=>{
 const off=blocked(f),on=S.sel.has(f.id)?' on':'';
+let flag='';
+if(f.custom)flag='<span class="flag cust" title="Custom user drink">CUSTOM</span>';
+else if(f.editedDefault)flag='<span class="flag cust" title="Edited default values">EDITED</span>';
 const plus=off?'':'<button class="qadd" data-add="'+f.id+'" title="Add '+f.n+' plain">+</button>';
-return '<div class="dchip'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+f.kcal+' kcal, C '+f.c+' P '+f.p+' F '+f.f+', PUFA '+f.pufa+' g">'+plus+svg(f.ic,38)+'<div class="n">'+f.n+'</div><div class="p">'+f.std+' g · '+round(f.kcal*f.std/100)+' kcal</div></div>';}).join('');}
+const editBtn='<button type="button" class="qedit" data-edit-lib="'+f.id+'" title="Edit default kcal &amp; macros">✎</button>';
+return '<div class="dchip'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g">'+flag+plus+editBtn+svg(f.ic,38)+'<div class="n">'+f.n+'</div><div class="p">'+f.std+' g · '+round(f.kcal*f.std/100)+' kcal</div></div>';}).join('');}
 $('drinkGrid').addEventListener('click',e=>{
+const ed=e.target.closest('[data-edit-lib]');
+if(ed){e.stopPropagation();openLibModal('edit',ed.dataset.editLib);return;}
 const plus=e.target.closest('[data-add]');
 if(plus){e.stopPropagation();quickAdd(plus.dataset.add);return;}
 const el=e.target.closest('.dchip');if(!el||el.classList.contains('off'))return;
@@ -1448,12 +1746,22 @@ return {v:6,name:name||'Untitled plan',savedAt:new Date().toISOString(),
 profile:{age:S.age,gender:S.gender,height:S.height,weight:S.weight,act:S.act,goal:S.goal,excl:[...S.excl]},
 sm:S.sm,sel:[...S.sel],topOrder:S.topOrder,
 history:S.history,lastResetDate:S.lastResetDate,
+library:{overrides:foodOverrides,custom:customFoods},
 recipes:S.recipes.map(r=>({id:r.id,name:r.name,kind:r.kind,slot:r.slot,items:r.items.map(it=>{
 const obj={id:it.f.id,g:it.g,n:it.n};
 if(it.ov)obj.ov=Object.assign({},it.ov);
 return obj;})}))};}
 function restore(p){
 if(!p||!p.profile)return false;
+if(p.library&&typeof p.library==='object'){
+if(p.library.overrides)foodOverrides=Object.assign({},p.library.overrides);
+if(Array.isArray(p.library.custom)){
+const existingIds=new Set(customFoods.map(x=>x.id));
+p.library.custom.forEach(cf=>{if(cf&&cf.id&&!existingIds.has(cf.id))customFoods.push(cf);});
+}
+saveLibraryStorage();
+applyLibraryState();
+}
 S.age=p.profile.age;S.gender=p.profile.gender||'';S.height=p.profile.height;S.weight=p.profile.weight;
 S.act=p.profile.act;S.goal=p.profile.goal;S.excl=new Set(p.profile.excl||[]);
 S.sel=new Set((p.sel||[]).filter(id=>FMAP[id]));
@@ -1617,6 +1925,7 @@ function renderAll(){renderMeals();renderLibrary();renderDrinks();fillBuilder();
 
 /* ---------- boot ---------- */
 try{
+loadLibraryStorage();
 renderAll();renderSaved();
 (function(){
 let restored=false;
