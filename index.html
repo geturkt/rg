@@ -202,7 +202,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v2.4</strong><span>Updated 2026-12-05</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v2.5</strong><span>Updated 2026-12-05</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -278,9 +278,9 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 </div>
 
 <details style="margin-top:12px">
-<summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — Today's intake % (top right) vs. Trailing 30-day average (bar) <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented)</span></summary>
+<summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — 30-day trailing average (top right) vs. Today's daily intake (bar) <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented)</span></summary>
 <div class="microgrid" id="microGrid"></div>
-<div class="note" style="margin-top:8px">Values reflect bioavailable food intake per 100 g net edible portion (USDA FoodData Central). Top-right percentage badges show <strong>today's daily intake</strong> as a share of the daily target; the bottom progress bar tracks your <strong>30-day trailing average</strong> (blending completed days in your 30-day log with today's active intake).</div>
+<div class="note" style="margin-top:8px">Values reflect bioavailable food intake per 100 g net edible portion (USDA FoodData Central). Top-right percentage badges and main figures show your <strong>30-day trailing average</strong> (blending completed days in your 30-day log with today's active intake); the bottom progress bar tracks <strong>today's daily intake</strong> as a share of the daily target.</div>
 </details>
 </div>
 
@@ -1919,8 +1919,8 @@ $('pufastatus').innerHTML='PUFA so far: <strong>'+round(t.pufa,2)+' g</strong> �
 $('remain').textContent='';}
 
 /* Render Row 2 Micronutrients Grid:
-   - Top-right badge: Today's daily intake % of target (red <50%, yellow 50-89%, green 90-115%, red >115%)
-   - Bottom progress bar: 30-day trailing average % of target */
+   - Top-right badge & main figure: 30-day trailing average % of target (red <50%, yellow 50-89%, green 90-115%, red >115%)
+   - Bottom progress bar & secondary line: Today's daily intake % of target */
 const isFem=S.gender==='female';
 $('microGrid').innerHTML=MICRO_DEFS.map(m=>{
 const rda=(isFem&&m.rdaF)?m.rdaF:m.rda;
@@ -1928,14 +1928,14 @@ const cur=mToday[m.k]||0;
 const avg=avg30.days?(avg30.micros[m.k]||0):0;
 const todayPct=rda>0?round(cur/rda*100):0;
 const avgPct=rda>0?round(avg/rda*100):0;
-const barWidth=rda>0?Math.min(100,avg/rda*100):0;
-const barCls=avg<rda*0.5?' low':(m.k==='na'&&avg>2300?' high':'');
-const toneCls=pctToneClass(todayPct);
+const barWidth=rda>0?Math.min(100,cur/rda*100):0;
+const barCls=cur<rda*0.5?' low':(m.k==='na'&&cur>2300?' high':'');
+const toneCls=pctToneClass(avgPct);
 return '<div class="mic">'+
-'<div class="mh"><span>'+m.n+'</span><span class="tpct '+toneCls+'" title="Today\'s daily intake percentage of daily target">Today: '+todayPct+'%</span></div>'+
-'<div class="mv">'+round(cur,m.d)+' <span class="ms">/ '+rda+' '+m.u+' today</span></div>'+
-'<div class="ms">30d trailing avg: <strong>'+round(avg,m.d)+' '+m.u+'</strong> ('+avgPct+'%)</div>'+
-'<div class="mbar'+barCls+'" title="30-day trailing average: '+avgPct+'% of daily target"><i style="width:'+barWidth+'%"></i></div>'+
+'<div class="mh"><span>'+m.n+'</span><span class="tpct '+toneCls+'" title="30-day trailing average percentage of daily target">30d avg: '+avgPct+'%</span></div>'+
+'<div class="mv">'+round(avg,m.d)+' <span class="ms">/ '+rda+' '+m.u+' (30d avg)</span></div>'+
+'<div class="ms">Today: <strong>'+round(cur,m.d)+' '+m.u+'</strong> ('+todayPct+'%)</div>'+
+'<div class="mbar'+barCls+'" title="Today\'s daily intake: '+todayPct+'% of daily target"><i style="width:'+barWidth+'%"></i></div>'+
 '</div>';}).join('');
 
 autosave();}
