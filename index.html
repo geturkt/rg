@@ -30,8 +30,8 @@ h1{font-size:22px;margin:0}
 .avgbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;background:#f7f2e7;border:1px solid var(--line);border-radius:9px;padding:5px 10px}
 .microgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 @media(max-width:1020px){.microgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.microgrid{grid-template-columns:1fr}}
-.mic{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.mic{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;cursor:pointer;transition:.12s}
+.mic:hover{border-color:var(--accent);background:#fffdf8;transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .mic .mh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12px;font-weight:700}
 .mic .mh .tpct{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;white-space:nowrap;border:1px solid transparent}
 .pct-badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:5px;border:1px solid transparent;vertical-align:middle}
@@ -209,6 +209,18 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 .modal li{margin-bottom:5px}
 .modal .mact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .mstats{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-bottom:14px}
+.libsearch-wrap{position:relative;display:inline-flex;align-items:center;max-width:250px;width:100%}
+.libsearch{width:100%;padding:6px 28px 6px 11px !important;font-size:13.5px !important;border-radius:9px !important;background:#fff !important}
+.libsearch-clear{position:absolute;right:6px;width:20px;height:20px;border:0;border-radius:50%;background:#efe9dd;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;transition:.12s}
+.libsearch-clear:hover{background:var(--accent);color:#fff}
+.libsearch-clear.show{display:inline-flex}
+.micromini{font-size:11.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
+.micromini strong{color:var(--ink)}
+.bdlist{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;max-height:340px;overflow-y:auto}
+.bdrow{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fffdf9}
+.bdtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
+.bdbar{height:6px;border-radius:4px;background:#efe9dd;overflow:hidden;margin-top:5px}
+.bdbar i{display:block;height:100%;background:var(--accent2)}
 </style>
 </head>
 <body>
@@ -219,7 +231,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v2.8</strong><span>Updated 2026-12-06</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v2.9</strong><span>Updated 2026-12-06</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -295,9 +307,9 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 </div>
 
 <details style="margin-top:12px">
-<summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — 30-day trailing average (top right) vs. Today's daily intake (bar) <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented)</span></summary>
+<summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — 30-day trailing average (top right) vs. Today's daily intake (bar) <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented · click any card for food breakdown)</span></summary>
 <div class="microgrid" id="microGrid"></div>
-<div class="note" style="margin-top:8px">Values reflect bioavailable food intake per 100 g net edible portion (USDA FoodData Central). Top-right percentage badges and main figures show your <strong>30-day trailing average</strong> (blending completed days in your 30-day log with today's active intake); the bottom progress bar tracks <strong>today's daily intake</strong> as a share of the daily target.</div>
+<div class="note" style="margin-top:8px">Values reflect bioavailable food intake per 100 g net edible portion (USDA FoodData Central). Top-right percentage badges and main figures show your <strong>30-day trailing average</strong> (blending completed days in your 30-day log with today's active intake); the bottom progress bar tracks <strong>today's daily intake</strong> as a share of the daily target. Click any micronutrient card to inspect each food's percentage share.</div>
 </details>
 </div>
 
@@ -313,7 +325,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <summary class="rowhead"><span class="step green">3. Food Library <span class="arr">▸</span></span>
 <span class="hint">Ready-made meals — mix and match freely · press <strong>+</strong> to send one to today's entries</span></summary>
 <div class="grid g4" id="mealLibrary"></div>
-<div class="note" style="margin-top:12px">Portions use <strong>net edible weight</strong> (peeled/trimmed fruit &amp; veg, raw meat/fish weights before cooking). High-PUFA items were reduced and calories made up with low-PUFA foods. Every card shows the computed kcal and the original plan figure; adjust grams or click any food name in Section 6 after adding.</div>
+<div class="note" style="margin-top:12px">Portions use <strong>net edible weight</strong> (peeled/trimmed fruit &amp; veg, raw or cooked weights as labeled). High-PUFA items were reduced and calories made up with low-PUFA foods. Every card shows the computed kcal and the original plan figure; adjust grams or click any food name in Section 6 after adding.</div>
 </details>
 </section>
 
@@ -321,6 +333,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <section class="row">
 <details class="rowdet" id="row4Det" open>
 <summary class="rowhead"><span class="step">4. Custom Food Library <span class="arr">▸</span></span>
+<span class="libsearch-wrap"><input type="text" id="libSearch" class="libsearch" placeholder="Filter foods (e.g. cheese, cooked, fruit)…" aria-label="Filter custom food library"><button type="button" id="libSearchClear" class="libsearch-clear" title="Clear search" aria-label="Clear search">×</button></span>
 <span class="hint">Tap a card to select · <strong>+</strong> to add · <strong>✎</strong> to edit defaults · <strong>+ New</strong> to create custom items</span></summary>
 <div class="grid g3" id="library"></div>
 <div class="actions">
@@ -553,6 +566,19 @@ Auto-set PUFA from blend
 </div>
 </div>
 
+<!-- MICRONUTRIENT FOOD BREAKDOWN MODAL -->
+<div class="mask" id="microMask">
+<div class="modal">
+<h3 id="mbTitle">Micronutrient Breakdown</h3>
+<div class="sub2" id="mbSub"></div>
+<div class="bdlist" id="mbList"></div>
+<div class="mstats" id="mbStats"></div>
+<div class="mact">
+<button class="btn green sm" id="mbClose">Close</button>
+</div>
+</div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -610,6 +636,11 @@ egg:'<ellipse cx="22" cy="25" rx="11" ry="14" fill="#fff" stroke="#ded6c6"/><cir
 egg_med:'<ellipse cx="22" cy="26" rx="9.5" ry="12" fill="#fff" stroke="#ded6c6"/><circle cx="22" cy="27" r="5" fill="#f2b53c"/>',
 friedegg:'<path d="M9 27c-2-7 4-14 12-14s15 4 14 12c-1 6-6 11-14 11S11 33 9 27z" fill="#fffdf8" stroke="#e5c87b" stroke-width="1.8"/><circle cx="22" cy="25" r="6" fill="#f5b832"/><circle cx="20" cy="23" r="1.8" fill="#ffe08a"/>',
 friedegg_med:'<path d="M11 27c-2-6 3-12 10-12s13 4 12 10c-1 5-5 10-12 10S13 32 11 27z" fill="#fffdf8" stroke="#e5c87b" stroke-width="1.8"/><circle cx="22" cy="25" r="5" fill="#f5b832"/><circle cx="20" cy="23.5" r="1.5" fill="#ffe08a"/>',
+papaya:'<path d="M14 11c7-3 16 2 18 11s-3 17-10 18c-6 1-12-4-13-12-1-8 0-14 5-17z" fill="#f59b42"/><path d="M16 14c5-2 11 2 12 9s-2 12-7 13c-4 1-8-3-9-9-1-6 0-11 4-13z" fill="#ffbe6b"/><circle cx="21" cy="23" r="1.3" fill="#3a2a20"/><circle cx="24" cy="26" r="1.3" fill="#3a2a20"/><circle cx="20" cy="28" r="1.3" fill="#3a2a20"/>',
+pineapple:'<ellipse cx="22" cy="27" rx="10" ry="12" fill="#eab538"/><path d="M15 21l14 12M29 21L15 33M14 27h16" stroke="#c88e1e" stroke-width="1.4"/><path d="M22 15l-5-8 5 3 5-3z" fill="#5b8c3a"/><path d="M18 15l-6-4 5 1M26 15l6-4-5 1" fill="#4e7d32"/>',
+cherries:'<circle cx="15" cy="29" r="6.5" fill="#b82535"/><circle cx="28" cy="30" r="6.5" fill="#9e1c2b"/><path d="M15 22c2-7 7-11 11-13M28 23c-1-6-1-10-2-14" stroke="#5b8c3a" stroke-width="2" fill="none"/><path d="M26 9c4-2 7 0 7 0s-2 3-7 0z" fill="#5b8c3a"/>',
+zucchini:'<path d="M11 31c-2-5 3-15 11-19s12-1 11 4-7 14-14 16-6 2-8-1z" fill="#467d34"/><path d="M14 29c-1-4 3-12 9-15s9-1 8 3-5 11-11 13-5 1-6-1z" fill="#a8cf82"/><circle cx="32" cy="14" r="2.2" fill="#6b9e4a"/>',
+bamboo:'<rect x="16" y="10" width="12" height="28" rx="3" fill="#efe2b4" stroke="#cbb982"/><path d="M16 19h12M16 28h12" stroke="#b9a468" stroke-width="2"/><path d="M28 15l6-3-2 4z" fill="#6b9e4a"/>',
 shrimp:'<path d="M32 14c-12-2-20 4-20 12s8 12 16 10c-8 4-20 0-20-10S20 10 32 14z" fill="#f08a6a"/><circle cx="30" cy="15" r="1.4" fill="#3a2a20"/><path d="M12 26l-5 3M13 31l-4 4" stroke="#e0705a" stroke-width="2"/>',
 oyster:'<path d="M8 26c4-10 24-14 28-6s-10 16-20 14-9-4-8-8z" fill="#cfc7b8"/><path d="M13 26c3-6 16-9 19-4s-7 10-13 9-7-3-6-5z" fill="#efe9dd"/>',
 beef:'<path d="M9 20c6-8 22-8 26 0s-2 16-13 16S3 28 9 20z" fill="#b4553f"/><path d="M14 22c4-4 12-4 15 1s-2 9-8 9-11-6-7-10z" fill="#c9705a"/><path d="M11 19c6-3 16-3 22 1" stroke="#f0dcc8" stroke-width="2" fill="none"/>',
@@ -655,6 +686,11 @@ const FOODS=[
 {id:'melon',n:'Melon (flesh)',cat:'carb',ic:'melon',kcal:34,c:8.2,p:0.8,f:0.2,pufa:0.05,std:200,step:25,ex:[]},
 {id:'grapes',n:'Grapes (seedless)',cat:'carb',ic:'grapes',kcal:69,c:18.1,p:0.7,f:0.2,pufa:0.05,std:150,step:25,ex:[]},
 {id:'berries',n:'Strawberries (hulled)',cat:'carb',ic:'berries',kcal:32,c:7.7,p:0.7,f:0.3,pufa:0.16,std:150,step:25,ex:[]},
+{id:'papaya',n:'Ripe papaya (peeled)',cat:'carb',ic:'papaya',kcal:43,c:10.8,p:0.5,f:0.3,pufa:0.06,std:200,step:25,ex:[]},
+{id:'pineapple',n:'Ripe pineapple (cored)',cat:'carb',ic:'pineapple',kcal:50,c:13.1,p:0.5,f:0.1,pufa:0.04,std:180,step:25,ex:[]},
+{id:'cherries',n:'Sweet cherries (pitted)',cat:'carb',ic:'cherries',kcal:63,c:16.0,p:1.1,f:0.2,pufa:0.06,std:150,step:25,ex:[]},
+{id:'watermelon',n:'Watermelon (flesh)',cat:'carb',ic:'melon',kcal:30,c:7.6,p:0.6,f:0.2,pufa:0.05,std:250,step:25,ex:[]},
+{id:'pomarils',n:'Pomegranate arils',cat:'carb',ic:'pom',kcal:83,c:18.7,p:1.7,f:1.2,pufa:0.08,std:120,step:20,ex:[]},
 {id:'honey',n:'Honey',cat:'carb',ic:'honey',kcal:304,c:82.4,p:0.3,f:0.0,pufa:0.00,std:20,step:5,ex:[]},
 {id:'sugar',n:'White sugar',cat:'carb',ic:'sugar',kcal:387,c:100,p:0.0,f:0.0,pufa:0.00,std:15,step:5,ex:[]},
 {id:'potato',n:'Boiled potato (peeled)',cat:'carb',ic:'potato',kcal:87,c:20.1,p:1.9,f:0.1,pufa:0.04,std:250,step:25,ex:[]},
@@ -666,11 +702,15 @@ const FOODS=[
 {id:'oats',n:'Rolled oats (dry)',cat:'carb',ic:'oats',kcal:379,c:67.7,p:13.2,f:6.5,pufa:2.40,std:50,step:10,mod:true,ex:['gluten']},
 {id:'carrot',n:'Cooked carrot (peeled)',cat:'carb',ic:'carrot',kcal:35,c:8.2,p:0.8,f:0.2,pufa:0.10,std:120,step:20,ex:[]},
 {id:'carrotsalad',n:'Raw carrot salad (net)',cat:'carb',ic:'carrotsalad',kcal:82,c:9.1,p:0.9,f:4.9,pufa:0.18,std:120,step:20,ex:[]},
-{id:'tomato',n:'Tomato (net)',cat:'carb',ic:'tomato',kcal:18,c:3.9,p:0.9,f:0.2,pufa:0.08,std:150,step:25,ex:[]},
+{id:'tomato',n:'Tomato (raw, net)',cat:'carb',ic:'tomato',kcal:18,c:3.9,p:0.9,f:0.2,pufa:0.08,std:150,step:25,ex:[]},
+{id:'tomato_cooked',n:'Tomato (cooked, net)',cat:'carb',ic:'tomato',kcal:24,c:5.1,p:1.1,f:0.3,pufa:0.10,std:150,step:25,ex:[]},
 {id:'cucumber',n:'Cucumber (net)',cat:'carb',ic:'cucumber',kcal:15,c:3.6,p:0.7,f:0.1,pufa:0.03,std:150,step:25,ex:[]},
 {id:'onion',n:'Onion (peeled, cooked)',cat:'carb',ic:'onion',kcal:40,c:9.3,p:1.1,f:0.1,pufa:0.04,std:50,step:10,ex:[]},
 {id:'mushroom',n:'Mushrooms (trimmed, cooked)',cat:'carb',ic:'mushroom',kcal:28,c:5.3,p:2.2,f:0.5,pufa:0.16,std:100,step:25,mod:true,ex:[]},
 {id:'squash',n:'Cooked squash (peeled)',cat:'carb',ic:'squash',kcal:45,c:10.0,p:1.0,f:0.1,pufa:0.05,std:150,step:25,ex:[]},
+{id:'zucchini',n:'Zucchini (raw, net)',cat:'carb',ic:'zucchini',kcal:17,c:3.1,p:1.2,f:0.3,pufa:0.09,std:150,step:25,ex:[]},
+{id:'zucchini_cooked',n:'Zucchini (cooked, net)',cat:'carb',ic:'zucchini',kcal:20,c:3.6,p:1.4,f:0.4,pufa:0.11,std:150,step:25,ex:[]},
+{id:'bamboo',n:'Bamboo shoots (cooked)',cat:'carb',ic:'bamboo',kcal:19,c:3.0,p:1.8,f:0.3,pufa:0.12,std:100,step:25,ex:[]},
 {id:'icecream',n:'Vanilla ice cream',cat:'carb',ic:'icecream',kcal:207,c:23.6,p:3.5,f:11.0,pufa:0.45,std:100,step:10,ex:['dairy']},
 {id:'cocoa',n:'Cocoa powder',cat:'carb',ic:'cocoa',kcal:228,c:57.9,p:19.6,f:13.7,pufa:0.44,std:5,step:1,ex:['caffeine']},
 {id:'cheese',n:'Kaşar cheese',cat:'prot',ic:'cheese',kcal:356,c:1.5,p:26.5,f:27.0,pufa:0.75,std:40,step:5,ex:['dairy']},
@@ -684,17 +724,24 @@ const FOODS=[
 {id:'egg',n:'Boiled egg (Large, peeled)',cat:'prot',ic:'egg',kcal:155,c:1.1,p:12.6,f:10.6,pufa:1.36,std:100,step:1,unit:'egg',eggG:50,hidden:true,ex:['egg']},
 {id:'egglarge',n:'Boiled egg (Large, 50g peeled)',cat:'prot',ic:'egg',kcal:155,c:1.1,p:12.6,f:10.6,pufa:1.36,std:100,step:1,unit:'egg',eggG:50,ex:['egg']},
 {id:'eggmedium',n:'Boiled egg (Medium, 44g peeled)',cat:'prot',ic:'egg_med',kcal:155,c:1.1,p:12.6,f:10.6,pufa:1.36,std:88,step:1,unit:'egg',eggG:44,ex:['egg']},
-{id:'friedegglarge',n:'Fried egg (Large, +2.5g butter)',cat:'prot',ic:'friedegg',kcal:181.8,c:1.05,p:12.04,f:13.96,pufa:1.44,std:105,step:1,unit:'egg',eggG:52.5,butterPerEgg:2.5,ex:['egg','dairy']},
-{id:'friedeggmedium',n:'Fried egg (Medium, +2.5g butter)',cat:'prot',ic:'friedegg_med',kcal:185.2,c:1.05,p:11.97,f:14.39,pufa:1.45,std:93,step:1,unit:'egg',eggG:46.5,butterPerEgg:2.5,ex:['egg','dairy']},
+{id:'friedegglarge',n:'Fried egg (Large, 50g)',cat:'prot',ic:'friedegg',kcal:155,c:1.1,p:12.6,f:10.6,pufa:1.36,std:100,step:1,unit:'egg',eggG:50,ex:['egg']},
+{id:'friedeggmedium',n:'Fried egg (Medium, 44g)',cat:'prot',ic:'friedegg_med',kcal:155,c:1.1,p:12.6,f:10.6,pufa:1.36,std:88,step:1,unit:'egg',eggG:44,ex:['egg']},
 {id:'shrimp',n:'Shrimp (cooked, peeled)',cat:'prot',ic:'shrimp',kcal:99,c:0.2,p:24.0,f:0.3,pufa:0.11,std:150,step:25,ex:['shellfish']},
 {id:'oyster',n:'Oysters (raw, shucked)',cat:'prot',ic:'oyster',kcal:81,c:4.9,p:9.0,f:2.3,pufa:0.50,std:120,step:20,ex:['shellfish']},
 {id:'beef',n:'Lean beef / diced (raw)',cat:'prot',ic:'beef',kcal:155,c:0.0,p:21.5,f:7.0,pufa:0.30,std:180,step:25,ex:['beef']},
+{id:'beef_cooked',n:'Lean beef / steak (cooked)',cat:'prot',ic:'beef',kcal:210,c:0.0,p:29.0,f:9.5,pufa:0.40,std:140,step:25,ex:['beef']},
 {id:'mince',n:'Beef mince (raw)',cat:'prot',ic:'mince',kcal:205,c:0.0,p:19.5,f:13.5,pufa:0.50,std:180,step:25,ex:['beef']},
+{id:'mince_cooked',n:'Beef mince (cooked)',cat:'prot',ic:'mince',kcal:260,c:0.0,p:25.5,f:17.0,pufa:0.65,std:140,step:25,ex:['beef']},
 {id:'lambshank',n:'Lamb shank (raw, boneless)',cat:'prot',ic:'lambshank',kcal:165,c:0.0,p:19.5,f:9.5,pufa:0.75,std:200,step:25,ex:['beef']},
 {id:'lamb',n:'Lamb meat (raw)',cat:'prot',ic:'lamb',kcal:225,c:0.0,p:19.0,f:16.0,pufa:1.05,std:180,step:25,ex:['beef']},
+{id:'lamb_cooked',n:'Lamb meat (cooked)',cat:'prot',ic:'lamb',kcal:285,c:0.0,p:25.5,f:19.5,pufa:1.30,std:140,step:25,ex:['beef']},
 {id:'chicken',n:'Chicken breast skinless (raw)',cat:'prot',ic:'chicken',kcal:120,c:0.0,p:22.5,f:2.6,pufa:0.55,std:180,step:25,mod:true,ex:[]},
+{id:'chicken_cooked',n:'Chicken breast skinless (cooked)',cat:'prot',ic:'chicken',kcal:165,c:0.0,p:31.0,f:3.6,pufa:0.75,std:140,step:25,mod:true,ex:[]},
+{id:'chickenthighs',n:'Chicken thighs skinless (raw)',cat:'prot',ic:'chicken',kcal:144,c:0.0,p:19.7,f:6.7,pufa:1.55,std:180,step:25,mod:true,ex:[]},
+{id:'chickenthighs_cooked',n:'Chicken thighs skinless (cooked)',cat:'prot',ic:'chicken',kcal:195,c:0.0,p:26.0,f:9.2,pufa:2.10,std:140,step:25,mod:true,ex:[]},
 {id:'liver',n:'Beef liver (raw, weekly)',cat:'prot',ic:'liver',kcal:135,c:3.9,p:20.4,f:3.6,pufa:0.47,std:100,step:25,ex:['beef']},
 {id:'cod',n:'Cod (raw)',cat:'prot',ic:'whitefish',kcal:82,c:0.0,p:18.0,f:0.7,pufa:0.23,std:200,step:25,ex:['fish']},
+{id:'cod_cooked',n:'Cod (cooked)',cat:'prot',ic:'whitefish',kcal:105,c:0.0,p:22.8,f:0.9,pufa:0.29,std:160,step:25,ex:['fish']},
 {id:'otherfish',n:'Other fish (5% fat, raw)',cat:'prot',ic:'otherfish',kcal:125,c:0.0,p:20.0,f:5.0,pufa:1.00,std:180,step:25,mod:true,ex:['fish']},
 {id:'butter',n:'Butter / ghee',cat:'other',ic:'butter',kcal:717,c:0.1,p:0.9,f:81.1,pufa:3.04,std:10,step:5,ex:['dairy']},
 {id:'coconut',n:'Coconut oil',cat:'other',ic:'coconut',kcal:892,c:0.0,p:0.0,f:99.1,pufa:1.70,std:10,step:5,ex:[]},
@@ -827,6 +874,11 @@ pear:{ca:9,mg:7,k:116,na:1,fe:0.18,zn:0.10,cu:0.08,se:0.1,va:1,vc:4.3,ve:0.12,b1
 melon:{ca:9,mg:12,k:267,na:16,fe:0.21,zn:0.18,cu:0.04,se:0.4,va:169,vc:36.7,ve:0.05,b1:0.04,b2:0.02,b6:0.07,b12:0,fol:21},
 grapes:{ca:10,mg:7,k:191,na:2,fe:0.36,zn:0.07,cu:0.13,se:0.1,va:3,vc:3.2,ve:0.19,b1:0.07,b2:0.07,b6:0.09,b12:0,fol:2},
 berries:{ca:16,mg:13,k:153,na:1,fe:0.41,zn:0.14,cu:0.05,se:0.4,va:1,vc:58.8,ve:0.29,b1:0.02,b2:0.02,b6:0.05,b12:0,fol:24},
+papaya:{ca:20,mg:21,k:182,na:8,fe:0.25,zn:0.08,cu:0.05,se:0.6,va:47,vc:60.9,ve:0.30,b1:0.02,b2:0.03,b6:0.04,b12:0,fol:37},
+pineapple:{ca:13,mg:12,k:109,na:1,fe:0.29,zn:0.12,cu:0.11,se:0.1,va:3,vc:47.8,ve:0.02,b1:0.08,b2:0.03,b6:0.11,b12:0,fol:18},
+cherries:{ca:13,mg:11,k:222,na:0,fe:0.36,zn:0.07,cu:0.06,se:0,va:3,vc:7.0,ve:0.07,b1:0.03,b2:0.03,b6:0.05,b12:0,fol:4},
+watermelon:{ca:7,mg:10,k:112,na:1,fe:0.24,zn:0.10,cu:0.04,se:0.4,va:28,vc:8.1,ve:0.05,b1:0.03,b2:0.02,b6:0.05,b12:0,fol:3},
+pomarils:{ca:10,mg:12,k:236,na:3,fe:0.30,zn:0.35,cu:0.16,se:0.5,va:0,vc:10.2,ve:0.60,b1:0.07,b2:0.05,b6:0.08,b12:0,fol:38},
 honey:{ca:6,mg:2,k:52,na:4,fe:0.42,zn:0.22,cu:0.04,se:0.8,va:0,vc:0.5,ve:0,b1:0,b2:0.04,b6:0.02,b12:0,fol:2},
 sugar:{ca:1,mg:0,k:2,na:1,fe:0.05,zn:0.01,cu:0.01,se:0.6,va:0,vc:0,ve:0,b1:0,b2:0.02,b6:0,b12:0,fol:0},
 potato:{ca:8,mg:22,k:379,na:5,fe:0.31,zn:0.30,cu:0.17,se:0.3,va:0,vc:13.0,ve:0.01,b1:0.11,b2:0.02,b6:0.30,b12:0,fol:10},
@@ -839,10 +891,14 @@ oats:{ca:54,mg:177,k:429,na:2,fe:4.72,zn:3.97,cu:0.63,se:28.9,va:0,vc:0,ve:0.42,
 carrot:{ca:30,mg:10,k:235,na:58,fe:0.34,zn:0.20,cu:0.02,se:0.7,va:852,vc:3.6,ve:1.03,b1:0.04,b2:0.04,b6:0.15,b12:0,fol:14},
 carrotsalad:{ca:31,mg:11,k:304,na:180,fe:0.29,zn:0.23,cu:0.04,se:0.1,va:793,vc:5.6,ve:0.63,b1:0.06,b2:0.05,b6:0.13,b12:0,fol:18},
 tomato:{ca:10,mg:11,k:237,na:5,fe:0.27,zn:0.17,cu:0.06,se:0,va:42,vc:13.7,ve:0.54,b1:0.04,b2:0.02,b6:0.08,b12:0,fol:15},
+tomato_cooked:{ca:12,mg:13,k:275,na:6,fe:0.32,zn:0.20,cu:0.07,se:0,va:52,vc:12.0,ve:0.65,b1:0.04,b2:0.02,b6:0.09,b12:0,fol:14},
 cucumber:{ca:16,mg:13,k:147,na:2,fe:0.28,zn:0.20,cu:0.04,se:0.3,va:5,vc:2.8,ve:0.03,b1:0.03,b2:0.03,b6:0.04,b12:0,fol:7},
 onion:{ca:22,mg:11,k:166,na:3,fe:0.24,zn:0.21,cu:0.04,se:0.6,va:0,vc:5.2,ve:0.02,b1:0.04,b2:0.02,b6:0.13,b12:0,fol:15},
 mushroom:{ca:6,mg:12,k:356,na:2,fe:1.74,zn:0.87,cu:0.50,se:11.9,va:0,vc:4.0,ve:0.01,b1:0.07,b2:0.30,b6:0.09,b12:0.04,fol:18},
 squash:{ca:28,mg:22,k:284,na:1,fe:0.57,zn:0.26,cu:0.09,se:0.4,va:261,vc:9.6,ve:0.80,b1:0.07,b2:0.04,b6:0.12,b12:0,fol:20},
+zucchini:{ca:16,mg:18,k:261,na:8,fe:0.37,zn:0.32,cu:0.05,se:0.2,va:10,vc:17.9,ve:0.12,b1:0.05,b2:0.09,b6:0.16,b12:0,fol:24},
+zucchini_cooked:{ca:18,mg:20,k:264,na:3,fe:0.37,zn:0.33,cu:0.05,se:0.2,va:56,vc:12.9,ve:0.12,b1:0.04,b2:0.08,b6:0.14,b12:0,fol:28},
+bamboo:{ca:12,mg:3,k:533,na:4,fe:0.24,zn:0.47,cu:0.11,se:0.4,va:0,vc:0.0,ve:0.42,b1:0.02,b2:0.05,b6:0.10,b12:0,fol:2},
 icecream:{ca:128,mg:14,k:199,na:80,fe:0.09,zn:0.69,cu:0.02,se:1.8,va:118,vc:0.6,ve:0.30,b1:0.04,b2:0.24,b6:0.05,b12:0.39,fol:5},
 cocoa:{ca:128,mg:499,k:1524,na:21,fe:13.86,zn:6.81,cu:3.79,se:14.3,va:0,vc:0,ve:0.10,b1:0.08,b2:0.24,b6:0.12,b12:0,fol:32},
 cheese:{ca:720,mg:28,k:95,na:650,fe:0.65,zn:3.20,cu:0.03,se:15.0,va:265,vc:0,ve:0.60,b1:0.03,b2:0.38,b6:0.07,b12:1.10,fol:18},
@@ -856,17 +912,24 @@ gelatin:{ca:55,mg:22,k:16,na:196,fe:1.11,zn:0.20,cu:0.13,se:28.4,va:0,vc:0,ve:0,
 egg:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
 egglarge:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
 eggmedium:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
-friedegglarge:{ca:49,mg:10,k:121,na:148,fe:1.14,zn:1.00,cu:0.01,se:29.4,va:174,vc:0,ve:1.09,b1:0.07,b2:0.49,b6:0.11,b12:1.06,fol:42},
-friedeggmedium:{ca:49,mg:10,k:120,na:152,fe:1.13,zn:1.00,cu:0.01,se:29.2,va:178,vc:0,ve:1.10,b1:0.07,b2:0.48,b6:0.11,b12:1.05,fol:42},
+friedegglarge:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
+friedeggmedium:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
 shrimp:{ca:70,mg:39,k:259,na:111,fe:0.51,zn:1.64,cu:0.19,se:49.5,va:90,vc:0,ve:2.20,b1:0.02,b2:0.02,b6:0.24,b12:1.66,fol:24},
 oyster:{ca:8,mg:22,k:168,na:106,fe:5.11,zn:39.3,cu:1.58,se:77.0,va:45,vc:8.0,ve:0.85,b1:0.12,b2:0.23,b6:0.05,b12:16.0,fol:10},
 beef:{ca:12,mg:22,k:330,na:60,fe:2.10,zn:4.50,cu:0.08,se:21.0,va:2,vc:0,ve:0.15,b1:0.06,b2:0.18,b6:0.38,b12:2.20,fol:8},
+beef_cooked:{ca:16,mg:28,k:410,na:75,fe:2.80,zn:6.00,cu:0.11,se:28.0,va:3,vc:0,ve:0.20,b1:0.07,b2:0.22,b6:0.45,b12:2.90,fol:10},
 mince:{ca:18,mg:19,k:270,na:66,fe:1.94,zn:4.18,cu:0.06,se:16.4,va:4,vc:0,ve:0.17,b1:0.05,b2:0.15,b6:0.32,b12:2.14,fol:7},
+mince_cooked:{ca:24,mg:24,k:335,na:82,fe:2.55,zn:5.50,cu:0.08,se:21.5,va:5,vc:0,ve:0.22,b1:0.05,b2:0.19,b6:0.38,b12:2.75,fol:8},
 lambshank:{ca:14,mg:22,k:280,na:68,fe:1.85,zn:4.10,cu:0.11,se:22.0,va:0,vc:0,ve:0.16,b1:0.11,b2:0.22,b6:0.15,b12:2.45,fol:18},
 lamb:{ca:12,mg:21,k:265,na:62,fe:1.65,zn:3.65,cu:0.10,se:20.0,va:0,vc:0,ve:0.18,b1:0.11,b2:0.21,b6:0.14,b12:2.35,fol:16},
+lamb_cooked:{ca:16,mg:26,k:325,na:76,fe:2.15,zn:4.75,cu:0.13,se:26.0,va:0,vc:0,ve:0.22,b1:0.11,b2:0.26,b6:0.16,b12:2.95,fol:19},
 chicken:{ca:5,mg:28,k:334,na:45,fe:0.37,zn:0.68,cu:0.04,se:22.8,va:9,vc:0,ve:0.56,b1:0.09,b2:0.18,b6:0.81,b12:0.21,fol:9},
+chicken_cooked:{ca:7,mg:32,k:390,na:55,fe:0.48,zn:0.90,cu:0.05,se:28.5,va:11,vc:0,ve:0.68,b1:0.09,b2:0.21,b6:0.92,b12:0.25,fol:10},
+chickenthighs:{ca:8,mg:22,k:256,na:76,fe:0.81,zn:1.58,cu:0.06,se:18.5,va:14,vc:0,ve:0.42,b1:0.08,b2:0.21,b6:0.44,b12:0.42,fol:8},
+chickenthighs_cooked:{ca:11,mg:26,k:305,na:95,fe:1.05,zn:2.05,cu:0.08,se:24.0,va:18,vc:0,ve:0.52,b1:0.08,b2:0.25,b6:0.48,b12:0.52,fol:9},
 liver:{ca:5,mg:18,k:313,na:69,fe:4.90,zn:4.00,cu:9.76,se:39.7,va:4968,vc:1.3,ve:0.38,b1:0.19,b2:2.76,b6:1.08,b12:59.3,fol:290},
 cod:{ca:16,mg:32,k:413,na:54,fe:0.38,zn:0.45,cu:0.03,se:33.1,va:12,vc:1.0,ve:0.64,b1:0.08,b2:0.07,b6:0.25,b12:0.91,fol:7},
+cod_cooked:{ca:20,mg:40,k:515,na:68,fe:0.48,zn:0.56,cu:0.04,se:41.5,va:14,vc:1.0,ve:0.78,b1:0.09,b2:0.08,b6:0.28,b12:1.10,fol:8},
 otherfish:{ca:20,mg:29,k:380,na:62,fe:0.65,zn:0.60,cu:0.05,se:36.0,va:28,vc:0.5,ve:0.95,b1:0.10,b2:0.12,b6:0.35,b12:2.80,fol:12},
 butter:{ca:24,mg:2,k:24,na:643,fe:0.02,zn:0.09,cu:0,se:1.0,va:684,vc:0,ve:2.32,b1:0.01,b2:0.03,b6:0,b12:0.17,fol:3},
 coconut:{ca:0,mg:0,k:0,na:0,fe:0.04,zn:0,cu:0,se:0,va:0,vc:0,ve:0.09,b1:0,b2:0,b6:0,b12:0,fol:0},
@@ -911,14 +974,22 @@ S.recipes.forEach(r=>r.items.forEach(it=>{
 MICRO_DEFS.forEach(m=>{out[m.k]+=itemMicro(it,m.k);});
 }));
 return out;}
+function formatMicroList(getRateFn){
+const parts=MICRO_DEFS.map(m=>{
+const v=getRateFn(m.k)||0;
+if(v<=0)return null;
+return m.n+' '+round(v,m.d)+' '+m.u;
+}).filter(Boolean);
+return parts.length?parts.join(' · '):'None recorded';
+}
 const CATS=[
-{k:'carb',t:'Carbohydrates',cap:'Net peeled/trimmed weight — fruit, honey, starch, breads, vegetables.'},
-{k:'prot',t:'Proteins',cap:'Cheeses, gelatin, shellfish, raw ruminant/poultry/fish, peeled eggs. Balance muscle meats with gelatin.'},
+{k:'carb',t:'Carbohydrates',cap:'Net peeled/trimmed weight — fruit, honey, starch, breads, raw & cooked vegetables.'},
+{k:'prot',t:'Proteins',cap:'Cheeses, gelatin, shellfish, raw & cooked meats/fish, peeled eggs. Balance muscle meats with gelatin.'},
 {k:'other',t:'Other optional essentials',cap:'Cooking fats — saturated first; olive oil is mostly MUFA but carries PUFA.'}
 ];
 const SWEET=new Set(['honey','sugar']);
 const SMALL=new Set(['gelatin','cocoa','honey','sugar','butter','coconut','oliveoil']);
-const FRUITS=['banana','mango','kiwi','apple','pear','berries','melon','orange'];
+const FRUITS=['banana','mango','kiwi','apple','pear','berries','melon','orange','papaya','pineapple','cherries','watermelon','pomarils'];
 const AI={fruit:{el:'amtFruit',on:'onFruit',food:null,def:100,min:0,max:250,step:25},
 cocoa:{el:'amtCocoa',on:'onCocoa',food:'cocoa',def:5,min:0,max:20,step:1},
 honey:{el:'amtHoney',on:'onHoney',food:'honey',def:15,min:0,max:40,step:5},
@@ -1017,6 +1088,7 @@ const SLOTS=['Breakfast','Lunch','Snack','Dinner'];
 /* ---------- state ---------- */
 const S={age:null,gender:'',height:null,weight:null,act:null,goal:null,
 excl:new Set(),sel:new Set(),topOrder:[],openSlots:new Set(),recipes:[],targets:null,
+libQuery:'',
 history:[],lastResetDate:'',
 sm:{base:'milk',vol:300,fruit:'banana',
 on:{fruit:true,cocoa:true,honey:true,sugar:false,gelatin:false,coconut:false},
@@ -1091,10 +1163,12 @@ const totK=round(kcal100*g/100);
 const totP=round(p*g/100,1);
 const totF=round(f*g/100,1);
 const totC=round(c*g/100,1);
+const microText=formatMicroList(k=>foodMicroRate(it.f.id,k,0));
 $('ePreview').innerHTML=
 '<strong>Per 100 g:</strong> '+kcal100+' kcal · Carbs '+round(c,1)+'% · Protein <strong>'+round(p,1)+'%</strong> · Fat <strong>'+round(f,1)+'%</strong><br>'+
 '<strong>This portion ('+g+' g):</strong> '+totK+' kcal · C '+totC+' g · P '+totP+' g · F '+totF+' g'+
-'<div class="hint" style="margin-top:4px">Default '+it.f.n+': Protein '+it.f.p+'%, Fat '+it.f.f+'% ('+it.f.kcal+' kcal/100g)</div>';}
+'<div class="hint" style="margin-top:4px">Default '+it.f.n+': Protein '+it.f.p+'%, Fat '+it.f.f+'% ('+it.f.kcal+' kcal/100g)</div>'+
+'<div class="micromini"><strong>Micronutrients (per 100 g):</strong> '+microText+'</div>';}
 $('eProt').addEventListener('input',updateMacroPreview);
 $('eFat').addEventListener('input',updateMacroPreview);
 $('eCancel').onclick=closeMacroEditor;
@@ -1126,7 +1200,57 @@ if(e.key==='Escape'){
 if($('mask').classList.contains('show'))closeModal();
 if($('editMask').classList.contains('show'))closeMacroEditor();
 if($('libMask').classList.contains('show'))closeLibModal();
+if($('microMask').classList.contains('show'))closeMicroBreakdown();
 }});
+
+/* ---------- Micronutrient Food Breakdown Modal ---------- */
+function openMicroBreakdown(k){
+const def=MICRO_DEFS.find(m=>m.k===k);
+if(!def)return;
+const isFem=S.gender==='female';
+const rda=(isFem&&def.rdaF)?def.rdaF:def.rda;
+const byFood=new Map();
+let totalVal=0;
+S.recipes.forEach(r=>r.items.forEach(it=>{
+const amt=itemMicro(it,k);
+if(amt<=0)return;
+totalVal+=amt;
+const prev=byFood.get(it.f.id)||{id:it.f.id,name:it.f.n,grams:0,amt:0};
+prev.grams+=gramsOf(it);
+prev.amt+=amt;
+byFood.set(it.f.id,prev);
+}));
+const rows=[...byFood.values()].sort((a,b)=>b.amt-a.amt);
+$('mbTitle').textContent=def.n+' — Today\'s Food Distribution';
+const rdaPct=rda>0?round(totalVal/rda*100):0;
+$('mbSub').innerHTML='Today\'s total: <strong>'+round(totalVal,def.d)+' '+def.u+'</strong>'+(rda>0?' ('+rdaPct+'% of '+rda+' '+def.u+' daily target)':'');
+if(!rows.length){
+$('mbList').innerHTML='<div class="empty">No foods logged today contain '+def.n+'. Add meals or foods in Sections 3–5 to see their contribution share.</div>';
+}else{
+$('mbList').innerHTML=rows.map(row=>{
+const sharePct=totalVal>0?round(row.amt/totalVal*100,1):0;
+const barW=totalVal>0?Math.min(100,row.amt/totalVal*100):0;
+return '<div class="bdrow">'+
+'<div class="bdtop"><strong>'+row.name+' <span class="hint" style="font-weight:400">('+round(row.grams)+' g)</span></strong>'+
+'<span><strong>'+sharePct+'%</strong> <span class="hint">('+round(row.amt,def.d)+' '+def.u+')</span></span></div>'+
+'<div class="bdbar"><i style="width:'+barW+'%"></i></div>'+
+'</div>';
+}).join('');
+}
+$('mbStats').innerHTML=[
+'Contributing foods: '+rows.length,
+'Daily target: '+rda+' '+def.u,
+'Total today: '+round(totalVal,def.d)+' '+def.u
+].map(s=>'<span>'+s+'</span>').join('');
+$('microMask').classList.add('show');
+}
+function closeMicroBreakdown(){$('microMask').classList.remove('show');}
+$('mbClose').onclick=closeMicroBreakdown;
+$('microMask').addEventListener('click',e=>{if(e.target===$('microMask'))closeMicroBreakdown();});
+$('microGrid').addEventListener('click',e=>{
+const card=e.target.closest('.mic[data-mk]');
+if(card)openMicroBreakdown(card.dataset.mk);
+});
 
 /* ---------- Library Item Defaults & Custom Item Modal ---------- */
 let libCtx=null; // { mode: 'edit'|'create', id: string|null, align: Array<{id,pct}> }
@@ -1297,9 +1421,16 @@ $('lKcal').value=round(c*4+p*4+f*9,1);
 }
 const k=Math.max(0,parseFloat($('lKcal').value)||0);
 const std=Math.max(1,parseFloat($('lStd').value)||100);
+const stats=libCtx?computeBlendStats(libCtx.align):{count:0};
+const microText=formatMicroList(mk=>{
+if(stats.count>0)return stats.micros[mk]||0;
+if(libCtx&&libCtx.mode==='edit'&&libCtx.id)return foodMicroRate(libCtx.id,mk,0);
+return 0;
+});
 $('lPreview').innerHTML=
 '<strong>Per 100 g:</strong> '+round(k,1)+' kcal · Carbs '+round(c,1)+' g · Protein '+round(p,1)+' g · Fat '+round(f,1)+' g · PUFA '+round(pufa,2)+' g<br>'+
-'<strong>Standard portion ('+round(std)+' g):</strong> '+round(k*std/100)+' kcal · C '+round(c*std/100,1)+' g · P '+round(p*std/100,1)+' g · F '+round(f*std/100,1)+' g · PUFA '+round(pufa*std/100,2)+' g';
+'<strong>Standard portion ('+round(std)+' g):</strong> '+round(k*std/100)+' kcal · C '+round(c*std/100,1)+' g · P '+round(p*std/100,1)+' g · F '+round(f*std/100,1)+' g · PUFA '+round(pufa*std/100,2)+' g'+
+'<div class="micromini"><strong>Micronutrients (per 100 g):</strong> '+microText+'</div>';
 }
 ['lCarb','lProt','lFat','lPufa','lKcal','lStd'].forEach(id=>$(id).addEventListener('input',updateLibPreview));
 $('lAutoKcal').addEventListener('change',e=>{
@@ -1614,9 +1745,33 @@ const alignNote=(Array.isArray(f.align)&&f.align.length)
 :'';
 return '<div class="food'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g'+extra+alignNote+'">'+flag+plus+editBtn+svg(f.ic,44)+'<div class="n">'+f.n+'</div><div class="p">'+portion+' · '+round(f.kcal*f.std/100)+' kcal</div></div>';}
 function renderLibrary(){
-$('library').innerHTML=CATS.map(c=>'<div class="cat"><div class="cathead"><h3>'+c.t+'</h3><button type="button" class="additembtn" data-new-cat="'+c.k+'">+ New</button></div><div class="cap">'+c.cap+'</div><div class="foods">'+
-sortByTop(FOODS.filter(f=>f.cat===c.k&&!f.hidden)).map(foodCard).join('')+'</div></div>').join('');
+const q=(S.libQuery||'').trim().toLowerCase();
+$('library').innerHTML=CATS.map(c=>{
+const list=sortByTop(FOODS.filter(f=>f.cat===c.k&&!f.hidden&&(!q||f.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q))));
+const inner=list.length?list.map(foodCard).join(''):'<div class="hint" style="padding:8px 2px">No matching items in '+c.t.toLowerCase()+'.</div>';
+return '<div class="cat"><div class="cathead"><h3>'+c.t+'</h3><button type="button" class="additembtn" data-new-cat="'+c.k+'">+ New</button></div><div class="cap">'+c.cap+'</div><div class="foods">'+
+inner+'</div></div>';
+}).join('');
 refreshSelCount();}
+$('libSearch').addEventListener('click',e=>e.stopPropagation());
+$('libSearch').addEventListener('keydown',e=>{
+if(e.key===' ')e.stopPropagation();
+if(e.key==='Escape'&&$('libSearch').value){e.stopPropagation();$('libSearch').value='';S.libQuery='';$('libSearchClear').classList.remove('show');renderLibrary();}
+});
+$('libSearch').addEventListener('input',e=>{
+S.libQuery=e.target.value;
+$('libSearchClear').classList.toggle('show',S.libQuery.length>0);
+renderLibrary();
+});
+$('libSearchClear').addEventListener('click',e=>{
+e.preventDefault();
+e.stopPropagation();
+$('libSearch').value='';
+S.libQuery='';
+$('libSearchClear').classList.remove('show');
+renderLibrary();
+$('libSearch').focus();
+});
 function refreshSelCount(){
 $('selcount').textContent=S.sel.size+' item'+(S.sel.size===1?'':'s')+' selected';
 $('addSel').disabled=S.sel.size===0;
@@ -1800,7 +1955,7 @@ const cap=Math.max(1,Math.floor(hi/(p1.eggG||50)));
 items.set(p1.id,{f:p1,n:Math.max(1,Math.min(cap,want))});
 }else put(p1,tP/(p1.p/100),p1.std*0.3,hi);}
 if(S.sel.has('gelatin')&&!items.has('gelatin')){
-const muscle=p1&&['chicken','beef','mince','lambshank','lamb','cod','otherfish','shrimp'].includes(p1.id);
+const muscle=p1&&['chicken','chicken_cooked','chickenthighs','chickenthighs_cooked','beef','beef_cooked','mince','mince_cooked','lambshank','lamb','lamb_cooked','cod','cod_cooked','otherfish','shrimp'].includes(p1.id);
 if(muscle||Math.random()<0.5){const left=rem.p-sum('p');
 if(left>4)put(FMAP.gelatin,Math.min(15,left*0.2/0.85),5,15);}}
 if(others.length&&sum('f')<tF*0.85&&sum('kcal')<budget*0.85){
@@ -1860,27 +2015,34 @@ if(has('oats'))steps.push('Simmer '+g('oats')+' g oats in milk or water until so
 if(has('carrotsalad'))steps.push('Shred enough raw carrot for '+g('carrotsalad')+' g salad; dress with vinegar, coconut oil and salt.');
 if(has('mushroom'))steps.push('Slice '+g('mushroom')+' g trimmed mushrooms and cook thoroughly in butter or coconut oil.');
 if(has('beef'))steps.push('Brown '+g('beef')+' g raw diced beef, add water and simmer until tender.');
+if(has('beef_cooked'))steps.push('Weigh '+g('beef_cooked')+' g cooked lean beef / steak and warm gently.');
 if(has('mince'))steps.push('Cook '+g('mince')+' g raw mince in butter — as a sauce or shaped into meatballs.');
+if(has('mince_cooked'))steps.push('Weigh '+g('mince_cooked')+' g cooked beef mince and warm gently.');
 if(has('lambshank'))steps.push('Braise '+g('lambshank')+' g raw boneless lamb shank slowly in salted water or broth until tender (rich in natural gelatin).');
 if(has('lamb'))steps.push('Sear or slow-cook '+g('lamb')+' g raw lamb meat; pair with gelatin or broth to balance amino acids.');
+if(has('lamb_cooked'))steps.push('Weigh '+g('lamb_cooked')+' g cooked lamb meat; pair with gelatin or broth to balance amino acids.');
 if(has('chicken'))steps.push('Poach or gently sear '+g('chicken')+' g raw chicken breast; pair with gelatin to balance the amino acids.');
+if(has('chicken_cooked'))steps.push('Weigh '+g('chicken_cooked')+' g cooked chicken breast; pair with gelatin to balance the amino acids.');
+if(has('chickenthighs'))steps.push('Poach, braise or roast '+g('chickenthighs')+' g raw skinless chicken thighs; pair with gelatin to balance the amino acids.');
+if(has('chickenthighs_cooked'))steps.push('Weigh '+g('chickenthighs_cooked')+' g cooked skinless chicken thighs; pair with gelatin to balance the amino acids.');
 if(has('liver'))steps.push('Slice '+g('liver')+' g raw liver thin and sear briefly (once weekly at most).');
 if(has('shrimp'))steps.push('Weigh '+g('shrimp')+' g cooked peeled shrimp (or quick-sear raw shrimp for 2–3 minutes).');
 if(has('oyster'))steps.push('Warm '+g('oyster')+' g shucked oysters gently in their liquor.');
 if(has('cod'))steps.push('Bake or steam '+g('cod')+' g raw cod until just opaque.');
+if(has('cod_cooked'))steps.push('Weigh '+g('cod_cooked')+' g cooked cod and warm gently.');
 if(has('otherfish'))steps.push('Bake, poach or pan-cook '+g('otherfish')+' g raw fish (5% fat) gently until flaky.');
 items.filter(i=>i.f.unit==='egg').forEach(it=>{
-if(it.f.butterPerEgg){
-const bTot=round(it.n*it.f.butterPerEgg,1);
-const rawG=round(it.n*(it.f.eggG-it.f.butterPerEgg),1);
-steps.push('Fry '+it.n+' egg'+(it.n>1?'s':'')+' ('+rawG+' g egg) gently in '+bTot+' g butter ('+it.f.butterPerEgg+' g butter per egg; '+gramsOf(it)+' g total).');
-}else{
-steps.push('Cook '+it.n+' egg'+(it.n>1?'s':'')+' ('+gramsOf(it)+' g) — boiled, or beaten into an omelette.');
-}});
+const isFried=it.f.id.indexOf('fried')===0;
+steps.push((isFried?'Fry ':'Cook ')+it.n+' egg'+(it.n>1?'s':'')+' ('+gramsOf(it)+' g)'+(isFried?' gently in your chosen fat.':' — boiled, or beaten into an omelette.'));
+});
 if(has('onion'))steps.push('Soften '+g('onion')+' g onion in the fat before adding other ingredients.');
-if(has('tomato'))steps.push('Add '+g('tomato')+' g tomato and cook down.');
+if(has('tomato'))steps.push('Slice or add '+g('tomato')+' g raw tomato.');
+if(has('tomato_cooked'))steps.push('Simmer or add '+g('tomato_cooked')+' g cooked tomato.');
 if(has('carrot'))steps.push('Simmer '+g('carrot')+' g carrot until soft.');
 if(has('squash'))steps.push('Add '+g('squash')+' g squash and cook until tender.');
+if(has('zucchini'))steps.push('Slice '+g('zucchini')+' g raw zucchini fresh on the side.');
+if(has('zucchini_cooked'))steps.push('Sauté or steam '+g('zucchini_cooked')+' g cooked zucchini until tender.');
+if(has('bamboo'))steps.push('Rinse and simmer '+g('bamboo')+' g cooked bamboo shoots until tender.');
 if(has('cucumber'))steps.push('Slice '+g('cucumber')+' g cucumber fresh on the side.');
 if(has('butter'))steps.push('Use '+g('butter')+' g butter for cooking or finishing.');
 if(has('coconut'))steps.push('Use '+g('coconut')+' g coconut oil (stable, low PUFA).');
@@ -2239,7 +2401,7 @@ const avgPct=rda>0?round(avg/rda*100):0;
 const barWidth=rda>0?Math.min(100,cur/rda*100):0;
 const barCls=cur<rda*0.5?' low':(m.k==='na'&&cur>2300?' high':(todayPct>130?' turq':''));
 const toneCls=pctToneClass(avgPct);
-return '<div class="mic">'+
+return '<div class="mic" data-mk="'+m.k+'" role="button" tabindex="0" title="Click to see percentage breakdown by food for '+m.n+'">'+
 '<div class="mh"><span>'+m.n+'</span><span class="tpct '+toneCls+'" title="30-day trailing average percentage of daily target">30d avg: '+avgPct+'%</span></div>'+
 '<div class="mv">'+round(avg,m.d)+' <span class="ms">/ '+rda+' '+m.u+' (30d avg)</span></div>'+
 '<div class="ms">Today: <strong>'+round(cur,m.d)+' '+m.u+'</strong> ('+todayPct+'%)</div>'+
@@ -2247,39 +2409,42 @@ return '<div class="mic">'+
 '</div>';}).join('');
 
 autosave();}
-function renderAll(){renderMeals();renderLibrary();renderDrinks();fillBuilder();renderRecipes();update();}
 
-/* ---------- boot ---------- */
-try{
+/* ---------- master render & startup ---------- */
+function renderAll(){
+renderMeals();
+renderLibrary();
+renderDrinks();
+fillBuilder();
+renderRecipes();
+renderSaved();
+update();
+}
+
+(function init(){
 loadLibraryStorage();
-renderAll();renderSaved();
-(function(){
 let restored=false;
+try{
 const ls=store();
 if(ls){
-try{const a=JSON.parse(ls.getItem(AUTO)||'null');
-if(a&&restore(a)){restored=true;$('saveState').textContent='Restored your last session.';}}catch(e){}
+const autoRaw=ls.getItem(AUTO);
+if(autoRaw)restored=restore(JSON.parse(autoRaw));
 }
+}catch(e){}
 if(!restored){
 try{
-const c=JSON.parse(getCookie(COOKIE_KEY)||'null');
-if(c&&restore(c))$('saveState').textContent='Restored preferences from cookie.';
+const cRaw=getCookie(COOKIE_KEY);
+if(cRaw){
+const prefs=JSON.parse(cRaw);
+if(prefs&&prefs.profile){
+restore({profile:prefs.profile,sel:prefs.sel||[],topOrder:prefs.topOrder||[],sm:prefs.sm,recipes:[]});
+restored=true;
+}
+}
 }catch(e){}
 }
-if(S.age&&S.gender&&S.height&&S.weight){
-const r1=$('row1Det');if(r1)r1.open=false;
-}
+if(!restored)renderAll();
 })();
-setInterval(refreshSelCount,60000);
-}catch(err){
-const wrap=document.querySelector('.wrap');
-if(wrap){
-const box=document.createElement('div');
-box.className='alert';
-box.textContent='Startup error: '+(err&&err.message?err.message:String(err));
-wrap.prepend(box);
-}
-}
 </script>
 </body>
 </html>
