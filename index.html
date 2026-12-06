@@ -57,6 +57,21 @@ h1{font-size:22px;margin:0}
 .editgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 @media(max-width:520px){.editgrid{grid-template-columns:1fr}}
 .editbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fffdf9;font-size:13px;margin-bottom:14px}
+.alignbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f9f6ee;margin-bottom:12px}
+.alignhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.alignrow{display:grid;grid-template-columns:1fr 78px 28px;gap:6px;align-items:center;margin-bottom:6px;position:relative}
+.alignrow input{padding:6px 8px;font-size:13px}
+.alignrow .xdel{height:30px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.acwrap{position:relative;width:100%}
+.aclist{position:absolute;left:0;right:0;top:calc(100% + 2px);background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.14);max-height:190px;overflow-y:auto;z-index:90;display:none}
+.aclist.show{display:block}
+.acitem{padding:7px 10px;font-size:12.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #f5f0e6}
+.acitem:last-child{border-bottom:0}
+.acitem:hover,.acitem.active{background:#eef7f3;color:#1f634b}
+.acitem .accat{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.acempty{padding:7px 10px;font-size:12px;color:var(--muted)}
+.alignmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.alignmicros{font-size:11.5px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);line-height:1.45}
 .grid{display:grid;gap:14px}
 .g6{grid-template-columns:repeat(6,1fr)}
 .g5{grid-template-columns:repeat(5,1fr)}
@@ -204,7 +219,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v2.6</strong><span>Updated 2026-12-05</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v2.8</strong><span>Updated 2026-12-06</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -448,34 +463,32 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <!-- LIBRARY ITEM DEFAULTS & CUSTOM ITEM MODAL -->
 <div class="mask" id="libMask">
 <div class="modal">
-<h3 id="lTitle">Edit Default Food Values</h3>
-<div class="sub2" id="lSub">Edit per-100 g defaults. Changes persist across reloads.</div>
+<h3 id="lTitle">Add Custom Food or Drink</h3>
+<div class="sub2" id="lSub">Create a new item for your library. Values are per 100 g.</div>
 <div class="editgrid">
-<div>
+<div style="grid-column:span 2">
 <label class="f" for="lName">Item Name</label>
-<input id="lName" type="text" placeholder="e.g. Raw honey">
+<input id="lName" type="text" placeholder="e.g. Orange Juice Jelly">
 </div>
 <div>
 <label class="f" for="lCat">Category</label>
 <select id="lCat">
-<option value="carb">Carbohydrates</option>
-<option value="prot">Proteins</option>
-<option value="other">Other optional essentials</option>
-<option value="drink">Drinks / smoothies</option>
+<option value="carb">Carbohydrate</option>
+<option value="prot">Protein</option>
+<option value="other">Other / Fat</option>
+<option value="drink">Drink / Smoothie</option>
 </select>
 </div>
-</div>
-<div class="editgrid">
 <div>
-<label class="f" for="lStd">Standard portion (g)</label>
-<input id="lStd" type="number" min="1" max="2000" step="1">
+<label class="f" for="lStd">Standard Portion (g)</label>
+<input id="lStd" type="number" min="1" max="1000" step="1" value="100">
 </div>
-<div>
+<div style="grid-column:span 2">
 <label class="f" for="lKcal">Energy (kcal / 100 g)</label>
-<input id="lKcal" type="number" min="0" max="1000" step="0.1">
+<input id="lKcal" type="number" min="0" max="900" step="0.1">
 </div>
 </div>
-<div class="editgrid" style="grid-template-columns:repeat(3,1fr)">
+<div class="editgrid" style="grid-template-columns:repeat(4,1fr)">
 <div>
 <label class="f" for="lCarb">Carbs (g / 100 g)</label>
 <input id="lCarb" type="number" min="0" max="100" step="0.1">
@@ -488,13 +501,39 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <label class="f" for="lFat">Fat (g / 100 g)</label>
 <input id="lFat" type="number" min="0" max="100" step="0.1">
 </div>
+<div>
+<label class="f" for="lPufa">PUFA (g / 100 g)</label>
+<input id="lPufa" type="number" min="0" max="100" step="0.01">
 </div>
-<div style="margin-bottom:10px">
+</div>
+<div style="margin-bottom:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
 <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
 <input type="checkbox" id="lAutoKcal" style="width:15px;height:15px;accent-color:var(--accent)">
 Auto-calculate kcal from macros (4 × C + 4 × P + 9 × F)
 </label>
 </div>
+
+<!-- Micronutrients & PUFA Reference Alignment -->
+<div class="alignbox">
+<div class="alignhead">
+<strong style="font-size:12.5px">Micronutrients &amp; PUFA alignment</strong>
+<span class="pill" id="lAlignTotal">No alignment (0%)</span>
+</div>
+<div class="hint" style="font-size:11.5px;margin-bottom:7px">Align this item's micronutrients &amp; PUFA with existing library foods by weight percentage (e.g. 90% Orange juice + 10% Gelatin).</div>
+<div id="lAlignRows"></div>
+<div class="alignmeta">
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="additembtn" id="lAddAlignRow">+ Add reference food</button>
+<button type="button" class="additembtn" id="lSyncMacrosBtn" style="color:var(--accent);border-color:#f0c48a" title="Copy weighted kcal, carbs, protein &amp; fat from the blend above">Sync macros from blend</button>
+</div>
+<label style="display:flex;align-items:center;gap:5px;font-size:11.5px;cursor:pointer;color:var(--ink)">
+<input type="checkbox" id="lAutoPufa" checked style="width:14px;height:14px;accent-color:var(--accent2)">
+Auto-set PUFA from blend
+</label>
+</div>
+<div class="alignmicros" id="lAlignPreview">Add reference foods above to inherit their micronutrient profile and PUFA density.</div>
+</div>
+
 <div id="lExclWrap" style="margin-bottom:12px">
 <label class="f">Exclusions / tags (optional)</label>
 <div class="chips" id="lExcl">
@@ -669,11 +708,16 @@ FMAP.egg_m=FMAP.eggmedium;
 /* Snapshot original built-in defaults so they can be restored anytime */
 const BASE_FOODS={};
 FOODS.forEach(f=>{
-BASE_FOODS[f.id]={n:f.n,cat:f.cat,kcal:f.kcal,c:f.c,p:f.p,f:f.f,std:f.std,ex:[...(f.ex||[])]};
+BASE_FOODS[f.id]={n:f.n,cat:f.cat,kcal:f.kcal,c:f.c,p:f.p,f:f.f,pufa:f.pufa,std:f.std,ex:[...(f.ex||[])]};
 });
 const LIB_STORE_KEY='peatPlannerLibrary_v1';
-let foodOverrides={}; // { [id]: { n, cat, kcal, c, p, f, std, ex } }
-let customFoods=[];   // [ { id, n, cat, ic, kcal, c, p, f, pufa, std, step, milky, ex, custom:true } ]
+let foodOverrides={}; // { [id]: { n, cat, kcal, c, p, f, pufa, std, ex, align } }
+let customFoods=[];   // [ { id, n, cat, ic, kcal, c, p, f, pufa, std, step, milky, ex, align, custom:true } ]
+
+function normalizeAlign(arr){
+if(!Array.isArray(arr))return [];
+return arr.map(x=>({id:String(x.id||''),pct:Math.max(0,parseFloat(x.pct)||0)})).filter(x=>x.id&&x.pct>0);
+}
 
 function loadLibraryStorage(){
 try{
@@ -708,8 +752,9 @@ FOODS.splice(i,1);
 FOODS.forEach(f=>{
 const base=BASE_FOODS[f.id];
 if(!base)return;
-f.n=base.n;f.cat=base.cat;f.kcal=base.kcal;f.c=base.c;f.p=base.p;f.f=base.f;f.std=base.std;f.ex=[...base.ex];
+f.n=base.n;f.cat=base.cat;f.kcal=base.kcal;f.c=base.c;f.p=base.p;f.f=base.f;f.pufa=base.pufa;f.std=base.std;f.ex=[...base.ex];
 delete f.editedDefault;
+delete f.align;
 const ov=foodOverrides[f.id];
 if(ov){
 if(typeof ov.n==='string'&&ov.n.trim())f.n=ov.n.trim();
@@ -718,8 +763,11 @@ if(typeof ov.kcal==='number')f.kcal=ov.kcal;
 if(typeof ov.c==='number')f.c=ov.c;
 if(typeof ov.p==='number')f.p=ov.p;
 if(typeof ov.f==='number')f.f=ov.f;
+if(typeof ov.pufa==='number')f.pufa=ov.pufa;
 if(typeof ov.std==='number'&&ov.std>0)f.std=ov.std;
 if(Array.isArray(ov.ex))f.ex=[...ov.ex];
+const al=normalizeAlign(ov.align);
+if(al.length)f.align=al;
 f.editedDefault=true;
 }
 });
@@ -727,6 +775,7 @@ f.editedDefault=true;
 const catIcons={carb:'potato',prot:'cheese',other:'butter',drink:'smoothie'};
 customFoods.forEach(cf=>{
 if(!cf||!cf.id)return;
+const al=normalizeAlign(cf.align);
 const item={
 id:cf.id,
 n:cf.n||'Custom item',
@@ -743,6 +792,7 @@ milky:cf.cat==='drink'?(cf.milky!==undefined?cf.milky:true):false,
 ex:Array.isArray(cf.ex)?[...cf.ex]:[],
 custom:true
 };
+if(al.length)item.align=al;
 FOODS.push(item);
 FMAP[item.id]=item;
 });
@@ -841,9 +891,20 @@ const MICRO_DEFS=[
 {k:'fol',n:'Folate',u:'mcg',d:0,rda:400}
 ];
 function emptyMicros(){const o={};MICRO_DEFS.forEach(m=>o[m.k]=0);return o;}
+function foodMicroRate(foodId,k,depth){
+if(!foodId||(depth||0)>5)return 0;
+const fObj=FMAP[foodId];
+if(fObj&&Array.isArray(fObj.align)&&fObj.align.length){
+const totPct=fObj.align.reduce((s,a)=>s+(a.pct||0),0);
+if(totPct>0){
+return fObj.align.reduce((s,a)=>s+foodMicroRate(a.id,k,(depth||0)+1)*(a.pct/totPct),0);
+}
+}
+const m=MICROS[foodId];
+return (m&&typeof m[k]==='number')?m[k]:0;
+}
 function itemMicro(it,k){
-const m=MICROS[it.f.id];if(!m||!m[k])return 0;
-return m[k]*gramsOf(it)/100;}
+return foodMicroRate(it.f.id,k,0)*gramsOf(it)/100;}
 function usedMicros(){
 const out=emptyMicros();
 S.recipes.forEach(r=>r.items.forEach(it=>{
@@ -1068,13 +1129,137 @@ if($('libMask').classList.contains('show'))closeLibModal();
 }});
 
 /* ---------- Library Item Defaults & Custom Item Modal ---------- */
-let libCtx=null; // { mode: 'edit'|'create', id: string|null }
+let libCtx=null; // { mode: 'edit'|'create', id: string|null, align: Array<{id,pct}> }
+
+function computeBlendStats(rows){
+const clean=normalizeAlign(rows).filter(r=>FMAP[r.id]);
+const totPct=clean.reduce((s,r)=>s+r.pct,0);
+const out={totPct,count:clean.length,kcal:0,c:0,p:0,f:0,pufa:0,micros:emptyMicros()};
+if(!totPct)return out;
+clean.forEach(r=>{
+const w=r.pct/totPct;
+const ref=FMAP[r.id];
+out.kcal+=ref.kcal*w;
+out.c+=ref.c*w;
+out.p+=ref.p*w;
+out.f+=ref.f*w;
+out.pufa+=ref.pufa*w;
+MICRO_DEFS.forEach(m=>{out.micros[m.k]+=foodMicroRate(r.id,m.k,0)*w;});
+});
+return out;
+}
+
+function renderAlignRows(){
+if(!libCtx)return;
+const box=$('lAlignRows');
+if(!libCtx.align.length){
+box.innerHTML='';
+}else{
+box.innerHTML=libCtx.align.map((row,idx)=>{
+const ref=row.id?FMAP[row.id]:null;
+const valStr=ref?ref.n:(row.query||'');
+return '<div class="alignrow" data-arow="'+idx+'">'+
+'<div class="acwrap">'+
+'<input type="text" autocomplete="off" placeholder="Type a food (e.g. milk, gelatin)…" value="'+valStr.replace(/"/g,'&quot;')+'" data-afield="search" data-aidx="'+idx+'">'+
+'<div class="aclist" data-aclist="'+idx+'"></div>'+
+'</div>'+
+'<input type="number" min="0" max="1000" step="1" value="'+row.pct+'" data-afield="pct" data-aidx="'+idx+'" title="Percentage weight">'+
+'<button type="button" class="xdel" data-adel="'+idx+'" title="Remove reference">×</button>'+
+'</div>';
+}).join('');
+}
+$('lAddAlignRow').disabled=libCtx.align.length>=4;
+updateAlignPreview();
+}
+
+function showAlignSuggestions(idx,query){
+if(!libCtx)return;
+const listEl=$('lAlignRows').querySelector('[data-aclist="'+idx+'"]');
+if(!listEl)return;
+const excludeId=libCtx.id||'';
+const q=(query||'').trim().toLowerCase();
+const matches=FOODS.filter(f=>!f.hidden&&f.id!==excludeId&&(!q||f.n.toLowerCase().includes(q)||f.cat.toLowerCase().includes(q)))
+.slice().sort((a,b)=>{
+if(!q)return a.n.localeCompare(b.n);
+const as=a.n.toLowerCase().startsWith(q)?0:1;
+const bs=b.n.toLowerCase().startsWith(q)?0:1;
+return as-bs||a.n.localeCompare(b.n);
+}).slice(0,18);
+if(!matches.length){
+listEl.innerHTML='<div class="acempty">No matching library foods</div>';
+}else{
+listEl.innerHTML=matches.map((f,mIdx)=>
+'<div class="acitem'+(mIdx===0?' active':'')+'" data-acpick="'+idx+'" data-fid="'+f.id+'">'+
+'<span>'+f.n+'</span><span class="accat">'+f.cat+'</span>'+
+'</div>'
+).join('');
+}
+listEl.classList.add('show');
+}
+
+function hideAllAlignLists(){
+$('lAlignRows').querySelectorAll('.aclist').forEach(el=>el.classList.remove('show'));
+}
+
+function pickAlignFood(idx,fid){
+if(!libCtx||!libCtx.align[idx]||!FMAP[fid])return;
+libCtx.align[idx].id=fid;
+libCtx.align[idx].query=FMAP[fid].n;
+const inp=$('lAlignRows').querySelector('input[data-afield="search"][data-aidx="'+idx+'"]');
+if(inp)inp.value=FMAP[fid].n;
+hideAllAlignLists();
+updateAlignPreview();
+updateLibPreview();
+}
+
+function updateAlignPreview(){
+if(!libCtx)return;
+const stats=computeBlendStats(libCtx.align);
+const badge=$('lAlignTotal');
+if(!stats.count){
+badge.textContent='No alignment (0%)';
+badge.className='pill';
+$('lAlignPreview').textContent='Add reference foods above to inherit their micronutrient profile and PUFA density.';
+return;
+}
+const pctDisp=round(stats.totPct,1);
+badge.textContent=pctDisp===100?'Total: 100%':'Total: '+pctDisp+'% (normalized to 100%)';
+badge.className=pctDisp===100?'pct-badge pct-green':'pct-badge pct-yellow';
+if($('lAutoPufa').checked){
+$('lPufa').value=round(stats.pufa,2);
+}
+const topMicros=MICRO_DEFS.map(m=>{
+const rda=m.rda||1;
+const val=stats.micros[m.k]||0;
+return {def:m,val,ratio:val/rda};
+}).filter(x=>x.val>0).sort((a,b)=>b.ratio-a.ratio).slice(0,5);
+const microTxt=topMicros.length
+?topMicros.map(x=>x.def.n+' '+round(x.val,x.def.d)+' '+x.def.u).join(' · ')
+:'None';
+$('lAlignPreview').innerHTML=
+'<strong>Aligned per 100 g:</strong> PUFA <strong>'+round(stats.pufa,2)+' g</strong> · Blend energy '+round(stats.kcal)+' kcal (C '+round(stats.c,1)+' / P '+round(stats.p,1)+' / F '+round(stats.f,1)+' g)<br>'+
+'<strong>Top micronutrients:</strong> '+microTxt;
+}
+
+function syncMacrosFromBlend(){
+if(!libCtx)return;
+const stats=computeBlendStats(libCtx.align);
+if(!stats.count){toast('Select at least one reference food first.');return;}
+$('lCarb').value=round(stats.c,1);
+$('lProt').value=round(stats.p,1);
+$('lFat').value=round(stats.f,1);
+$('lPufa').value=round(stats.pufa,2);
+$('lKcal').value=$('lAutoKcal').checked?round(round(stats.c,1)*4+round(stats.p,1)*4+round(stats.f,1)*9,1):round(stats.kcal,1);
+updateLibPreview();
+toast('Synced kcal, macros & PUFA from reference blend.');
+}
+
 function openLibModal(mode,id,defaultCat){
-libCtx={mode,id:id||null};
 const isCreate=mode==='create';
 const f=isCreate?null:FMAP[id];
 if(!isCreate&&!f)return;
-const isCustom=isCreate||(f&&f.custom);
+const existingAlign=(!isCreate&&f&&Array.isArray(f.align))?f.align.map(x=>({id:x.id,pct:x.pct})):[];
+libCtx={mode,id:id||null,align:existingAlign};
 $('lTitle').textContent=isCreate?'Add Custom Food or Drink':(f.custom?'Edit Custom Item':'Edit Default Values: '+f.n);
 $('lSub').textContent=isCreate
 ?'Create a new item for your library. Values are per 100 g and persist across page reloads.'
@@ -1086,13 +1271,17 @@ $('lStd').value=isCreate?((defaultCat==='drink')?250:100):f.std;
 $('lCarb').value=isCreate?0:round(f.c,1);
 $('lProt').value=isCreate?0:round(f.p,1);
 $('lFat').value=isCreate?0:round(f.f,1);
+$('lPufa').value=isCreate?0:round(f.pufa,2);
 $('lKcal').value=isCreate?0:round(f.kcal,1);
 $('lAutoKcal').checked=isCreate;
 $('lKcal').readOnly=isCreate;
+$('lAutoPufa').checked=isCreate||existingAlign.length>0;
+$('lPufa').readOnly=$('lAutoPufa').checked&&existingAlign.length>0;
 const activeEx=new Set(isCreate?[]:(f.ex||[]));
 [...$('lExcl').children].forEach(ch=>ch.classList.toggle('on',activeEx.has(ch.dataset.lx)));
 $('lDelete').style.display=(!isCreate&&f.custom)?'inline-block':'none';
 $('lReset').style.display=(!isCreate&&!f.custom&&foodOverrides[f.id])?'inline-block':'none';
+renderAlignRows();
 updateLibPreview();
 $('libMask').classList.add('show');
 $('lName').focus();
@@ -1102,19 +1291,119 @@ function updateLibPreview(){
 const c=Math.max(0,parseFloat($('lCarb').value)||0);
 const p=Math.max(0,parseFloat($('lProt').value)||0);
 const f=Math.max(0,parseFloat($('lFat').value)||0);
+const pufa=Math.max(0,parseFloat($('lPufa').value)||0);
 if($('lAutoKcal').checked){
 $('lKcal').value=round(c*4+p*4+f*9,1);
 }
 const k=Math.max(0,parseFloat($('lKcal').value)||0);
 const std=Math.max(1,parseFloat($('lStd').value)||100);
 $('lPreview').innerHTML=
-'<strong>Per 100 g:</strong> '+round(k,1)+' kcal · Carbs '+round(c,1)+' g · Protein '+round(p,1)+' g · Fat '+round(f,1)+' g<br>'+
-'<strong>Standard portion ('+round(std)+' g):</strong> '+round(k*std/100)+' kcal · C '+round(c*std/100,1)+' g · P '+round(p*std/100,1)+' g · F '+round(f*std/100,1)+' g';
+'<strong>Per 100 g:</strong> '+round(k,1)+' kcal · Carbs '+round(c,1)+' g · Protein '+round(p,1)+' g · Fat '+round(f,1)+' g · PUFA '+round(pufa,2)+' g<br>'+
+'<strong>Standard portion ('+round(std)+' g):</strong> '+round(k*std/100)+' kcal · C '+round(c*std/100,1)+' g · P '+round(p*std/100,1)+' g · F '+round(f*std/100,1)+' g · PUFA '+round(pufa*std/100,2)+' g';
 }
-['lCarb','lProt','lFat','lKcal','lStd'].forEach(id=>$(id).addEventListener('input',updateLibPreview));
+['lCarb','lProt','lFat','lPufa','lKcal','lStd'].forEach(id=>$(id).addEventListener('input',updateLibPreview));
 $('lAutoKcal').addEventListener('change',e=>{
 $('lKcal').readOnly=e.target.checked;
 updateLibPreview();
+});
+$('lAutoPufa').addEventListener('change',e=>{
+if(!libCtx)return;
+const hasAlign=computeBlendStats(libCtx.align).count>0;
+$('lPufa').readOnly=e.target.checked&&hasAlign;
+updateAlignPreview();
+updateLibPreview();
+});
+$('lAddAlignRow').onclick=()=>{
+if(!libCtx||libCtx.align.length>=4)return;
+const newIdx=libCtx.align.length;
+libCtx.align.push({id:'',query:'',pct:newIdx===0?100:0});
+renderAlignRows();
+const inp=$('lAlignRows').querySelector('input[data-afield="search"][data-aidx="'+newIdx+'"]');
+if(inp){inp.focus();showAlignSuggestions(newIdx,'');}
+};
+$('lSyncMacrosBtn').onclick=syncMacrosFromBlend;
+$('lAlignRows').addEventListener('focusin',e=>{
+if(!libCtx)return;
+const inp=e.target.closest('input[data-afield="search"]');
+if(inp){
+const idx=+inp.dataset.aidx;
+showAlignSuggestions(idx,inp.value);
+}
+});
+$('lAlignRows').addEventListener('input',e=>{
+if(!libCtx)return;
+const srch=e.target.closest('input[data-afield="search"]');
+if(srch){
+const idx=+srch.dataset.aidx;
+const row=libCtx.align[idx];
+if(row){
+row.query=srch.value;
+if(row.id&&FMAP[row.id]&&FMAP[row.id].n.toLowerCase()!==srch.value.trim().toLowerCase()){
+row.id='';
+updateAlignPreview();
+updateLibPreview();
+}
+}
+showAlignSuggestions(idx,srch.value);
+return;
+}
+const inp=e.target.closest('input[data-afield="pct"]');
+if(inp){
+const idx=+inp.dataset.aidx;
+if(libCtx.align[idx])libCtx.align[idx].pct=Math.max(0,parseFloat(inp.value)||0);
+updateAlignPreview();
+updateLibPreview();
+}
+});
+$('lAlignRows').addEventListener('keydown',e=>{
+if(!libCtx)return;
+const srch=e.target.closest('input[data-afield="search"]');
+if(!srch)return;
+const idx=+srch.dataset.aidx;
+const listEl=$('lAlignRows').querySelector('[data-aclist="'+idx+'"]');
+if(!listEl||!listEl.classList.contains('show'))return;
+const items=[...listEl.querySelectorAll('.acitem')];
+if(!items.length)return;
+let cur=items.findIndex(el=>el.classList.contains('active'));
+if(e.key==='ArrowDown'){
+e.preventDefault();
+if(cur>=0)items[cur].classList.remove('active');
+cur=(cur+1)%items.length;
+items[cur].classList.add('active');
+items[cur].scrollIntoView({block:'nearest'});
+}else if(e.key==='ArrowUp'){
+e.preventDefault();
+if(cur>=0)items[cur].classList.remove('active');
+cur=(cur-1+items.length)%items.length;
+items[cur].classList.add('active');
+items[cur].scrollIntoView({block:'nearest'});
+}else if(e.key==='Enter'){
+e.preventDefault();
+const chosen=items[cur>=0?cur:0];
+if(chosen)pickAlignFood(idx,chosen.dataset.fid);
+}else if(e.key==='Escape'){
+e.stopPropagation();
+hideAllAlignLists();
+}
+});
+$('lAlignRows').addEventListener('mousedown',e=>{
+const pick=e.target.closest('[data-acpick]');
+if(pick){
+e.preventDefault();
+pickAlignFood(+pick.dataset.acpick,pick.dataset.fid);
+}
+});
+$('lAlignRows').addEventListener('click',e=>{
+if(!libCtx)return;
+const del=e.target.closest('[data-adel]');
+if(del){
+libCtx.align.splice(+del.dataset.adel,1);
+renderAlignRows();
+updateLibPreview();
+}
+});
+document.addEventListener('mousedown',e=>{
+if(!e.target.closest('.acwrap'))hideAllAlignLists();
 });
 $('lExcl').addEventListener('click',e=>{
 const ch=e.target.closest('.chip');if(!ch)return;
@@ -1156,10 +1445,17 @@ const c=round(Math.max(0,Math.min(100,parseFloat($('lCarb').value)||0)),1);
 const p=round(Math.max(0,Math.min(100,parseFloat($('lProt').value)||0)),1);
 const f=round(Math.max(0,Math.min(100,parseFloat($('lFat').value)||0)),1);
 const k=$('lAutoKcal').checked?round(c*4+p*4+f*9,1):round(Math.max(0,parseFloat($('lKcal').value)||0),1);
+const cleanAlign=normalizeAlign(libCtx.align).filter(r=>FMAP[r.id]&&r.id!==libCtx.id);
+const blendStats=computeBlendStats(cleanAlign);
+const pufa=($('lAutoPufa').checked&&blendStats.count>0)
+?round(blendStats.pufa,2)
+:round(Math.max(0,Math.min(100,parseFloat($('lPufa').value)||0)),2);
 const ex=[...$('lExcl').querySelectorAll('.chip.on')].map(ch=>ch.dataset.lx);
 if(libCtx.mode==='create'){
 const id='cust_'+uid();
-customFoods.push({id,n:name,cat,kcal:k,c,p,f,pufa:0,std,step:cat==='drink'?25:5,milky:cat==='drink',ex,custom:true});
+const newObj={id,n:name,cat,kcal:k,c,p,f,pufa,std,step:cat==='drink'?25:5,milky:cat==='drink',ex,custom:true};
+if(cleanAlign.length)newObj.align=cleanAlign;
+customFoods.push(newObj);
 saveLibraryStorage();
 applyLibraryState();
 renderAll();
@@ -1171,13 +1467,18 @@ if(!target)return;
 if(target.custom){
 const cf=customFoods.find(x=>x.id===libCtx.id);
 if(cf){
-cf.n=name;cf.cat=cat;cf.std=std;cf.kcal=k;cf.c=c;cf.p=p;cf.f=f;cf.ex=ex;
+cf.n=name;cf.cat=cat;cf.std=std;cf.kcal=k;cf.c=c;cf.p=p;cf.f=f;cf.pufa=pufa;cf.ex=ex;
+if(cleanAlign.length)cf.align=cleanAlign;else delete cf.align;
 }
 }else{
 const base=BASE_FOODS[target.id];
-const isSame=base&&base.n===name&&base.std===std&&round(base.kcal,1)===k&&round(base.c,1)===c&&round(base.p,1)===p&&round(base.f,1)===f&&JSON.stringify(base.ex)===JSON.stringify(ex);
+const isSame=base&&!cleanAlign.length&&base.n===name&&base.std===std&&round(base.kcal,1)===k&&round(base.c,1)===c&&round(base.p,1)===p&&round(base.f,1)===f&&round(base.pufa,2)===pufa&&JSON.stringify(base.ex)===JSON.stringify(ex);
 if(isSame)delete foodOverrides[target.id];
-else foodOverrides[target.id]={n:name,cat:target.cat,std,kcal:k,c,p,f,ex};
+else{
+const ovObj={n:name,cat:target.cat,std,kcal:k,c,p,f,pufa,ex};
+if(cleanAlign.length)ovObj.align=cleanAlign;
+foodOverrides[target.id]=ovObj;
+}
 }
 saveLibraryStorage();
 applyLibraryState();
@@ -1306,12 +1607,14 @@ if(f.custom)flag='<span class="flag cust" title="Custom user item">CUSTOM</span>
 else if(f.editedDefault)flag='<span class="flag cust" title="Edited default values">EDITED</span>';
 else if(f.mod)flag='<span class="flag" title="Moderate PUFA / Peat-cautionary">MOD</span>';
 const plus=off?'':'<button class="qadd" data-add="'+f.id+'" title="Add '+f.n+' on its own">+</button>';
-const editBtn='<button type="button" class="qedit" data-edit-lib="'+f.id+'" title="Edit default kcal &amp; macros">✎</button>';
+const editBtn='<button type="button" class="qedit" data-edit-lib="'+f.id+'" title="Edit default kcal, macros &amp; micronutrients">✎</button>';
 const extra=f.butterPerEgg?(' · '+f.butterPerEgg+'g butter/egg'):'';
-return '<div class="food'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g'+extra+'">'+flag+plus+editBtn+svg(f.ic,44)+'<div class="n">'+f.n+'</div><div class="p">'+portion+' · '+round(f.kcal*f.std/100)+' kcal</div></div>';}
+const alignNote=(Array.isArray(f.align)&&f.align.length)
+?(' · Aligned: '+f.align.map(a=>round(a.pct)+'% '+(FMAP[a.id]?FMAP[a.id].n:a.id)).join(' + '))
+:'';
+return '<div class="food'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g'+extra+alignNote+'">'+flag+plus+editBtn+svg(f.ic,44)+'<div class="n">'+f.n+'</div><div class="p">'+portion+' · '+round(f.kcal*f.std/100)+' kcal</div></div>';}
 function renderLibrary(){
-$('library').innerHTML=CATS.map(c=>
-'<div class="cat"><div class="cathead"><h3>'+c.t+'</h3><button type="button" class="additembtn" data-new-cat="'+c.k+'">+ Add</button></div><div class="cap">'+c.cap+'</div><div class="foods">'+
+$('library').innerHTML=CATS.map(c=>'<div class="cat"><div class="cathead"><h3>'+c.t+'</h3><button type="button" class="additembtn" data-new-cat="'+c.k+'">+ New</button></div><div class="cap">'+c.cap+'</div><div class="foods">'+
 sortByTop(FOODS.filter(f=>f.cat===c.k&&!f.hidden)).map(foodCard).join('')+'</div></div>').join('');
 refreshSelCount();}
 function refreshSelCount(){
@@ -1359,8 +1662,11 @@ let flag='';
 if(f.custom)flag='<span class="flag cust" title="Custom user drink">CUSTOM</span>';
 else if(f.editedDefault)flag='<span class="flag cust" title="Edited default values">EDITED</span>';
 const plus=off?'':'<button class="qadd" data-add="'+f.id+'" title="Add '+f.n+' plain">+</button>';
-const editBtn='<button type="button" class="qedit" data-edit-lib="'+f.id+'" title="Edit default kcal &amp; macros">✎</button>';
-return '<div class="dchip'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g">'+flag+plus+editBtn+svg(f.ic,38)+'<div class="n">'+f.n+'</div><div class="p">'+f.std+' g · '+round(f.kcal*f.std/100)+' kcal</div></div>';}).join('');}
+const editBtn='<button type="button" class="qedit" data-edit-lib="'+f.id+'" title="Edit default kcal, macros &amp; micronutrients">✎</button>';
+const alignNote=(Array.isArray(f.align)&&f.align.length)
+?(' · Aligned: '+f.align.map(a=>round(a.pct)+'% '+(FMAP[a.id]?FMAP[a.id].n:a.id)).join(' + '))
+:'';
+return '<div class="dchip'+on+(off?' off':'')+'" data-id="'+f.id+'" title="'+f.n+' — per 100 g: '+round(f.kcal,1)+' kcal, C '+round(f.c,1)+' P '+round(f.p,1)+' F '+round(f.f,1)+', PUFA '+round(f.pufa,2)+' g'+alignNote+'">'+flag+plus+editBtn+svg(f.ic,38)+'<div class="n">'+f.n+'</div><div class="p">'+f.std+' g · '+round(f.kcal*f.std/100)+' kcal</div></div>';}).join('');}
 $('drinkGrid').addEventListener('click',e=>{
 const ed=e.target.closest('[data-edit-lib]');
 if(ed){e.stopPropagation();openLibModal('edit',ed.dataset.editLib);return;}
