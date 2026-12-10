@@ -232,6 +232,18 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 .bdtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
 .bdbar{height:6px;border-radius:4px;background:#efe9dd;overflow:hidden;margin-top:5px}
 .bdbar i{display:block;height:100%;background:var(--accent2)}
+.advgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media(max-width:980px){.advgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.advgrid{grid-template-columns:1fr}}
+.advcard{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.advcard .ah{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.advcard .av{font-size:17px;font-weight:700;margin:5px 0 3px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.advcard .as{font-size:11.5px;color:var(--muted);line-height:1.42}
+.advbar{height:7px;border-radius:5px;background:#efe9dd;overflow:hidden;margin:7px 0 5px;display:flex}
+.advbar i{display:block;height:100%;transition:.2s}
+.gutpills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.gutpill{font-size:11px;border:1px solid var(--line);border-radius:14px;padding:2px 8px;background:#f9f6ee;color:var(--muted)}
+.gutpill.hit{background:#e4f4ed;border-color:#b6decb;color:#1f634b;font-weight:600}
 </style>
 </head>
 <body>
@@ -242,7 +254,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v3.0</strong><span>Updated 2026-12-10</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v3.1</strong><span>Updated 2026-12-10</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -332,6 +344,76 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <div class="rs" id="propNote">Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.</div>
 </div>
 </div>
+
+<!-- Advanced Ray Peat Metrics (collapsed by default) -->
+<details id="advMetricsDet" style="margin-top:12px">
+<summary style="font-weight:600;color:var(--ink)">Advanced Metrics <span class="hint" style="font-weight:400">(Amino acid balance, Carb:Protein, SFA:PUFA, Iron/Vit A guardrails, Sugar vs. Starch &amp; Endotoxin hygiene)</span></summary>
+<div class="advgrid" id="advMetricsGrid">
+<!-- 1. Amino Acid Balance: Gelatin / Collagen Share -->
+<div class="advcard">
+<div>
+<div class="ah"><span>1. Collagen / Gelatin Protein Share</span><span class="pct-badge" id="advGelBadge">—</span></div>
+<div class="av"><span id="advGelVal">—</span><span class="as" id="advGelSub">0 g gelatin-eq / 0 g protein</span></div>
+<div class="advbar"><i id="advGelBar" style="width:0%;background:var(--accent2)"></i></div>
+</div>
+<div class="as" id="advGelNote">Target <strong>15–25%</strong> of daily protein from gelatin, collagen, or lamb shanks to offset methionine &amp; tryptophan.</div>
+</div>
+
+<!-- 2. Carb-to-Protein Ratio -->
+<div class="advcard">
+<div>
+<div class="ah"><span>2. Carb : Protein Ratio</span><span class="pct-badge" id="advCpBadge">—</span></div>
+<div class="av"><span id="advCpVal">—</span><span class="as" id="advCpSub">0 g C · 0 g P</span></div>
+<div class="rtrack" title="Peat target: Carb:Protein ≥ 1.5 : 1 (ideal 2.0–3.0 : 1 to prevent cortisol/adrenaline spikes)"><div class="rzone" style="left:42.8%;right:0"></div><div class="rmark" id="advCpMark" style="left:0%"></div></div>
+</div>
+<div class="as" id="advCpNote">Target <strong>≥ 1.5 : 1</strong> (ideal ~2 : 1). Adequate carbs with protein prevent hypoglycemia-driven cortisol spikes.</div>
+</div>
+
+<!-- 3. Fat Saturation Ratio (SFA : PUFA) -->
+<div class="advcard">
+<div>
+<div class="ah"><span>3. Fat Saturation (SFA : PUFA)</span><span class="pct-badge" id="advSfaBadge">—</span></div>
+<div class="av"><span id="advSfaVal">—</span><span class="as" id="advSfaSub">0 g SFA · 0 g PUFA</span></div>
+<div class="rtrack" title="Peat target: SFA:PUFA ≥ 6 : 1 (ideal ≥ 8 : 1 for tissue protection)"><div class="rzone" style="left:50%;right:0"></div><div class="rmark" id="advSfaMark" style="left:0%"></div></div>
+</div>
+<div class="as" id="advSfaNote">Target <strong>≥ 6 : 1</strong> (ideal ≥ 8 : 1). Coconut oil, butter &amp; dairy fats protect tissues against lipid peroxidation.</div>
+</div>
+
+<!-- 4. Iron & Vitamin A Guardrails -->
+<div class="advcard">
+<div>
+<div class="ah"><span>4. Iron &amp; Preformed Vit A Guardrails</span><span class="pct-badge" id="advFeBadge">—</span></div>
+<div class="av"><span id="advFeVal">—</span><span class="as" id="advFeSub">Iron 0 mg · Vit A 0 mcg</span></div>
+<div class="advbar"><i id="advFeBar" style="width:0%;background:var(--accent2)"></i></div>
+</div>
+<div class="as" id="advFeNote">Peat upper ceiling: keep <strong>Iron ≤ 15 mg/day</strong> (30d avg) and liver to ≤ 1×/week to prevent pro-oxidative overload.</div>
+</div>
+
+<!-- 6a. Sugar vs. Starch Split -->
+<div class="advcard">
+<div>
+<div class="ah"><span>5. Simple Sugars vs. Starch Split</span><span class="pct-badge" id="advSugBadge">—</span></div>
+<div class="av"><span id="advSugVal">—</span><span class="as" id="advSugSub">0 g sugars · 0 g starch</span></div>
+<div class="advbar" title="Orange = fruit/milk/honey sugars · Purple = starch &amp; vegetable carbs"><i id="advSugBar" style="width:0%;background:var(--carb)"></i><i id="advStarchBar" style="width:0%;background:var(--fat)"></i></div>
+</div>
+<div class="as" id="advSugNote">Peat favors <strong>≥ 65–75% simple sugars</strong> (fruit, juice, milk, honey) over heavy starch to support liver glycogen &amp; T3.</div>
+</div>
+
+<!-- 6b. Gut / Endotoxin Hygiene -->
+<div class="advcard">
+<div>
+<div class="ah"><span>6. Gut / Endotoxin Hygiene</span><span class="pct-badge" id="advGutBadge">—</span></div>
+<div class="av"><span id="advGutVal">Not logged today</span></div>
+<div class="gutpills" id="advGutPills">
+<span class="gutpill" data-gut="carrotsalad">Raw carrot salad</span>
+<span class="gutpill" data-gut="mushroom">Cooked mushrooms</span>
+<span class="gutpill" data-gut="bamboo">Bamboo shoots</span>
+</div>
+</div>
+<div class="as" id="advGutNote">Daily insoluble antiseptic fibers (raw carrot salad, well-cooked mushrooms, or bamboo shoots) sweep endotoxin &amp; estrogen.</div>
+</div>
+</div>
+</details>
 
 <details style="margin-top:12px">
 <summary style="font-weight:600;color:var(--ink)">Essential food micronutrients — 30-day trailing average (top right) vs. Today's daily intake (bar) <span class="hint" style="font-weight:400">(Vitamin D excluded — supplemented · click any card for food breakdown)</span></summary>
@@ -1002,6 +1084,87 @@ S.recipes.forEach(r=>r.items.forEach(it=>{
 MICRO_DEFS.forEach(m=>{out[m.k]+=itemMicro(it,m.k);});
 }));
 return out;}
+
+/* ---------- Advanced Ray Peat Metrics Helpers (SFA, Collagen/Gelatin, Sugar vs Starch, Gut Fiber) ---------- */
+const SFA_BY_ID={
+oj:0.02,pomj:0.03,grapej:0.02,applej:0.02,milk:2.05,skimmilk:0.06,promilk:0.95,chocmilk:1.55,banmilk:1.15,
+coffee:0,espresso:0.08,americano:0,cappuccino:1.75,flatwhite:1.70,latte:1.80,cortado:1.25,
+orange:0.01,mango:0.09,kiwi:0.03,banana:0.11,apple:0.03,pear:0.01,melon:0.05,grapes:0.06,berries:0.02,
+papaya:0.09,pineapple:0.01,cherries:0.04,watermelon:0.02,pomarils:0.12,honey:0,sugar:0,
+potato:0.03,rice:0.08,rice_dry:0.18,sourdough:0.30,yufka:0.40,vermicelli:0.25,oats:1.15,
+carrot:0.03,carrotsalad:4.10,tomato:0.03,tomato_cooked:0.04,cucumber:0.03,onion:0.02,mushroom:0.07,
+squash:0.02,zucchini:0.06,zucchini_cooked:0.08,bamboo:0.07,icecream:6.80,cocoa:8.10,
+cheese:17.20,feta:14.90,tulum:19.20,cottage:7.60,cottage12:7.60,cottage2:1.25,yogurt:2.10,gelatin:0,
+egg:3.10,egglarge:3.10,eggmedium:3.10,friedegglarge:3.10,friedeggmedium:3.10,
+shrimp:0.06,oyster:0.65,beef:2.90,beef_cooked:3.90,mince:5.60,mince_cooked:7.10,
+lambshank:4.10,lamb:7.20,lamb_cooked:8.80,chicken:0.75,chicken_cooked:1.05,
+chickenthighs:1.85,chickenthighs_cooked:2.55,liver:1.15,cod:0.13,cod_cooked:0.17,otherfish:1.25,
+butter:51.40,coconut:86.50,oliveoil:13.80
+};
+const SUGAR_SHARE_BY_ID={
+oj:0.85,pomj:0.92,grapej:0.95,applej:0.92,milk:1.0,skimmilk:1.0,promilk:1.0,chocmilk:0.95,banmilk:0.75,
+coffee:0,espresso:0,americano:0,cappuccino:1.0,flatwhite:1.0,latte:1.0,cortado:1.0,
+orange:0.80,mango:0.91,kiwi:0.61,banana:0.54,apple:0.75,pear:0.64,melon:0.96,grapes:0.86,berries:0.64,
+papaya:0.72,pineapple:0.75,cherries:0.80,watermelon:0.82,pomarils:0.73,honey:1.0,sugar:1.0,
+potato:0.04,rice:0.01,rice_dry:0.01,sourdough:0.05,yufka:0.04,vermicelli:0.03,oats:0.02,
+carrot:0.58,carrotsalad:0.55,tomato:0.67,tomato_cooked:0.65,cucumber:0.47,onion:0.46,mushroom:0.38,
+squash:0.35,zucchini:0.80,zucchini_cooked:0.75,bamboo:0.50,icecream:0.90,cocoa:0.03,
+cheese:0.50,feta:0.95,tulum:0.50,cottage:0.85,cottage12:0.85,cottage2:0.85,yogurt:1.0,gelatin:0,
+egg:0.40,egglarge:0.40,eggmedium:0.40,friedegglarge:0.40,friedeggmedium:0.40,
+shrimp:0,oyster:0.20,beef:0,beef_cooked:0,mince:0,mince_cooked:0,
+lambshank:0,lamb:0,lamb_cooked:0,chicken:0,chicken_cooked:0,
+chickenthighs:0,chickenthighs_cooked:0,liver:0.10,cod:0,cod_cooked:0,otherfish:0,
+butter:1.0,coconut:0,oliveoil:0
+};
+function foodSfaRate(foodId,depth){
+if(!foodId||(depth||0)>5)return 0;
+const fObj=FMAP[foodId];
+if(fObj&&Array.isArray(fObj.align)&&fObj.align.length){
+const totPct=fObj.align.reduce((s,a)=>s+(a.pct||0),0);
+if(totPct>0)return fObj.align.reduce((s,a)=>s+foodSfaRate(a.id,(depth||0)+1)*(a.pct/totPct),0);
+}
+if(typeof SFA_BY_ID[foodId]==='number')return SFA_BY_ID[foodId];
+// Fallback estimate for custom foods without alignment: ~52% of fat unless dairy/coconut-like
+return fObj?(fObj.f*0.52):0;
+}
+function foodSugarShare(foodId,depth){
+if(!foodId||(depth||0)>5)return 0.5;
+const fObj=FMAP[foodId];
+if(fObj&&Array.isArray(fObj.align)&&fObj.align.length){
+const totPct=fObj.align.reduce((s,a)=>s+(a.pct||0),0);
+if(totPct>0)return fObj.align.reduce((s,a)=>s+foodSugarShare(a.id,(depth||0)+1)*(a.pct/totPct),0);
+}
+if(typeof SUGAR_SHARE_BY_ID[foodId]==='number')return SUGAR_SHARE_BY_ID[foodId];
+return (fObj&&fObj.cat==='drink')?0.9:0.5;
+}
+function computeAdvancedMetrics(){
+let gelProt=0,totProt=0,totCarb=0,sugarCarb=0,sfa=0,pufa=0,liverG=0;
+const gutHits=new Set();
+const lowCarbHighProtMeals=[];
+S.recipes.forEach(r=>{
+let rCarb=0,rProt=0;
+r.items.forEach(it=>{
+const g=gramsOf(it);
+const id=it.f.id;
+const p=nut(it,'p');
+const c=nut(it,'c');
+const u=nut(it,'pufa');
+totProt+=p;totCarb+=c;pufa+=u;
+rCarb+=c;rProt+=p;
+sfa+=foodSfaRate(id,0)*g/100;
+sugarCarb+=c*foodSugarShare(id,0);
+// Gelatin/collagen protein: 100% of gelatin/collagen powder, ~35% of lamb shank protein
+if(id==='gelatin'||/gelatin|collagen/i.test(it.f.n))gelProt+=p;
+else if(id==='lambshank')gelProt+=p*0.35;
+if(id==='liver')liverG+=g;
+if(id==='carrotsalad'||/carrot\s*salad/i.test(it.f.n))gutHits.add('carrotsalad');
+if(id==='mushroom'||/mushroom/i.test(it.f.n))gutHits.add('mushroom');
+if(id==='bamboo'||/bamboo/i.test(it.f.n))gutHits.add('bamboo');
+});
+if(rProt>=15&&rCarb<rProt*0.5)lowCarbHighProtMeals.push(r.name);
+});
+return {gelProt,totProt,totCarb,sugarCarb,starchCarb:Math.max(0,totCarb-sugarCarb),sfa,pufa,liverG,gutHits,lowCarbHighProtMeals};
+}
 function formatMicroList(getRateFn){
 const parts=MICRO_DEFS.map(m=>{
 const v=getRateFn(m.k)||0;
@@ -2470,6 +2633,165 @@ $('propMark').style.left='0%';
 $('propMark').className='rmark';
 $('propNote').innerHTML='Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.';
 }
+
+/* Render Advanced Ray Peat Metrics (items 1, 2, 3, 4, and 6 from Peat Metrics Review) */
+const adv=computeAdvancedMetrics();
+
+// 1. Amino Acid Balance: Collagen / Gelatin Share of Protein
+if(adv.totProt>0){
+const gelPct=(adv.gelProt/adv.totProt)*100;
+$('advGelVal').textContent=round(gelPct,1)+'%';
+$('advGelSub').textContent=round(adv.gelProt,1)+' g gelatin-eq / '+round(adv.totProt,1)+' g protein';
+$('advGelBar').style.width=Math.min(100,(gelPct/30)*100)+'%';
+const gBadge=$('advGelBadge');
+if(gelPct>=15&&gelPct<=30){
+gBadge.textContent='Optimal (15–25%)';gBadge.className='pct-badge pct-green';
+$('advGelBar').style.background='var(--accent2)';
+$('advGelNote').innerHTML='Well-balanced glycine-to-methionine profile supporting thyroid &amp; anti-inflammatory recovery.';
+}else if(gelPct>30){
+gBadge.textContent='High gelatin share';gBadge.className='pct-badge pct-turq';
+$('advGelBar').style.background='#138496';
+$('advGelNote').innerHTML='High collagen share — ensure complete essential amino acids (dairy, eggs, shellfish, meat) are present.';
+}else if(gelPct>=8){
+gBadge.textContent='Moderate (<15%)';gBadge.className='pct-badge pct-yellow';
+$('advGelBar').style.background='var(--accent)';
+$('advGelNote').innerHTML='<strong>Tip:</strong> Add '+round(Math.max(5,(adv.totProt*0.18-adv.gelProt)/0.85))+' g gelatin to reach the 15–25% Peat target.';
+}else{
+gBadge.textContent='Low glycine';gBadge.className='pct-badge pct-red';
+$('advGelBar').style.background='var(--warn)';
+$('advGelNote').innerHTML='<strong>Tip:</strong> Pair muscle meats/eggs with <strong>10–15 g gelatin</strong> or lamb shank to offset methionine &amp; tryptophan.';
+}
+}else{
+$('advGelVal').textContent='—';
+$('advGelSub').textContent='0 g gelatin-eq / 0 g protein';
+$('advGelBadge').textContent='No protein';$('advGelBadge').className='pct-badge';
+$('advGelBar').style.width='0%';
+$('advGelNote').innerHTML='Target <strong>15–25%</strong> of daily protein from gelatin, collagen, or lamb shanks to offset methionine &amp; tryptophan.';
+}
+
+// 2. Carb-to-Protein Ratio
+if(adv.totProt>0){
+const cpRatio=adv.totCarb/adv.totProt;
+$('advCpVal').textContent=round(cpRatio,2)+' : 1';
+$('advCpSub').textContent=round(adv.totCarb,1)+' g C · '+round(adv.totProt,1)+' g P';
+const cpPos=Math.max(4,Math.min(98,(cpRatio/3.5)*100));
+const cpMark=$('advCpMark');
+cpMark.style.left=cpPos+'%';
+cpMark.className='rmark'+(cpRatio<1.0?' warn':(cpRatio<1.5?' mid':''));
+const cpBadge=$('advCpBadge');
+if(cpRatio>=1.5){
+cpBadge.textContent=cpRatio>=2.0?'Optimal (~2:1+)':'Above 1.5:1';cpBadge.className='pct-badge pct-green';
+}else if(cpRatio>=1.0){
+cpBadge.textContent='Moderate (1–1.5:1)';cpBadge.className='pct-badge pct-yellow';
+}else{
+cpBadge.textContent='Low carb (<1:1)';cpBadge.className='pct-badge pct-red';
+}
+const mealFlag=adv.lowCarbHighProtMeals.length
+?(' <strong>Meal alert:</strong> '+adv.lowCarbHighProtMeals.slice(0,2).join(', ')+' has high protein with minimal carbs.')
+:'';
+$('advCpNote').innerHTML=(cpRatio<1.5
+?'<strong>Tip:</strong> Add juice, fruit, honey or milk alongside protein to prevent cortisol/adrenaline spikes.'
+:'Target <strong>≥ 1.5 : 1</strong> (ideal ~2 : 1). Adequate carbs with protein keep blood sugar steady.')+mealFlag;
+}else{
+$('advCpVal').textContent=adv.totCarb>0?'∞ : 1':'—';
+$('advCpSub').textContent=round(adv.totCarb,1)+' g C · 0 g P';
+$('advCpBadge').textContent=adv.totCarb>0?'Carb only':'No intake';
+$('advCpBadge').className='pct-badge'+(adv.totCarb>0?' pct-turq':'');
+$('advCpMark').style.left=adv.totCarb>0?'90%':'0%';
+$('advCpMark').className='rmark';
+$('advCpNote').innerHTML='Target <strong>≥ 1.5 : 1</strong> (ideal ~2 : 1). Adequate carbs with protein prevent hypoglycemia-driven cortisol spikes.';
+}
+
+// 3. Fat Saturation Ratio (SFA : PUFA)
+if(adv.pufa>0.01){
+const sfaRatio=adv.sfa/adv.pufa;
+$('advSfaVal').textContent=round(sfaRatio,1)+' : 1';
+$('advSfaSub').textContent=round(adv.sfa,1)+' g SFA · '+round(adv.pufa,2)+' g PUFA';
+const sfaPos=Math.max(4,Math.min(98,(sfaRatio/12)*100));
+const sfaMark=$('advSfaMark');
+sfaMark.style.left=sfaPos+'%';
+sfaMark.className='rmark'+(sfaRatio<4?' warn':(sfaRatio<6?' mid':''));
+const sfaBadge=$('advSfaBadge');
+if(sfaRatio>=8){sfaBadge.textContent='Ideal (≥ 8:1)';sfaBadge.className='pct-badge pct-green';}
+else if(sfaRatio>=6){sfaBadge.textContent='Good (≥ 6:1)';sfaBadge.className='pct-badge pct-turq';}
+else if(sfaRatio>=4){sfaBadge.textContent='Moderate (< 6:1)';sfaBadge.className='pct-badge pct-yellow';}
+else{sfaBadge.textContent='Low saturation';sfaBadge.className='pct-badge pct-red';}
+$('advSfaNote').innerHTML=sfaRatio<6
+?'<strong>Tip:</strong> Favor coconut oil, butter &amp; dairy fat over olive oil, poultry or eggs to lift SFA:PUFA ≥ 6 : 1.'
+:'Target <strong>≥ 6 : 1</strong> (ideal ≥ 8 : 1). Saturated fats protect tissues against lipid peroxidation.';
+}else{
+$('advSfaVal').textContent=adv.sfa>0?'∞ : 1':'—';
+$('advSfaSub').textContent=round(adv.sfa,1)+' g SFA · '+round(adv.pufa,2)+' g PUFA';
+$('advSfaBadge').textContent=adv.sfa>0?'Pure SFA':'No fat';
+$('advSfaBadge').className='pct-badge'+(adv.sfa>0?' pct-green':'');
+$('advSfaMark').style.left=adv.sfa>0?'92%':'0%';
+$('advSfaMark').className='rmark';
+$('advSfaNote').innerHTML='Target <strong>≥ 6 : 1</strong> (ideal ≥ 8 : 1). Coconut oil, butter &amp; dairy fats protect tissues against lipid peroxidation.';
+}
+
+// 4. Iron & Preformed Vitamin A Guardrails
+const feToday=mToday.fe||0,vaToday=mToday.va||0;
+const fe30=avg30.days?(avg30.micros.fe||0):feToday;
+const va30=avg30.days?(avg30.micros.va||0):vaToday;
+const feCeiling=15; // Peat conservative upper guardrail for men / post-menopausal women
+$('advFeVal').textContent=round(feToday,1)+' mg Fe';
+$('advFeSub').textContent='30d avg '+round(fe30,1)+' mg · Vit A '+round(vaToday)+' mcg (30d: '+round(va30)+')';
+$('advFeBar').style.width=Math.min(100,(fe30/20)*100)+'%';
+const feBadge=$('advFeBadge');
+if(fe30>18||feToday>22){
+feBadge.textContent='High iron';feBadge.className='pct-badge pct-red';
+$('advFeBar').style.background='var(--warn)';
+$('advFeNote').innerHTML='<strong>Guardrail alert:</strong> Iron exceeds 18 mg. Pair iron-rich meats with coffee/tea and limit liver to ≤ 100 g/week.';
+}else if(fe30>feCeiling||adv.liverG>120){
+feBadge.textContent='Watch upper limit';feBadge.className='pct-badge pct-yellow';
+$('advFeBar').style.background='var(--accent)';
+$('advFeNote').innerHTML='Approaching Peat\'s <strong>15 mg/day</strong> iron ceiling'+(adv.liverG>120?' (or >120 g liver today — keep liver to a weekly cadence).':'. Coffee with meat reduces non-heme/heme absorption.');
+}else{
+feBadge.textContent='Within guardrail';feBadge.className='pct-badge pct-green';
+$('advFeBar').style.background='var(--accent2)';
+$('advFeNote').innerHTML='Keep 30d iron avg <strong>≤ 15 mg/day</strong> and beef liver to ≤ 1×/week (~100 g) to avoid tissue iron/Vit A excess.';
+}
+
+// 6a. Simple Sugars vs. Starch Split
+if(adv.totCarb>0){
+const sugPct=(adv.sugarCarb/adv.totCarb)*100;
+const starchPct=Math.max(0,100-sugPct);
+$('advSugVal').textContent=round(sugPct)+'% sugar · '+round(starchPct)+'% starch';
+$('advSugSub').textContent=round(adv.sugarCarb,1)+' g simple sugars · '+round(adv.starchCarb,1)+' g starch/veg';
+$('advSugBar').style.width=sugPct+'%';
+$('advStarchBar').style.width=starchPct+'%';
+const sugBadge=$('advSugBadge');
+if(sugPct>=65){sugBadge.textContent='Sugar-led (≥65%)';sugBadge.className='pct-badge pct-green';}
+else if(sugPct>=45){sugBadge.textContent='Balanced split';sugBadge.className='pct-badge pct-yellow';}
+else{sugBadge.textContent='Starch-heavy';sugBadge.className='pct-badge pct-red';}
+$('advSugNote').innerHTML=sugPct<50
+?'<strong>Tip:</strong> Swap part of rice/bread/potato for ripe fruit, orange juice, honey or milk to support liver glycogen &amp; T3.'
+:'Peat favors <strong>≥ 65–75% simple sugars</strong> (fruit, juice, milk, honey) over heavy starch to support thyroid conversion.';
+}else{
+$('advSugVal').textContent='—';
+$('advSugSub').textContent='0 g sugars · 0 g starch';
+$('advSugBadge').textContent='No carbs';$('advSugBadge').className='pct-badge';
+$('advSugBar').style.width='0%';$('advStarchBar').style.width='0%';
+$('advSugNote').innerHTML='Peat favors <strong>≥ 65–75% simple sugars</strong> (fruit, juice, milk, honey) over heavy starch to support liver glycogen &amp; T3.';
+}
+
+// 6b. Gut / Endotoxin Hygiene Check
+const gutCount=adv.gutHits.size;
+const gutBadge=$('advGutBadge');
+if(gutCount>0){
+gutBadge.textContent='Active ('+gutCount+'/3)';gutBadge.className='pct-badge pct-green';
+const labels=[];
+if(adv.gutHits.has('carrotsalad'))labels.push('Raw carrot salad');
+if(adv.gutHits.has('mushroom'))labels.push('Cooked mushrooms');
+if(adv.gutHits.has('bamboo'))labels.push('Bamboo shoots');
+$('advGutVal').textContent='Logged: '+labels.join(' + ');
+}else{
+gutBadge.textContent='None today';gutBadge.className='pct-badge pct-yellow';
+$('advGutVal').textContent='Not logged yet';
+}
+[...$('advGutPills').children].forEach(el=>{
+el.classList.toggle('hit',adv.gutHits.has(el.dataset.gut));
+});
 
 /* Render Row 2 Micronutrients Grid:
    - Top-right badge & main figure: 30-day trailing average % of target (red <50%, yellow 50-89%, green 90-130%, turquoise >130%)
