@@ -216,6 +216,17 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 .libsearch-clear.show{display:inline-flex}
 .micromini{font-size:11.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
 .micromini strong{color:var(--ink)}
+.ratiogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(max-width:760px){.ratiogrid{grid-template-columns:1fr}}
+.rcard{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
+.rcard .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.rcard .rv{font-size:18px;font-weight:700;margin:4px 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rcard .rs{font-size:11.5px;color:var(--muted);line-height:1.4}
+.rtrack{position:relative;height:8px;border-radius:6px;background:#efe9dd;margin:8px 0 4px;overflow:visible}
+.rtrack .rzone{position:absolute;top:0;bottom:0;background:#d6efe4;border-radius:6px}
+.rtrack .rmark{position:absolute;top:-3px;width:4px;height:14px;border-radius:3px;background:var(--accent2);transform:translateX(-50%);transition:.2s}
+.rtrack .rmark.warn{background:var(--warn)}
+.rtrack .rmark.mid{background:var(--accent)}
 .bdlist{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;max-height:340px;overflow-y:auto}
 .bdrow{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fffdf9}
 .bdtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}
@@ -231,7 +242,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v2.9</strong><span>Updated 2026-12-06</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v3.0</strong><span>Updated 2026-12-10</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle & goal) -->
@@ -304,6 +315,22 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <div class="mcard"><div class="k" style="color:var(--carb)">Carbs today</div><div class="v" id="r3TotC">0</div><div class="s" id="r3TotCs">g</div><div class="bar"><i id="r3BarC" style="width:0%;background:var(--carb)"></i></div></div>
 <div class="mcard"><div class="k" style="color:var(--prot)">Protein today</div><div class="v" id="r3TotP">0</div><div class="s" id="r3TotPs">g</div><div class="bar"><i id="r3BarP" style="width:0%;background:var(--prot)"></i></div></div>
 <div class="mcard"><div class="k" style="color:var(--fat)">Fat today</div><div class="v" id="r3TotF">0</div><div class="s" id="r3TotFs">g</div><div class="bar"><i id="r3BarF" style="width:0%;background:var(--fat)"></i></div></div>
+</div>
+
+<!-- Peat Mineral & Protein-to-Phosphorus Ratio Gauges -->
+<div class="ratiogrid" id="peatRatios">
+<div class="rcard">
+<div class="rh"><span>Calcium : Phosphorus (Ca : P)</span><span class="pct-badge" id="capBadge">—</span></div>
+<div class="rv"><span id="capVal">—</span><span class="rs" id="capTotals">0 mg Ca · 0 mg P</span></div>
+<div class="rtrack" title="Peat target: Ca:P ≥ 1.0 : 1 (optimal 1.2–2.0 : 1 to suppress PTH &amp; prolactin)"><div class="rzone" style="left:40%;right:0"></div><div class="rmark" id="capMark" style="left:0%"></div></div>
+<div class="rs" id="capNote">Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens raise Ca; muscle meats &amp; grains add P.</div>
+</div>
+<div class="rcard">
+<div class="rh"><span>Protein : Phosphorus (g : 100 mg P)</span><span class="pct-badge" id="propBadge">—</span></div>
+<div class="rv"><span id="propVal">—</span><span class="rs" id="propTotals">0 g Pro · 0 mg P</span></div>
+<div class="rtrack" title="Peat protein quality index: ≥ 1.2 g protein per 100 mg phosphorus (gelatin &amp; dairy score high)"><div class="rzone" style="left:48%;right:0"></div><div class="rmark" id="propMark" style="left:0%"></div></div>
+<div class="rs" id="propNote">Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.</div>
+</div>
 </div>
 
 <details style="margin-top:12px">
@@ -846,97 +873,98 @@ FMAP[item.id]=item;
 }
 
 /* ---------- Essential Food Micronutrients (per 100g net edible portion, Vitamin D excluded) ---------- */
-/* Keys: ca (mg), mg (mg), k (mg), na (mg), fe (mg), zn (mg), cu (mg), se (mcg),
+/* Keys: ca (mg), ph (mg), mg (mg), k (mg), na (mg), fe (mg), zn (mg), cu (mg), se (mcg),
          va (mcg RAE), vc (mg), ve (mg), b1 (mg), b2 (mg), b6 (mg), b12 (mcg), fol (mcg DFE) */
 const MICROS={
-oj:{ca:11,mg:11,k:200,na:1,fe:0.2,zn:0.05,cu:0.04,se:0.1,va:10,vc:50,ve:0.04,b1:0.09,b2:0.03,b6:0.04,b12:0,fol:30},
-pomj:{ca:11,mg:7,k:214,na:9,fe:0.1,zn:0.09,cu:0.02,se:0.3,va:0,vc:0.1,ve:0.38,b1:0.02,b2:0.02,b6:0.04,b12:0,fol:24},
-grapej:{ca:11,mg:10,k:104,na:5,fe:0.25,zn:0.07,cu:0.03,se:0.1,va:0,vc:0.1,ve:0,b1:0.02,b2:0.02,b6:0.03,b12:0,fol:0},
-applej:{ca:8,mg:5,k:101,na:4,fe:0.12,zn:0.02,cu:0.01,se:0.1,va:0,vc:0.9,ve:0.01,b1:0.02,b2:0.02,b6:0.02,b12:0,fol:0},
-milk:{ca:113,mg:10,k:132,na:43,fe:0.03,zn:0.37,cu:0.01,se:3.7,va:46,vc:0,ve:0.07,b1:0.05,b2:0.18,b6:0.04,b12:0.45,fol:5},
-skimmilk:{ca:122,mg:11,k:156,na:42,fe:0.03,zn:0.42,cu:0.01,se:3.1,va:61,vc:0,ve:0.01,b1:0.05,b2:0.18,b6:0.04,b12:0.50,fol:5},
-promilk:{ca:165,mg:15,k:195,na:60,fe:0.04,zn:0.55,cu:0.02,se:4.5,va:25,vc:0,ve:0.03,b1:0.06,b2:0.25,b6:0.05,b12:0.65,fol:7},
-chocmilk:{ca:112,mg:22,k:168,na:60,fe:0.30,zn:0.45,cu:0.08,se:3.5,va:38,vc:0,ve:0.06,b1:0.04,b2:0.17,b6:0.04,b12:0.40,fol:5},
-banmilk:{ca:85,mg:16,k:205,na:32,fe:0.10,zn:0.31,cu:0.03,se:3.0,va:35,vc:2.6,ve:0.08,b1:0.05,b2:0.15,b6:0.14,b12:0.33,fol:10},
-coffee:{ca:2,mg:3,k:49,na:2,fe:0.01,zn:0.02,cu:0,se:0,va:0,vc:0,ve:0.01,b1:0.01,b2:0.08,b6:0,b12:0,fol:2},
-espresso:{ca:2,mg:80,k:115,na:14,fe:0.13,zn:0.05,cu:0.01,se:0,va:0,vc:0.2,ve:0,b1:0,b2:0.18,b6:0,b12:0,fol:1},
-americano:{ca:2,mg:13,k:25,na:4,fe:0.02,zn:0.01,cu:0,se:0,va:0,vc:0,ve:0,b1:0,b2:0.03,b6:0,b12:0,fol:0},
-cappuccino:{ca:95,mg:12,k:125,na:38,fe:0.04,zn:0.32,cu:0.01,se:3.1,va:38,vc:0,ve:0.06,b1:0.04,b2:0.16,b6:0.03,b12:0.37,fol:4},
-flatwhite:{ca:92,mg:12,k:122,na:37,fe:0.04,zn:0.31,cu:0.01,se:3.0,va:37,vc:0,ve:0.06,b1:0.04,b2:0.16,b6:0.03,b12:0.36,fol:4},
-latte:{ca:100,mg:11,k:128,na:39,fe:0.04,zn:0.34,cu:0.01,se:3.3,va:40,vc:0,ve:0.06,b1:0.04,b2:0.17,b6:0.03,b12:0.40,fol:4},
-cortado:{ca:68,mg:18,k:120,na:30,fe:0.06,zn:0.24,cu:0.01,se:2.2,va:27,vc:0,ve:0.04,b1:0.03,b2:0.15,b6:0.02,b12:0.26,fol:3},
-orange:{ca:40,mg:10,k:181,na:0,fe:0.10,zn:0.07,cu:0.05,se:0.5,va:11,vc:53.2,ve:0.18,b1:0.09,b2:0.04,b6:0.06,b12:0,fol:30},
-mango:{ca:11,mg:10,k:168,na:1,fe:0.16,zn:0.09,cu:0.11,se:0.6,va:54,vc:36.4,ve:0.90,b1:0.03,b2:0.04,b6:0.12,b12:0,fol:43},
-kiwi:{ca:34,mg:17,k:312,na:3,fe:0.31,zn:0.14,cu:0.13,se:0.2,va:4,vc:92.7,ve:1.46,b1:0.03,b2:0.03,b6:0.06,b12:0,fol:25},
-banana:{ca:5,mg:27,k:358,na:1,fe:0.26,zn:0.15,cu:0.08,se:1.0,va:3,vc:8.7,ve:0.10,b1:0.03,b2:0.07,b6:0.37,b12:0,fol:20},
-apple:{ca:6,mg:5,k:107,na:1,fe:0.12,zn:0.04,cu:0.03,se:0,va:3,vc:4.6,ve:0.18,b1:0.02,b2:0.03,b6:0.04,b12:0,fol:3},
-pear:{ca:9,mg:7,k:116,na:1,fe:0.18,zn:0.10,cu:0.08,se:0.1,va:1,vc:4.3,ve:0.12,b1:0.01,b2:0.03,b6:0.03,b12:0,fol:7},
-melon:{ca:9,mg:12,k:267,na:16,fe:0.21,zn:0.18,cu:0.04,se:0.4,va:169,vc:36.7,ve:0.05,b1:0.04,b2:0.02,b6:0.07,b12:0,fol:21},
-grapes:{ca:10,mg:7,k:191,na:2,fe:0.36,zn:0.07,cu:0.13,se:0.1,va:3,vc:3.2,ve:0.19,b1:0.07,b2:0.07,b6:0.09,b12:0,fol:2},
-berries:{ca:16,mg:13,k:153,na:1,fe:0.41,zn:0.14,cu:0.05,se:0.4,va:1,vc:58.8,ve:0.29,b1:0.02,b2:0.02,b6:0.05,b12:0,fol:24},
-papaya:{ca:20,mg:21,k:182,na:8,fe:0.25,zn:0.08,cu:0.05,se:0.6,va:47,vc:60.9,ve:0.30,b1:0.02,b2:0.03,b6:0.04,b12:0,fol:37},
-pineapple:{ca:13,mg:12,k:109,na:1,fe:0.29,zn:0.12,cu:0.11,se:0.1,va:3,vc:47.8,ve:0.02,b1:0.08,b2:0.03,b6:0.11,b12:0,fol:18},
-cherries:{ca:13,mg:11,k:222,na:0,fe:0.36,zn:0.07,cu:0.06,se:0,va:3,vc:7.0,ve:0.07,b1:0.03,b2:0.03,b6:0.05,b12:0,fol:4},
-watermelon:{ca:7,mg:10,k:112,na:1,fe:0.24,zn:0.10,cu:0.04,se:0.4,va:28,vc:8.1,ve:0.05,b1:0.03,b2:0.02,b6:0.05,b12:0,fol:3},
-pomarils:{ca:10,mg:12,k:236,na:3,fe:0.30,zn:0.35,cu:0.16,se:0.5,va:0,vc:10.2,ve:0.60,b1:0.07,b2:0.05,b6:0.08,b12:0,fol:38},
-honey:{ca:6,mg:2,k:52,na:4,fe:0.42,zn:0.22,cu:0.04,se:0.8,va:0,vc:0.5,ve:0,b1:0,b2:0.04,b6:0.02,b12:0,fol:2},
-sugar:{ca:1,mg:0,k:2,na:1,fe:0.05,zn:0.01,cu:0.01,se:0.6,va:0,vc:0,ve:0,b1:0,b2:0.02,b6:0,b12:0,fol:0},
-potato:{ca:8,mg:22,k:379,na:5,fe:0.31,zn:0.30,cu:0.17,se:0.3,va:0,vc:13.0,ve:0.01,b1:0.11,b2:0.02,b6:0.30,b12:0,fol:10},
-rice:{ca:10,mg:12,k:35,na:1,fe:0.20,zn:0.49,cu:0.07,se:7.5,va:0,vc:0,ve:0.04,b1:0.02,b2:0.01,b6:0.09,b12:0,fol:3},
-rice_dry:{ca:28,mg:25,k:115,na:5,fe:0.80,zn:1.09,cu:0.22,se:15.1,va:0,vc:0,ve:0.11,b1:0.07,b2:0.05,b6:0.16,b12:0,fol:8},
-sourdough:{ca:20,mg:24,k:115,na:480,fe:1.40,zn:0.85,cu:0.14,se:22.0,va:0,vc:0,ve:0.10,b1:0.18,b2:0.12,b6:0.05,b12:0,fol:45},
-yufka:{ca:25,mg:28,k:130,na:520,fe:1.50,zn:0.90,cu:0.16,se:25.0,va:0,vc:0,ve:0.12,b1:0.20,b2:0.13,b6:0.06,b12:0,fol:40},
-vermicelli:{ca:21,mg:53,k:223,na:6,fe:1.28,zn:1.41,cu:0.29,se:63.2,va:0,vc:0,ve:0.11,b1:0.09,b2:0.06,b6:0.14,b12:0,fol:18},
-oats:{ca:54,mg:177,k:429,na:2,fe:4.72,zn:3.97,cu:0.63,se:28.9,va:0,vc:0,ve:0.42,b1:0.76,b2:0.14,b6:0.12,b12:0,fol:56},
-carrot:{ca:30,mg:10,k:235,na:58,fe:0.34,zn:0.20,cu:0.02,se:0.7,va:852,vc:3.6,ve:1.03,b1:0.04,b2:0.04,b6:0.15,b12:0,fol:14},
-carrotsalad:{ca:31,mg:11,k:304,na:180,fe:0.29,zn:0.23,cu:0.04,se:0.1,va:793,vc:5.6,ve:0.63,b1:0.06,b2:0.05,b6:0.13,b12:0,fol:18},
-tomato:{ca:10,mg:11,k:237,na:5,fe:0.27,zn:0.17,cu:0.06,se:0,va:42,vc:13.7,ve:0.54,b1:0.04,b2:0.02,b6:0.08,b12:0,fol:15},
-tomato_cooked:{ca:12,mg:13,k:275,na:6,fe:0.32,zn:0.20,cu:0.07,se:0,va:52,vc:12.0,ve:0.65,b1:0.04,b2:0.02,b6:0.09,b12:0,fol:14},
-cucumber:{ca:16,mg:13,k:147,na:2,fe:0.28,zn:0.20,cu:0.04,se:0.3,va:5,vc:2.8,ve:0.03,b1:0.03,b2:0.03,b6:0.04,b12:0,fol:7},
-onion:{ca:22,mg:11,k:166,na:3,fe:0.24,zn:0.21,cu:0.04,se:0.6,va:0,vc:5.2,ve:0.02,b1:0.04,b2:0.02,b6:0.13,b12:0,fol:15},
-mushroom:{ca:6,mg:12,k:356,na:2,fe:1.74,zn:0.87,cu:0.50,se:11.9,va:0,vc:4.0,ve:0.01,b1:0.07,b2:0.30,b6:0.09,b12:0.04,fol:18},
-squash:{ca:28,mg:22,k:284,na:1,fe:0.57,zn:0.26,cu:0.09,se:0.4,va:261,vc:9.6,ve:0.80,b1:0.07,b2:0.04,b6:0.12,b12:0,fol:20},
-zucchini:{ca:16,mg:18,k:261,na:8,fe:0.37,zn:0.32,cu:0.05,se:0.2,va:10,vc:17.9,ve:0.12,b1:0.05,b2:0.09,b6:0.16,b12:0,fol:24},
-zucchini_cooked:{ca:18,mg:20,k:264,na:3,fe:0.37,zn:0.33,cu:0.05,se:0.2,va:56,vc:12.9,ve:0.12,b1:0.04,b2:0.08,b6:0.14,b12:0,fol:28},
-bamboo:{ca:12,mg:3,k:533,na:4,fe:0.24,zn:0.47,cu:0.11,se:0.4,va:0,vc:0.0,ve:0.42,b1:0.02,b2:0.05,b6:0.10,b12:0,fol:2},
-icecream:{ca:128,mg:14,k:199,na:80,fe:0.09,zn:0.69,cu:0.02,se:1.8,va:118,vc:0.6,ve:0.30,b1:0.04,b2:0.24,b6:0.05,b12:0.39,fol:5},
-cocoa:{ca:128,mg:499,k:1524,na:21,fe:13.86,zn:6.81,cu:3.79,se:14.3,va:0,vc:0,ve:0.10,b1:0.08,b2:0.24,b6:0.12,b12:0,fol:32},
-cheese:{ca:720,mg:28,k:95,na:650,fe:0.65,zn:3.20,cu:0.03,se:15.0,va:265,vc:0,ve:0.60,b1:0.03,b2:0.38,b6:0.07,b12:1.10,fol:18},
-feta:{ca:493,mg:19,k:62,na:917,fe:0.65,zn:2.88,cu:0.03,se:15.0,va:125,vc:0,ve:0.18,b1:0.15,b2:0.84,b6:0.42,b12:1.69,fol:32},
-tulum:{ca:680,mg:25,k:85,na:880,fe:0.60,zn:3.10,cu:0.03,se:14.5,va:240,vc:0,ve:0.55,b1:0.04,b2:0.42,b6:0.09,b12:1.25,fol:20},
-cottage:{ca:83,mg:8,k:104,na:364,fe:0.07,zn:0.40,cu:0.03,se:9.7,va:37,vc:0,ve:0.08,b1:0.03,b2:0.16,b6:0.05,b12:0.43,fol:12},
-cottage12:{ca:83,mg:8,k:104,na:364,fe:0.07,zn:0.40,cu:0.03,se:9.7,va:37,vc:0,ve:0.08,b1:0.03,b2:0.16,b6:0.05,b12:0.43,fol:12},
-cottage2:{ca:111,mg:9,k:125,na:330,fe:0.13,zn:0.51,cu:0.03,se:11.9,va:20,vc:0,ve:0.03,b1:0.03,b2:0.25,b6:0.06,b12:0.47,fol:12},
-yogurt:{ca:121,mg:12,k:155,na:46,fe:0.05,zn:0.59,cu:0.01,se:2.2,va:27,vc:0.5,ve:0.06,b1:0.03,b2:0.14,b6:0.03,b12:0.37,fol:7},
-gelatin:{ca:55,mg:22,k:16,na:196,fe:1.11,zn:0.20,cu:0.13,se:28.4,va:0,vc:0,ve:0,b1:0.01,b2:0.25,b6:0.01,b12:0.20,fol:30},
-egg:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
-egglarge:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
-eggmedium:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
-friedegglarge:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
-friedeggmedium:{ca:50,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
-shrimp:{ca:70,mg:39,k:259,na:111,fe:0.51,zn:1.64,cu:0.19,se:49.5,va:90,vc:0,ve:2.20,b1:0.02,b2:0.02,b6:0.24,b12:1.66,fol:24},
-oyster:{ca:8,mg:22,k:168,na:106,fe:5.11,zn:39.3,cu:1.58,se:77.0,va:45,vc:8.0,ve:0.85,b1:0.12,b2:0.23,b6:0.05,b12:16.0,fol:10},
-beef:{ca:12,mg:22,k:330,na:60,fe:2.10,zn:4.50,cu:0.08,se:21.0,va:2,vc:0,ve:0.15,b1:0.06,b2:0.18,b6:0.38,b12:2.20,fol:8},
-beef_cooked:{ca:16,mg:28,k:410,na:75,fe:2.80,zn:6.00,cu:0.11,se:28.0,va:3,vc:0,ve:0.20,b1:0.07,b2:0.22,b6:0.45,b12:2.90,fol:10},
-mince:{ca:18,mg:19,k:270,na:66,fe:1.94,zn:4.18,cu:0.06,se:16.4,va:4,vc:0,ve:0.17,b1:0.05,b2:0.15,b6:0.32,b12:2.14,fol:7},
-mince_cooked:{ca:24,mg:24,k:335,na:82,fe:2.55,zn:5.50,cu:0.08,se:21.5,va:5,vc:0,ve:0.22,b1:0.05,b2:0.19,b6:0.38,b12:2.75,fol:8},
-lambshank:{ca:14,mg:22,k:280,na:68,fe:1.85,zn:4.10,cu:0.11,se:22.0,va:0,vc:0,ve:0.16,b1:0.11,b2:0.22,b6:0.15,b12:2.45,fol:18},
-lamb:{ca:12,mg:21,k:265,na:62,fe:1.65,zn:3.65,cu:0.10,se:20.0,va:0,vc:0,ve:0.18,b1:0.11,b2:0.21,b6:0.14,b12:2.35,fol:16},
-lamb_cooked:{ca:16,mg:26,k:325,na:76,fe:2.15,zn:4.75,cu:0.13,se:26.0,va:0,vc:0,ve:0.22,b1:0.11,b2:0.26,b6:0.16,b12:2.95,fol:19},
-chicken:{ca:5,mg:28,k:334,na:45,fe:0.37,zn:0.68,cu:0.04,se:22.8,va:9,vc:0,ve:0.56,b1:0.09,b2:0.18,b6:0.81,b12:0.21,fol:9},
-chicken_cooked:{ca:7,mg:32,k:390,na:55,fe:0.48,zn:0.90,cu:0.05,se:28.5,va:11,vc:0,ve:0.68,b1:0.09,b2:0.21,b6:0.92,b12:0.25,fol:10},
-chickenthighs:{ca:8,mg:22,k:256,na:76,fe:0.81,zn:1.58,cu:0.06,se:18.5,va:14,vc:0,ve:0.42,b1:0.08,b2:0.21,b6:0.44,b12:0.42,fol:8},
-chickenthighs_cooked:{ca:11,mg:26,k:305,na:95,fe:1.05,zn:2.05,cu:0.08,se:24.0,va:18,vc:0,ve:0.52,b1:0.08,b2:0.25,b6:0.48,b12:0.52,fol:9},
-liver:{ca:5,mg:18,k:313,na:69,fe:4.90,zn:4.00,cu:9.76,se:39.7,va:4968,vc:1.3,ve:0.38,b1:0.19,b2:2.76,b6:1.08,b12:59.3,fol:290},
-cod:{ca:16,mg:32,k:413,na:54,fe:0.38,zn:0.45,cu:0.03,se:33.1,va:12,vc:1.0,ve:0.64,b1:0.08,b2:0.07,b6:0.25,b12:0.91,fol:7},
-cod_cooked:{ca:20,mg:40,k:515,na:68,fe:0.48,zn:0.56,cu:0.04,se:41.5,va:14,vc:1.0,ve:0.78,b1:0.09,b2:0.08,b6:0.28,b12:1.10,fol:8},
-otherfish:{ca:20,mg:29,k:380,na:62,fe:0.65,zn:0.60,cu:0.05,se:36.0,va:28,vc:0.5,ve:0.95,b1:0.10,b2:0.12,b6:0.35,b12:2.80,fol:12},
-butter:{ca:24,mg:2,k:24,na:643,fe:0.02,zn:0.09,cu:0,se:1.0,va:684,vc:0,ve:2.32,b1:0.01,b2:0.03,b6:0,b12:0.17,fol:3},
-coconut:{ca:0,mg:0,k:0,na:0,fe:0.04,zn:0,cu:0,se:0,va:0,vc:0,ve:0.09,b1:0,b2:0,b6:0,b12:0,fol:0},
-oliveoil:{ca:1,mg:0,k:1,na:2,fe:0.56,zn:0,cu:0,se:0,va:0,vc:0,ve:14.35,b1:0,b2:0,b6:0,b12:0,fol:0}
+oj:{ca:11,ph:17,mg:11,k:200,na:1,fe:0.2,zn:0.05,cu:0.04,se:0.1,va:10,vc:50,ve:0.04,b1:0.09,b2:0.03,b6:0.04,b12:0,fol:30},
+pomj:{ca:11,ph:11,mg:7,k:214,na:9,fe:0.1,zn:0.09,cu:0.02,se:0.3,va:0,vc:0.1,ve:0.38,b1:0.02,b2:0.02,b6:0.04,b12:0,fol:24},
+grapej:{ca:11,ph:14,mg:10,k:104,na:5,fe:0.25,zn:0.07,cu:0.03,se:0.1,va:0,vc:0.1,ve:0,b1:0.02,b2:0.02,b6:0.03,b12:0,fol:0},
+applej:{ca:8,ph:7,mg:5,k:101,na:4,fe:0.12,zn:0.02,cu:0.01,se:0.1,va:0,vc:0.9,ve:0.01,b1:0.02,b2:0.02,b6:0.02,b12:0,fol:0},
+milk:{ca:113,ph:84,mg:10,k:132,na:43,fe:0.03,zn:0.37,cu:0.01,se:3.7,va:46,vc:0,ve:0.07,b1:0.05,b2:0.18,b6:0.04,b12:0.45,fol:5},
+skimmilk:{ca:122,ph:101,mg:11,k:156,na:42,fe:0.03,zn:0.42,cu:0.01,se:3.1,va:61,vc:0,ve:0.01,b1:0.05,b2:0.18,b6:0.04,b12:0.50,fol:5},
+promilk:{ca:165,ph:125,mg:15,k:195,na:60,fe:0.04,zn:0.55,cu:0.02,se:4.5,va:25,vc:0,ve:0.03,b1:0.06,b2:0.25,b6:0.05,b12:0.65,fol:7},
+chocmilk:{ca:112,ph:102,mg:22,k:168,na:60,fe:0.30,zn:0.45,cu:0.08,se:3.5,va:38,vc:0,ve:0.06,b1:0.04,b2:0.17,b6:0.04,b12:0.40,fol:5},
+banmilk:{ca:85,ph:68,mg:16,k:205,na:32,fe:0.10,zn:0.31,cu:0.03,se:3.0,va:35,vc:2.6,ve:0.08,b1:0.05,b2:0.15,b6:0.14,b12:0.33,fol:10},
+coffee:{ca:2,ph:3,mg:3,k:49,na:2,fe:0.01,zn:0.02,cu:0,se:0,va:0,vc:0,ve:0.01,b1:0.01,b2:0.08,b6:0,b12:0,fol:2},
+espresso:{ca:2,ph:7,mg:80,k:115,na:14,fe:0.13,zn:0.05,cu:0.01,se:0,va:0,vc:0.2,ve:0,b1:0,b2:0.18,b6:0,b12:0,fol:1},
+americano:{ca:2,ph:2,mg:13,k:25,na:4,fe:0.02,zn:0.01,cu:0,se:0,va:0,vc:0,ve:0,b1:0,b2:0.03,b6:0,b12:0,fol:0},
+cappuccino:{ca:95,ph:72,mg:12,k:125,na:38,fe:0.04,zn:0.32,cu:0.01,se:3.1,va:38,vc:0,ve:0.06,b1:0.04,b2:0.16,b6:0.03,b12:0.37,fol:4},
+flatwhite:{ca:92,ph:70,mg:12,k:122,na:37,fe:0.04,zn:0.31,cu:0.01,se:3.0,va:37,vc:0,ve:0.06,b1:0.04,b2:0.16,b6:0.03,b12:0.36,fol:4},
+latte:{ca:100,ph:75,mg:11,k:128,na:39,fe:0.04,zn:0.34,cu:0.01,se:3.3,va:40,vc:0,ve:0.06,b1:0.04,b2:0.17,b6:0.03,b12:0.40,fol:4},
+cortado:{ca:68,ph:52,mg:18,k:120,na:30,fe:0.06,zn:0.24,cu:0.01,se:2.2,va:27,vc:0,ve:0.04,b1:0.03,b2:0.15,b6:0.02,b12:0.26,fol:3},
+orange:{ca:40,ph:14,mg:10,k:181,na:0,fe:0.10,zn:0.07,cu:0.05,se:0.5,va:11,vc:53.2,ve:0.18,b1:0.09,b2:0.04,b6:0.06,b12:0,fol:30},
+mango:{ca:11,ph:14,mg:10,k:168,na:1,fe:0.16,zn:0.09,cu:0.11,se:0.6,va:54,vc:36.4,ve:0.90,b1:0.03,b2:0.04,b6:0.12,b12:0,fol:43},
+kiwi:{ca:34,ph:34,mg:17,k:312,na:3,fe:0.31,zn:0.14,cu:0.13,se:0.2,va:4,vc:92.7,ve:1.46,b1:0.03,b2:0.03,b6:0.06,b12:0,fol:25},
+banana:{ca:5,ph:22,mg:27,k:358,na:1,fe:0.26,zn:0.15,cu:0.08,se:1.0,va:3,vc:8.7,ve:0.10,b1:0.03,b2:0.07,b6:0.37,b12:0,fol:20},
+apple:{ca:6,ph:11,mg:5,k:107,na:1,fe:0.12,zn:0.04,cu:0.03,se:0,va:3,vc:4.6,ve:0.18,b1:0.02,b2:0.03,b6:0.04,b12:0,fol:3},
+pear:{ca:9,ph:12,mg:7,k:116,na:1,fe:0.18,zn:0.10,cu:0.08,se:0.1,va:1,vc:4.3,ve:0.12,b1:0.01,b2:0.03,b6:0.03,b12:0,fol:7},
+melon:{ca:9,ph:15,mg:12,k:267,na:16,fe:0.21,zn:0.18,cu:0.04,se:0.4,va:169,vc:36.7,ve:0.05,b1:0.04,b2:0.02,b6:0.07,b12:0,fol:21},
+grapes:{ca:10,ph:20,mg:7,k:191,na:2,fe:0.36,zn:0.07,cu:0.13,se:0.1,va:3,vc:3.2,ve:0.19,b1:0.07,b2:0.07,b6:0.09,b12:0,fol:2},
+berries:{ca:16,ph:24,mg:13,k:153,na:1,fe:0.41,zn:0.14,cu:0.05,se:0.4,va:1,vc:58.8,ve:0.29,b1:0.02,b2:0.02,b6:0.05,b12:0,fol:24},
+papaya:{ca:20,ph:10,mg:21,k:182,na:8,fe:0.25,zn:0.08,cu:0.05,se:0.6,va:47,vc:60.9,ve:0.30,b1:0.02,b2:0.03,b6:0.04,b12:0,fol:37},
+pineapple:{ca:13,ph:8,mg:12,k:109,na:1,fe:0.29,zn:0.12,cu:0.11,se:0.1,va:3,vc:47.8,ve:0.02,b1:0.08,b2:0.03,b6:0.11,b12:0,fol:18},
+cherries:{ca:13,ph:21,mg:11,k:222,na:0,fe:0.36,zn:0.07,cu:0.06,se:0,va:3,vc:7.0,ve:0.07,b1:0.03,b2:0.03,b6:0.05,b12:0,fol:4},
+watermelon:{ca:7,ph:11,mg:10,k:112,na:1,fe:0.24,zn:0.10,cu:0.04,se:0.4,va:28,vc:8.1,ve:0.05,b1:0.03,b2:0.02,b6:0.05,b12:0,fol:3},
+pomarils:{ca:10,ph:36,mg:12,k:236,na:3,fe:0.30,zn:0.35,cu:0.16,se:0.5,va:0,vc:10.2,ve:0.60,b1:0.07,b2:0.05,b6:0.08,b12:0,fol:38},
+honey:{ca:6,ph:4,mg:2,k:52,na:4,fe:0.42,zn:0.22,cu:0.04,se:0.8,va:0,vc:0.5,ve:0,b1:0,b2:0.04,b6:0.02,b12:0,fol:2},
+sugar:{ca:1,ph:0,mg:0,k:2,na:1,fe:0.05,zn:0.01,cu:0.01,se:0.6,va:0,vc:0,ve:0,b1:0,b2:0.02,b6:0,b12:0,fol:0},
+potato:{ca:8,ph:44,mg:22,k:379,na:5,fe:0.31,zn:0.30,cu:0.17,se:0.3,va:0,vc:13.0,ve:0.01,b1:0.11,b2:0.02,b6:0.30,b12:0,fol:10},
+rice:{ca:10,ph:43,mg:12,k:35,na:1,fe:0.20,zn:0.49,cu:0.07,se:7.5,va:0,vc:0,ve:0.04,b1:0.02,b2:0.01,b6:0.09,b12:0,fol:3},
+rice_dry:{ca:28,ph:115,mg:25,k:115,na:5,fe:0.80,zn:1.09,cu:0.22,se:15.1,va:0,vc:0,ve:0.11,b1:0.07,b2:0.05,b6:0.16,b12:0,fol:8},
+sourdough:{ca:20,ph:105,mg:24,k:115,na:480,fe:1.40,zn:0.85,cu:0.14,se:22.0,va:0,vc:0,ve:0.10,b1:0.18,b2:0.12,b6:0.05,b12:0,fol:45},
+yufka:{ca:25,ph:115,mg:28,k:130,na:520,fe:1.50,zn:0.90,cu:0.16,se:25.0,va:0,vc:0,ve:0.12,b1:0.20,b2:0.13,b6:0.06,b12:0,fol:40},
+vermicelli:{ca:21,ph:189,mg:53,k:223,na:6,fe:1.28,zn:1.41,cu:0.29,se:63.2,va:0,vc:0,ve:0.11,b1:0.09,b2:0.06,b6:0.14,b12:0,fol:18},
+oats:{ca:54,ph:523,mg:177,k:429,na:2,fe:4.72,zn:3.97,cu:0.63,se:28.9,va:0,vc:0,ve:0.42,b1:0.76,b2:0.14,b6:0.12,b12:0,fol:56},
+carrot:{ca:30,ph:30,mg:10,k:235,na:58,fe:0.34,zn:0.20,cu:0.02,se:0.7,va:852,vc:3.6,ve:1.03,b1:0.04,b2:0.04,b6:0.15,b12:0,fol:14},
+carrotsalad:{ca:31,ph:33,mg:11,k:304,na:180,fe:0.29,zn:0.23,cu:0.04,se:0.1,va:793,vc:5.6,ve:0.63,b1:0.06,b2:0.05,b6:0.13,b12:0,fol:18},
+tomato:{ca:10,ph:24,mg:11,k:237,na:5,fe:0.27,zn:0.17,cu:0.06,se:0,va:42,vc:13.7,ve:0.54,b1:0.04,b2:0.02,b6:0.08,b12:0,fol:15},
+tomato_cooked:{ca:12,ph:28,mg:13,k:275,na:6,fe:0.32,zn:0.20,cu:0.07,se:0,va:52,vc:12.0,ve:0.65,b1:0.04,b2:0.02,b6:0.09,b12:0,fol:14},
+cucumber:{ca:16,ph:24,mg:13,k:147,na:2,fe:0.28,zn:0.20,cu:0.04,se:0.3,va:5,vc:2.8,ve:0.03,b1:0.03,b2:0.03,b6:0.04,b12:0,fol:7},
+onion:{ca:22,ph:33,mg:11,k:166,na:3,fe:0.24,zn:0.21,cu:0.04,se:0.6,va:0,vc:5.2,ve:0.02,b1:0.04,b2:0.02,b6:0.13,b12:0,fol:15},
+mushroom:{ca:6,ph:87,mg:12,k:356,na:2,fe:1.74,zn:0.87,cu:0.50,se:11.9,va:0,vc:4.0,ve:0.01,b1:0.07,b2:0.30,b6:0.09,b12:0.04,fol:18},
+squash:{ca:28,ph:38,mg:22,k:284,na:1,fe:0.57,zn:0.26,cu:0.09,se:0.4,va:261,vc:9.6,ve:0.80,b1:0.07,b2:0.04,b6:0.12,b12:0,fol:20},
+zucchini:{ca:16,ph:38,mg:18,k:261,na:8,fe:0.37,zn:0.32,cu:0.05,se:0.2,va:10,vc:17.9,ve:0.12,b1:0.05,b2:0.09,b6:0.16,b12:0,fol:24},
+zucchini_cooked:{ca:18,ph:40,mg:20,k:264,na:3,fe:0.37,zn:0.33,cu:0.05,se:0.2,va:56,vc:12.9,ve:0.12,b1:0.04,b2:0.08,b6:0.14,b12:0,fol:28},
+bamboo:{ca:12,ph:59,mg:3,k:533,na:4,fe:0.24,zn:0.47,cu:0.11,se:0.4,va:0,vc:0.0,ve:0.42,b1:0.02,b2:0.05,b6:0.10,b12:0,fol:2},
+icecream:{ca:128,ph:105,mg:14,k:199,na:80,fe:0.09,zn:0.69,cu:0.02,se:1.8,va:118,vc:0.6,ve:0.30,b1:0.04,b2:0.24,b6:0.05,b12:0.39,fol:5},
+cocoa:{ca:128,ph:734,mg:499,k:1524,na:21,fe:13.86,zn:6.81,cu:3.79,se:14.3,va:0,vc:0,ve:0.10,b1:0.08,b2:0.24,b6:0.12,b12:0,fol:32},
+cheese:{ca:720,ph:490,mg:28,k:95,na:650,fe:0.65,zn:3.20,cu:0.03,se:15.0,va:265,vc:0,ve:0.60,b1:0.03,b2:0.38,b6:0.07,b12:1.10,fol:18},
+feta:{ca:493,ph:337,mg:19,k:62,na:917,fe:0.65,zn:2.88,cu:0.03,se:15.0,va:125,vc:0,ve:0.18,b1:0.15,b2:0.84,b6:0.42,b12:1.69,fol:32},
+tulum:{ca:680,ph:465,mg:25,k:85,na:880,fe:0.60,zn:3.10,cu:0.03,se:14.5,va:240,vc:0,ve:0.55,b1:0.04,b2:0.42,b6:0.09,b12:1.25,fol:20},
+cottage:{ca:83,ph:159,mg:8,k:104,na:364,fe:0.07,zn:0.40,cu:0.03,se:9.7,va:37,vc:0,ve:0.08,b1:0.03,b2:0.16,b6:0.05,b12:0.43,fol:12},
+cottage12:{ca:83,ph:159,mg:8,k:104,na:364,fe:0.07,zn:0.40,cu:0.03,se:9.7,va:37,vc:0,ve:0.08,b1:0.03,b2:0.16,b6:0.05,b12:0.43,fol:12},
+cottage2:{ca:111,ph:150,mg:9,k:125,na:330,fe:0.13,zn:0.51,cu:0.03,se:11.9,va:20,vc:0,ve:0.03,b1:0.03,b2:0.25,b6:0.06,b12:0.47,fol:12},
+yogurt:{ca:121,ph:95,mg:12,k:155,na:46,fe:0.05,zn:0.59,cu:0.01,se:2.2,va:27,vc:0.5,ve:0.06,b1:0.03,b2:0.14,b6:0.03,b12:0.37,fol:7},
+gelatin:{ca:55,ph:35,mg:22,k:16,na:196,fe:1.11,zn:0.20,cu:0.13,se:28.4,va:0,vc:0,ve:0,b1:0.01,b2:0.25,b6:0.01,b12:0.20,fol:30},
+egg:{ca:50,ph:172,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
+egglarge:{ca:50,ph:172,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
+eggmedium:{ca:50,ph:172,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
+friedegglarge:{ca:50,ph:172,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
+friedeggmedium:{ca:50,ph:172,mg:10,k:126,na:124,fe:1.19,zn:1.05,cu:0.01,se:30.8,va:149,vc:0,ve:1.03,b1:0.07,b2:0.51,b6:0.12,b12:1.11,fol:44},
+shrimp:{ca:70,ph:237,mg:39,k:259,na:111,fe:0.51,zn:1.64,cu:0.19,se:49.5,va:90,vc:0,ve:2.20,b1:0.02,b2:0.02,b6:0.24,b12:1.66,fol:24},
+oyster:{ca:8,ph:135,mg:22,k:168,na:106,fe:5.11,zn:39.3,cu:1.58,se:77.0,va:45,vc:8.0,ve:0.85,b1:0.12,b2:0.23,b6:0.05,b12:16.0,fol:10},
+beef:{ca:12,ph:198,mg:22,k:330,na:60,fe:2.10,zn:4.50,cu:0.08,se:21.0,va:2,vc:0,ve:0.15,b1:0.06,b2:0.18,b6:0.38,b12:2.20,fol:8},
+beef_cooked:{ca:16,ph:245,mg:28,k:410,na:75,fe:2.80,zn:6.00,cu:0.11,se:28.0,va:3,vc:0,ve:0.20,b1:0.07,b2:0.22,b6:0.45,b12:2.90,fol:10},
+mince:{ca:18,ph:175,mg:19,k:270,na:66,fe:1.94,zn:4.18,cu:0.06,se:16.4,va:4,vc:0,ve:0.17,b1:0.05,b2:0.15,b6:0.32,b12:2.14,fol:7},
+mince_cooked:{ca:24,ph:215,mg:24,k:335,na:82,fe:2.55,zn:5.50,cu:0.08,se:21.5,va:5,vc:0,ve:0.22,b1:0.05,b2:0.19,b6:0.38,b12:2.75,fol:8},
+lambshank:{ca:14,ph:185,mg:22,k:280,na:68,fe:1.85,zn:4.10,cu:0.11,se:22.0,va:0,vc:0,ve:0.16,b1:0.11,b2:0.22,b6:0.15,b12:2.45,fol:18},
+lamb:{ca:12,ph:175,mg:21,k:265,na:62,fe:1.65,zn:3.65,cu:0.10,se:20.0,va:0,vc:0,ve:0.18,b1:0.11,b2:0.21,b6:0.14,b12:2.35,fol:16},
+lamb_cooked:{ca:16,ph:220,mg:26,k:325,na:76,fe:2.15,zn:4.75,cu:0.13,se:26.0,va:0,vc:0,ve:0.22,b1:0.11,b2:0.26,b6:0.16,b12:2.95,fol:19},
+chicken:{ca:5,ph:210,mg:28,k:334,na:45,fe:0.37,zn:0.68,cu:0.04,se:22.8,va:9,vc:0,ve:0.56,b1:0.09,b2:0.18,b6:0.81,b12:0.21,fol:9},
+chicken_cooked:{ca:7,ph:260,mg:32,k:390,na:55,fe:0.48,zn:0.90,cu:0.05,se:28.5,va:11,vc:0,ve:0.68,b1:0.09,b2:0.21,b6:0.92,b12:0.25,fol:10},
+chickenthighs:{ca:8,ph:180,mg:22,k:256,na:76,fe:0.81,zn:1.58,cu:0.06,se:18.5,va:14,vc:0,ve:0.42,b1:0.08,b2:0.21,b6:0.44,b12:0.42,fol:8},
+chickenthighs_cooked:{ca:11,ph:225,mg:26,k:305,na:95,fe:1.05,zn:2.05,cu:0.08,se:24.0,va:18,vc:0,ve:0.52,b1:0.08,b2:0.25,b6:0.48,b12:0.52,fol:9},
+liver:{ca:5,ph:387,mg:18,k:313,na:69,fe:4.90,zn:4.00,cu:9.76,se:39.7,va:4968,vc:1.3,ve:0.38,b1:0.19,b2:2.76,b6:1.08,b12:59.3,fol:290},
+cod:{ca:16,ph:203,mg:32,k:413,na:54,fe:0.38,zn:0.45,cu:0.03,se:33.1,va:12,vc:1.0,ve:0.64,b1:0.08,b2:0.07,b6:0.25,b12:0.91,fol:7},
+cod_cooked:{ca:20,ph:255,mg:40,k:515,na:68,fe:0.48,zn:0.56,cu:0.04,se:41.5,va:14,vc:1.0,ve:0.78,b1:0.09,b2:0.08,b6:0.28,b12:1.10,fol:8},
+otherfish:{ca:20,ph:220,mg:29,k:380,na:62,fe:0.65,zn:0.60,cu:0.05,se:36.0,va:28,vc:0.5,ve:0.95,b1:0.10,b2:0.12,b6:0.35,b12:2.80,fol:12},
+butter:{ca:24,ph:24,mg:2,k:24,na:643,fe:0.02,zn:0.09,cu:0,se:1.0,va:684,vc:0,ve:2.32,b1:0.01,b2:0.03,b6:0,b12:0.17,fol:3},
+coconut:{ca:0,ph:0,mg:0,k:0,na:0,fe:0.04,zn:0,cu:0,se:0,va:0,vc:0,ve:0.09,b1:0,b2:0,b6:0,b12:0,fol:0},
+oliveoil:{ca:1,ph:0,mg:0,k:1,na:2,fe:0.56,zn:0,cu:0,se:0,va:0,vc:0,ve:14.35,b1:0,b2:0,b6:0,b12:0,fol:0}
 };
 const MICRO_DEFS=[
 {k:'ca',n:'Calcium',u:'mg',d:0,rda:1000},
+{k:'ph',n:'Phosphorus',u:'mg',d:0,rda:700},
 {k:'mg',n:'Magnesium',u:'mg',d:0,rda:400,rdaF:320},
 {k:'k',n:'Potassium',u:'mg',d:0,rda:3400,rdaF:2600},
 {k:'na',n:'Sodium',u:'mg',d:0,rda:2000},
@@ -2387,6 +2415,61 @@ $('r3TotKs').textContent='kcal (no target yet)';
 $('pufatrack').firstElementChild.style.width='0%';
 $('pufastatus').innerHTML='PUFA so far: <strong>'+round(t.pufa,2)+' g</strong> — complete Row 1 for a ceiling.';
 $('remain').textContent='';}
+
+/* Render Peat Calcium:Phosphorus and Protein:Phosphorus Ratio Gauges */
+const caToday=mToday.ca||0,phToday=mToday.ph||0,proToday=t.p||0;
+const ca30=avg30.days?(avg30.micros.ca||0):0,ph30=avg30.days?(avg30.micros.ph||0):0;
+if(phToday>0){
+const capRatio=caToday/phToday;
+const cap30Str=ph30>0?(' · 30d avg '+round(ca30/ph30,2)+' : 1'):'';
+$('capVal').textContent=round(capRatio,2)+' : 1';
+$('capTotals').textContent=round(caToday)+' mg Ca · '+round(phToday)+' mg P'+cap30Str;
+const capPctPos=Math.max(4,Math.min(98,(capRatio/2.5)*100));
+const capMark=$('capMark');
+capMark.style.left=capPctPos+'%';
+capMark.className='rmark'+(capRatio<0.85?' warn':(capRatio<1.0?' mid':''));
+const capBadge=$('capBadge');
+if(capRatio>=1.2&&capRatio<=2.2){capBadge.textContent='Optimal Peat range';capBadge.className='pct-badge pct-green';}
+else if(capRatio>=1.0){capBadge.textContent='Above 1:1 floor';capBadge.className='pct-badge pct-turq';}
+else if(capRatio>=0.8){capBadge.textContent='Slightly low (<1:1)';capBadge.className='pct-badge pct-yellow';}
+else{capBadge.textContent='Phosphorus-heavy';capBadge.className='pct-badge pct-red';}
+$('capNote').innerHTML=capRatio<1.0
+?'<strong>Tip:</strong> Add milk, cheese or yogurt (or reduce muscle meat/grains) to bring Ca:P ≥ 1.0 : 1 and lower PTH.'
+:'Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens keep parathyroid hormone suppressed.';
+}else{
+$('capVal').textContent=caToday>0?'∞ : 1':'—';
+$('capTotals').textContent=round(caToday)+' mg Ca · 0 mg P';
+$('capBadge').textContent=caToday>0?'High Ca':'No intake';
+$('capBadge').className='pct-badge'+(caToday>0?' pct-green':'');
+$('capMark').style.left=caToday>0?'85%':'0%';
+$('capMark').className='rmark';
+$('capNote').innerHTML='Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens raise Ca; muscle meats &amp; grains add P.';
+}
+
+if(phToday>0&&proToday>0){
+const propRatio=(proToday/phToday)*100; // grams protein per 100 mg phosphorus (Peat ideal >= 1.2, i.e., >= 12:1 g:g)
+$('propVal').textContent=round(propRatio,2)+' g / 100 mg P';
+$('propTotals').textContent=round(proToday,1)+' g Pro · '+round(phToday)+' mg P ('+round(proToday*1000/phToday,1)+':1 g/g)';
+const propPctPos=Math.max(4,Math.min(98,(propRatio/2.5)*100));
+const propMark=$('propMark');
+propMark.style.left=propPctPos+'%';
+propMark.className='rmark'+(propRatio<0.95?' warn':(propRatio<1.2?' mid':''));
+const propBadge=$('propBadge');
+if(propRatio>=1.2){propBadge.textContent='High-quality ratio';propBadge.className='pct-badge pct-green';}
+else if(propRatio>=0.95){propBadge.textContent='Moderate';propBadge.className='pct-badge pct-yellow';}
+else{propBadge.textContent='High P per g protein';propBadge.className='pct-badge pct-red';}
+$('propNote').innerHTML=propRatio<1.2
+?'<strong>Tip:</strong> Pair meats/eggs with <strong>gelatin</strong> (~2.4 g Pro/100 mg P) or cheese to lift protein without excess phosphorus.'
+:'Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1 g/g). Gelatin, shrimp &amp; dairy deliver low-phosphorus protein.';
+}else{
+$('propVal').textContent='—';
+$('propTotals').textContent=round(proToday,1)+' g Pro · '+round(phToday)+' mg P';
+$('propBadge').textContent='No protein';
+$('propBadge').className='pct-badge';
+$('propMark').style.left='0%';
+$('propMark').className='rmark';
+$('propNote').innerHTML='Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.';
+}
 
 /* Render Row 2 Micronutrients Grid:
    - Top-right badge & main figure: 30-day trailing average % of target (red <50%, yellow 50-89%, green 90-130%, turquoise >130%)
