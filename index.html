@@ -24,9 +24,8 @@ h1{font-size:22px;margin:0}
 .step.green .arr{color:var(--accent2)}
 .rowdet[open]>summary.rowhead .step .arr{transform:rotate(90deg)}
 .hint{color:var(--muted);font-size:12.5px}
-.r3prog{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf9;margin-top:12px}
-.r3head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.r3head h3{margin:0;font-size:14.5px}
+.r3prog{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf9;margin-top:4px}
+.r3head{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .avgbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;background:#f7f2e7;border:1px solid var(--line);border-radius:9px;padding:5px 10px}
 .microgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 @media(max-width:1020px){.microgrid{grid-template-columns:repeat(2,1fr)}}
@@ -102,6 +101,9 @@ input:focus,select:focus{outline:2px solid #f0c48a;border-color:var(--accent)}
 .split{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.targetsbox{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.targetshead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.targetshead strong{font-size:13.5px}
 .cat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdf9}
 .cat h3{margin:0 0 3px;font-size:14.5px}
 .cat .cap{font-size:12px;color:var(--muted);margin-bottom:10px}
@@ -164,10 +166,6 @@ tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--line)}
 .del{background:none;border:1px solid var(--line);color:var(--warn);border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .del:hover{background:#fbeceb;border-color:var(--warn)}
 .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:10px;text-align:center}
-.pufabox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf9;margin-top:12px}
-.pufatrack{height:14px;background:#efe9dd;border-radius:8px;overflow:hidden;margin:8px 0 5px}
-.pufatrack i{display:block;height:100%;background:var(--accent2);transition:.25s}
-.pufatrack.over i{background:var(--warn)}
 .note{font-size:12.5px;color:var(--muted)}
 .alert{background:#fdf0ec;border:1px solid #f0c4b8;color:#8c3a26;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:10px}
 .ok{color:var(--accent2);font-weight:600}
@@ -216,12 +214,6 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 .libsearch-clear.show{display:inline-flex}
 .micromini{font-size:11.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
 .micromini strong{color:var(--ink)}
-.ratiogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-@media(max-width:760px){.ratiogrid{grid-template-columns:1fr}}
-.rcard{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
-.rcard .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
-.rcard .rv{font-size:18px;font-weight:700;margin:4px 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.rcard .rs{font-size:11.5px;color:var(--muted);line-height:1.4}
 .rtrack{position:relative;height:8px;border-radius:6px;background:#efe9dd;margin:8px 0 4px;overflow:visible}
 .rtrack .rzone{position:absolute;top:0;bottom:0;background:#d6efe4;border-radius:6px}
 .rtrack .rmark{position:absolute;top:-3px;width:4px;height:14px;border-radius:3px;background:var(--accent2);transform:translateX(-50%);transition:.2s}
@@ -254,13 +246,13 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v3.1</strong><span>Updated 2026-12-10</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v3.2</strong><span>Updated 2026-12-11</span></div>
 </header>
 
-<!-- ROW 1 (Body metrics, lifestyle & goal) -->
+<!-- ROW 1 (Body metrics, lifestyle, goal & daily macro targets) -->
 <section class="row">
 <details class="rowdet" id="row1Det" open>
-<summary class="rowhead"><span class="step">1. Body metrics, lifestyle &amp; goal <span class="arr">▸</span></span><span class="hint">Metric only (cm &amp; kg) · activity &amp; goal</span></summary>
+<summary class="rowhead"><span class="step">1. Body metrics, lifestyle &amp; goal <span class="arr">▸</span></span><span class="hint">Metric only (cm &amp; kg) · activity, goal &amp; daily macro targets</span></summary>
 <div class="grid g5" style="margin-bottom:14px">
 <div><label class="f" for="age">Age (years)</label><input id="age" type="number" min="14" max="100" step="1" placeholder="e.g. 34"></div>
 <div><label class="f" for="gender">Gender</label><select id="gender"><option value="">Select…</option><option value="male">Male</option><option value="female">Female</option></select></div>
@@ -285,16 +277,13 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <div class="seg" id="goal"><button data-g="loss">Fat loss</button><button data-g="maintain">Maintain</button><button data-g="gain">Gain</button></div>
 <div class="hint" style="margin-top:6px">Fat loss −15% (gentle) · Gain +12%.</div></div>
 </div>
-</details>
-</section>
 
-<!-- ROW 2 (Targets, daily progress & micronutrients) -->
-<section class="row">
-<details class="rowdet" id="row2Det" open>
-<summary class="rowhead"><span class="step">2. Recommended daily calories &amp; macros <span class="arr">▸</span></span><span class="pill">Mifflin–St Jeor × activity</span>
-<button type="button" class="btn green sm" id="newDayBtn" style="margin-left:auto" title="Archive today's totals into your 30-day trailing history and clear Section 6">Start a new day</button>
-</summary>
-<div id="calcLock" class="locked">
+<!-- Recommended daily calories & macros (moved from Row 2 into Row 1) -->
+<div class="targetsbox">
+<div class="targetshead">
+<strong>Recommended daily calories &amp; macros</strong>
+<span class="pill">Mifflin–St Jeor × activity</span>
+</div>
 <div class="macro">
 <div class="mcard"><div class="k">Daily energy</div><div class="v" id="kcal">—</div><div class="s" id="kcalsub">kcal / day</div></div>
 <div class="mcard"><div class="k" style="color:var(--carb)">Carbohydrate</div><div class="v" id="cg">—</div><div class="s" id="cs">grams</div></div>
@@ -307,16 +296,22 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <span><i class="dot" style="background:var(--prot)"></i>Protein 1.8 g/kg — dairy, gelatin, eggs, shellfish, lean ruminant</span>
 <span><i class="dot" style="background:var(--fat)"></i>Fat remainder — butter, coconut, dairy fat</span>
 </div>
-<div class="pufabox">
-<strong style="font-size:13.5px">PUFA ceiling</strong><span class="note" id="pufalimit">—</span>
-<div class="pufatrack" id="pufatrack"><i style="width:0%"></i></div>
-<div class="note" id="pufastatus">Add meals below to track linoleic + linolenic acid intake.</div>
+<div class="empty" id="calcMsg" style="margin-top:10px">Complete your body metrics, activity &amp; goal above to calculate your targets.</div>
 </div>
+</details>
+</section>
 
-<!-- Row 3 Integrated Daily Progress, Trailing 30-Day Average & Micronutrients -->
+<!-- ROW 2 (Today's progress, trailing 30-day average & micronutrients) -->
+<section class="row">
+<details class="rowdet" id="row2Det" open>
+<summary class="rowhead"><span class="step">2. Today's progress &amp; trailing 30-day average <span class="arr">▸</span></span>
+<button type="button" class="btn green sm" id="newDayBtn" style="margin-left:auto" title="Archive today's totals into your 30-day trailing history and clear Section 6">Start a new day</button>
+</summary>
+<div id="calcLock">
+
+<!-- Daily Progress, Trailing 30-Day Average & Micronutrients -->
 <div class="r3prog">
 <div class="r3head">
-<h3>Today's progress &amp; trailing 30-day average</h3>
 <div class="avgbox" id="avg30Box">
 <span><strong>Trailing 30-day calorie avg:</strong> <span id="avg30Kcal">—</span></span>
 <span class="hint" id="avg30Meta">(0 logged days)</span>
@@ -329,80 +324,84 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <div class="mcard"><div class="k" style="color:var(--fat)">Fat today</div><div class="v" id="r3TotF">0</div><div class="s" id="r3TotFs">g</div><div class="bar"><i id="r3BarF" style="width:0%;background:var(--fat)"></i></div></div>
 </div>
 
-<!-- Peat Mineral & Protein-to-Phosphorus Ratio Gauges -->
-<div class="ratiogrid" id="peatRatios">
-<div class="rcard">
-<div class="rh"><span>Calcium : Phosphorus (Ca : P)</span><span class="pct-badge" id="capBadge">—</span></div>
-<div class="rv"><span id="capVal">—</span><span class="rs" id="capTotals">0 mg Ca · 0 mg P</span></div>
-<div class="rtrack" title="Peat target: Ca:P ≥ 1.0 : 1 (optimal 1.2–2.0 : 1 to suppress PTH &amp; prolactin)"><div class="rzone" style="left:40%;right:0"></div><div class="rmark" id="capMark" style="left:0%"></div></div>
-<div class="rs" id="capNote">Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens raise Ca; muscle meats &amp; grains add P.</div>
-</div>
-<div class="rcard">
-<div class="rh"><span>Protein : Phosphorus (g : 100 mg P)</span><span class="pct-badge" id="propBadge">—</span></div>
-<div class="rv"><span id="propVal">—</span><span class="rs" id="propTotals">0 g Pro · 0 mg P</span></div>
-<div class="rtrack" title="Peat protein quality index: ≥ 1.2 g protein per 100 mg phosphorus (gelatin &amp; dairy score high)"><div class="rzone" style="left:48%;right:0"></div><div class="rmark" id="propMark" style="left:0%"></div></div>
-<div class="rs" id="propNote">Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.</div>
-</div>
-</div>
-
 <!-- Advanced Ray Peat Metrics (collapsed by default) -->
 <details id="advMetricsDet" style="margin-top:12px">
-<summary style="font-weight:600;color:var(--ink)">Advanced Metrics <span class="hint" style="font-weight:400">(Amino acid balance, Carb:Protein, SFA:PUFA, Iron/Vit A guardrails, Sugar vs. Starch &amp; Endotoxin hygiene)</span></summary>
+<summary style="font-weight:600;color:var(--ink)">Advanced Metrics <span class="hint" style="font-weight:400">(Ca:P, Protein:Phosphorus, Amino acid balance, Carb:Protein, SFA:PUFA, Iron/Vit A guardrails, Sugar vs. Starch &amp; Endotoxin hygiene)</span></summary>
 <div class="advgrid" id="advMetricsGrid">
-<!-- 1. Amino Acid Balance: Gelatin / Collagen Share -->
+<!-- 1. Calcium : Phosphorus Ratio -->
+<div class="advcard" id="peatRatios">
+<div>
+<div class="ah"><span>1. Calcium : Phosphorus (Ca : P)</span><span class="pct-badge" id="capBadge">—</span></div>
+<div class="av"><span id="capVal">—</span><span class="as" id="capTotals">0 mg Ca · 0 mg P</span></div>
+<div class="rtrack" title="Peat target: Ca:P ≥ 1.0 : 1 (optimal 1.2–2.0 : 1 to suppress PTH &amp; prolactin)"><div class="rzone" style="left:40%;right:0"></div><div class="rmark" id="capMark" style="left:0%"></div></div>
+</div>
+<div class="as" id="capNote">Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens raise Ca; muscle meats &amp; grains add P.</div>
+</div>
+
+<!-- 2. Protein : Phosphorus Ratio -->
 <div class="advcard">
 <div>
-<div class="ah"><span>1. Collagen / Gelatin Protein Share</span><span class="pct-badge" id="advGelBadge">—</span></div>
+<div class="ah"><span>2. Protein : Phosphorus (g : 100 mg P)</span><span class="pct-badge" id="propBadge">—</span></div>
+<div class="av"><span id="propVal">—</span><span class="as" id="propTotals">0 g Pro · 0 mg P</span></div>
+<div class="rtrack" title="Peat protein quality index: ≥ 1.2 g protein per 100 mg phosphorus (gelatin &amp; dairy score high)"><div class="rzone" style="left:48%;right:0"></div><div class="rmark" id="propMark" style="left:0%"></div></div>
+</div>
+<div class="as" id="propNote">Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.</div>
+</div>
+
+<!-- 3. Amino Acid Balance: Gelatin / Collagen Share -->
+<div class="advcard">
+<div>
+<div class="ah"><span>3. Collagen / Gelatin Protein Share</span><span class="pct-badge" id="advGelBadge">—</span></div>
 <div class="av"><span id="advGelVal">—</span><span class="as" id="advGelSub">0 g gelatin-eq / 0 g protein</span></div>
 <div class="advbar"><i id="advGelBar" style="width:0%;background:var(--accent2)"></i></div>
 </div>
 <div class="as" id="advGelNote">Target <strong>15–25%</strong> of daily protein from gelatin, collagen, or lamb shanks to offset methionine &amp; tryptophan.</div>
 </div>
 
-<!-- 2. Carb-to-Protein Ratio -->
+<!-- 4. Carb-to-Protein Ratio -->
 <div class="advcard">
 <div>
-<div class="ah"><span>2. Carb : Protein Ratio</span><span class="pct-badge" id="advCpBadge">—</span></div>
+<div class="ah"><span>4. Carb : Protein Ratio</span><span class="pct-badge" id="advCpBadge">—</span></div>
 <div class="av"><span id="advCpVal">—</span><span class="as" id="advCpSub">0 g C · 0 g P</span></div>
 <div class="rtrack" title="Peat target: Carb:Protein ≥ 1.5 : 1 (ideal 2.0–3.0 : 1 to prevent cortisol/adrenaline spikes)"><div class="rzone" style="left:42.8%;right:0"></div><div class="rmark" id="advCpMark" style="left:0%"></div></div>
 </div>
 <div class="as" id="advCpNote">Target <strong>≥ 1.5 : 1</strong> (ideal ~2 : 1). Adequate carbs with protein prevent hypoglycemia-driven cortisol spikes.</div>
 </div>
 
-<!-- 3. Fat Saturation Ratio (SFA : PUFA) -->
+<!-- 5. Fat Saturation Ratio (SFA : PUFA) -->
 <div class="advcard">
 <div>
-<div class="ah"><span>3. Fat Saturation (SFA : PUFA)</span><span class="pct-badge" id="advSfaBadge">—</span></div>
+<div class="ah"><span>5. Fat Saturation (SFA : PUFA)</span><span class="pct-badge" id="advSfaBadge">—</span></div>
 <div class="av"><span id="advSfaVal">—</span><span class="as" id="advSfaSub">0 g SFA · 0 g PUFA</span></div>
 <div class="rtrack" title="Peat target: SFA:PUFA ≥ 6 : 1 (ideal ≥ 8 : 1 for tissue protection)"><div class="rzone" style="left:50%;right:0"></div><div class="rmark" id="advSfaMark" style="left:0%"></div></div>
 </div>
 <div class="as" id="advSfaNote">Target <strong>≥ 6 : 1</strong> (ideal ≥ 8 : 1). Coconut oil, butter &amp; dairy fats protect tissues against lipid peroxidation.</div>
 </div>
 
-<!-- 4. Iron & Vitamin A Guardrails -->
+<!-- 6. Iron & Vitamin A Guardrails -->
 <div class="advcard">
 <div>
-<div class="ah"><span>4. Iron &amp; Preformed Vit A Guardrails</span><span class="pct-badge" id="advFeBadge">—</span></div>
+<div class="ah"><span>6. Iron &amp; Preformed Vit A Guardrails</span><span class="pct-badge" id="advFeBadge">—</span></div>
 <div class="av"><span id="advFeVal">—</span><span class="as" id="advFeSub">Iron 0 mg · Vit A 0 mcg</span></div>
 <div class="advbar"><i id="advFeBar" style="width:0%;background:var(--accent2)"></i></div>
 </div>
 <div class="as" id="advFeNote">Peat upper ceiling: keep <strong>Iron ≤ 15 mg/day</strong> (30d avg) and liver to ≤ 1×/week to prevent pro-oxidative overload.</div>
 </div>
 
-<!-- 6a. Sugar vs. Starch Split -->
+<!-- 7. Sugar vs. Starch Split -->
 <div class="advcard">
 <div>
-<div class="ah"><span>5. Simple Sugars vs. Starch Split</span><span class="pct-badge" id="advSugBadge">—</span></div>
+<div class="ah"><span>7. Simple Sugars vs. Starch Split</span><span class="pct-badge" id="advSugBadge">—</span></div>
 <div class="av"><span id="advSugVal">—</span><span class="as" id="advSugSub">0 g sugars · 0 g starch</span></div>
 <div class="advbar" title="Orange = fruit/milk/honey sugars · Purple = starch &amp; vegetable carbs"><i id="advSugBar" style="width:0%;background:var(--carb)"></i><i id="advStarchBar" style="width:0%;background:var(--fat)"></i></div>
 </div>
 <div class="as" id="advSugNote">Peat favors <strong>≥ 65–75% simple sugars</strong> (fruit, juice, milk, honey) over heavy starch to support liver glycogen &amp; T3.</div>
 </div>
 
-<!-- 6b. Gut / Endotoxin Hygiene -->
+<!-- 8. Gut / Endotoxin Hygiene -->
 <div class="advcard">
 <div>
-<div class="ah"><span>6. Gut / Endotoxin Hygiene</span><span class="pct-badge" id="advGutBadge">—</span></div>
+<div class="ah"><span>8. Gut / Endotoxin Hygiene</span><span class="pct-badge" id="advGutBadge">—</span></div>
 <div class="av"><span id="advGutVal">Not logged today</span></div>
 <div class="gutpills" id="advGutPills">
 <span class="gutpill" data-gut="carrotsalad">Raw carrot salad</span>
@@ -424,7 +423,6 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 
 <div class="note" style="margin-top:10px">Peat emphasis: carbohydrate-led energy, protein spread across meals with gelatin/collagen balancing muscle-meat amino acids, fat kept low and saturated. Nuts, seeds, seed oils and fish oils are excluded. Items marked <span class="flag">MOD</span> are moderate-PUFA or Peat-cautionary — counted strictly and never auto-picked.</div>
 </div>
-<div class="empty" id="calcMsg">Complete Section 1 to calculate your targets.</div>
 </details>
 </section>
 
@@ -1327,7 +1325,7 @@ $('mCancel').onclick=closeModal;
 $('mask').addEventListener('click',e=>{if(e.target===$('mask'))closeModal();});
 $('mOk').onclick=()=>{const fn=pending;closeModal();if(fn)fn();};
 
-/* ---------- Row 7 Food Macro Editor Modal ---------- */
+/* ---------- Row 6 Food Macro Editor Modal ---------- */
 let editCtx=null;
 function openMacroEditor(rId,idx){
 const r=S.recipes.find(x=>x.id===rId);if(!r)return;
@@ -1867,7 +1865,7 @@ carb=Math.max(50,carb+Math.round((kcal-macroKcal)/4));
 const pufaCap=Math.max(2,round(kcal*0.02/9,1));
 return {bmr:round(bmr),kcal,carb,prot,fat,pufaCap,floorHit,minFloor,fatFloorHit};}
 
-/* ---------- ROW 4 : meal library ---------- */
+/* ---------- ROW 3 : meal library ---------- */
 function mealItems(meal){return meal.it.map(([id,g])=>FMAP[id]?makeItem(FMAP[id],g):null).filter(Boolean);}
 function renderMeals(){
 $('mealLibrary').innerHTML=SLOTS.map(slot=>{
@@ -1904,7 +1902,7 @@ const commit=()=>{pushRecipe(items,'meal',m.slot+' · '+m.n,m.slot);renderMeals(
 if(w.length)askConfirm('Add “'+m.n+'”?','It will appear in today\'s entries as '+m.slot+'.',w,statLine(items),commit);
 else commit();});
 
-/* ---------- ROW 5 : custom foods ---------- */
+/* ---------- ROW 4 : custom foods ---------- */
 function promoteItems(ids){
 const list=Array.isArray(ids)?ids:[ids];
 list.forEach(id=>{
@@ -2000,7 +1998,7 @@ const commit=()=>{pushRecipe(items,'group',name,base);promoteItems(ids);toast(na
 if(w.length)askConfirm('Add '+items.length+' items as '+name+'?','Grouped at standard portions — edit grams afterwards.',w,statLine(items),commit);
 else commit();};
 
-/* ---------- ROW 6 : drinks ---------- */
+/* ---------- ROW 5 : drinks ---------- */
 function renderDrinks(){
 $('drinkGrid').innerHTML=sortByTop(FOODS.filter(f=>f.cat==='drink')).map(f=>{
 const off=blocked(f),on=S.sel.has(f.id)?' on':'';
@@ -2128,728 +2126,530 @@ const milky=drinks.filter(f=>f.milky);
 const d=rnd(milky.length&&Math.random()<0.5?milky:drinks);
 if(d.milky){
 const cfg={base:d.id,fruit:S.sm.fruit,
-vol:Math.min(d.std,Math.max(Math.min(30,d.std),r5((tC*0.3)/Math.max(d.c,1)*100))),
-on:Object.assign({},S.sm.on),amt:Object.assign({},S.sm.amt)};
-drinkItems(cfg).forEach(it=>{if(!items.has(it.f.id))items.set(it.f.id,it);});
-}else put(d,(tC*0.3)/Math.max(d.c,0.1)*100,d.std*0.35,d.std);
-}else if(sw.length&&Math.random()<0.6){const s=rnd(sw);put(s,(tC*0.15)/(s.c/100),5,s.std*1.5);}
-let mains=prots.filter(f=>f.id!=='gelatin');
-const cleanMains=mains.filter(f=>!f.mod);
-if(cleanMains.length&&Math.random()<0.75)mains=cleanMains;
-const p1=rnd(mains.length?mains:prots);
-if(p1&&p1.p>0){
-let hi=Math.min(p1.std*1.7,rem.p/p1.p*100);
-if(p1.id==='liver')hi=Math.min(hi,100);
-if(p1.unit==='egg'){
-const want=Math.max(1,Math.round((tP/(p1.p/100))/(p1.eggG||50)));
-const cap=Math.max(1,Math.floor(hi/(p1.eggG||50)));
-items.set(p1.id,{f:p1,n:Math.max(1,Math.min(cap,want))});
-}else put(p1,tP/(p1.p/100),p1.std*0.3,hi);}
-if(S.sel.has('gelatin')&&!items.has('gelatin')){
-const muscle=p1&&['chicken','chicken_cooked','chickenthighs','chickenthighs_cooked','beef','beef_cooked','mince','mince_cooked','lambshank','lamb','lamb_cooked','cod','cod_cooked','otherfish','shrimp'].includes(p1.id);
-if(muscle||Math.random()<0.5){const left=rem.p-sum('p');
-if(left>4)put(FMAP.gelatin,Math.min(15,left*0.2/0.85),5,15);}}
-if(others.length&&sum('f')<tF*0.85&&sum('kcal')<budget*0.85){
-const sat=others.filter(f=>!f.mod);
-const o=rnd(sat.length?sat:others);
-const room=(budget*0.95-sum('kcal'))/o.kcal*100;
-put(o,Math.min((tF-sum('f'))/o.f*100,room),5,o.std);}
-const floors=new Map([...items.values()].map(it=>[it.f.id,SMALL.has(it.f.id)?5:r5(it.f.std*0.3)]));
-for(let i=0;i<4;i++){
-const e=sum('kcal');if(e<=budget*1.03)break;
-let flex=0,fixed=0;
-items.forEach(it=>{if(it.f.unit==='egg'){fixed+=nut(it,'kcal');return;}
-const fl=floors.get(it.f.id);
-flex+=it.f.kcal*Math.max(0,it.g-fl)/100;fixed+=it.f.kcal*fl/100;});
-if(flex<=0)break;
-const s=Math.max(0,Math.min(1,(budget-fixed)/flex));
-items.forEach(it=>{if(it.f.unit==='egg')return;const fl=floors.get(it.f.id);
-it.g=Math.max(fl,r5(fl+Math.max(0,it.g-fl)*s));});}
-let guard=0;
-while(sum('pufa')>rem.u&&guard++<100){
-let worst=null;items.forEach(it=>{if(!worst||nut(it,'pufa')>nut(worst,'pufa'))worst=it;});
-if(!worst||nut(worst,'pufa')<=0.002)break;
-if(worst.f.unit==='egg'){if(worst.n<=1)items.delete(worst.f.id);else worst.n-=1;}
-else{let ng=r5(worst.g*0.7);if(ng>=worst.g)ng=worst.g-5;
-if(ng<5)items.delete(worst.f.id);else worst.g=ng;}}
-const list=[...items.values()].filter(it=>it.f.unit==='egg'?it.n>=1:it.g>=5);
+vol:Math.min(400,Math.max(200,r5(d.std))),
+on:{fruit:S.sm.on.fruit&&Math.random()<0.65,cocoa:S.sm.on.cocoa&&Math.random()<0.5,
+honey:S.sm.on.honey&&Math.random()<0.6,sugar:S.sm.on.sugar,
+gelatin:S.sm.on.gelatin&&Math.random()<0.6,coconut:false},amt:{...S.sm.amt}};
+drinkItems(cfg).forEach(it=>{
+const prev=items.get(it.f.id);items.set(it.f.id,{f:it.f,g:(prev?prev.g:0)+it.g});});
+}else{put(d,d.std,150,350);}
+}else if(sw.length){const s=rnd(sw);put(s,s.std,10,30);}
+const gel=prots.find(f=>f.id==='gelatin');
+let mainProts=prots.filter(f=>f.id!=='gelatin');
+const cleanProts=mainProts.filter(f=>!f.mod);
+if(cleanProts.length)mainProts=cleanProts;
+const p1=rnd(mainProts.length?mainProts:prots);
+const needP=Math.max(0,tP-sum('p'));
+const meaty=p1&&['beef','mince','lambshank','lamb','chicken','shrimp','oyster','cod','otherfish'].includes(p1.id);
+if(gel&&meaty&&needP>10){
+put(p1,(needP*0.78)/(p1.p/100),p1.std*0.5,p1.std*1.7);
+const gp=(items.get('gelatin')?items.get('gelatin').g:0)+(needP*0.22)/0.85;
+put(gel,gp,5,20);
+}else if(p1&&p1.p>0){put(p1,needP/(p1.p/100),p1.std*0.4,p1.std*1.8);}
+const cleanFat=others.filter(f=>!f.mod);
+const fPool=cleanFat.length?cleanFat:others;
+const f1=rnd(fPool);const needF=tF-sum('f');
+if(f1&&needF>3){put(f1,needF/(f1.f/100),5,20);}
+let list=[...items.values()].filter(it=>it.g>0).map(it=>makeItem(it.f,it.g));
+for(let k=0;k<40;k++){
+const tot=totalsOf(list);
+const overK=budget>80&&tot.kcal>budget*1.12;
+const overU=tot.pufa>rem.u+0.15;
+if(!overK&&!overU)break;
+if(overU){
+const worst=list.slice().sort((a,b)=>nut(b,'pufa')-nut(a,'pufa'))[0];
+if(!worst)break;
+if(worst.f.unit==='egg'){if(worst.n>1)worst.n-=1;else list=list.filter(x=>x!==worst);}
+else if(worst.g>10)worst.g=r5(worst.g-10);
+else list=list.filter(x=>x!==worst);
+continue;}
+const big=list.filter(it=>it.f.unit==='egg'?it.n>1:it.g>15).sort((a,b)=>nut(b,'kcal')-nut(a,'kcal'))[0];
+if(!big)break;
+if(big.f.unit==='egg')big.n-=1;else big.g=r5(big.g*0.85);
+}
 if(!list.length){warn.style.display='block';
-warn.textContent="No room left in today's targets (or the PUFA ceiling is reached). Delete an entry below, or use Add Selected.";return;}
-const base=slotNow();
-pushRecipe(list,'meal',slotName(base)+' · '+dishName(list),base);}
+warn.textContent='Remaining daily budget is too tight to add another scaled meal.';return;}
+const kind=list.every(i=>i.f.cat==='drink'||SMALL.has(i.f.id))?'drink':'meal';
+pushRecipe(list,kind);
+promoteItems(list.map(x=>x.f.id));
+toast('Recipe generated.');}
 $('gen').onclick=generate;
 
-/* ---------- method ---------- */
-function buildMethod(items,isDrink){
-const has=id=>items.some(i=>i.f.id===id);
-const g=id=>{const it=items.find(i=>i.f.id===id);return it?gramsOf(it):0;};
-const steps=[];
+/* ---------- method text ---------- */
+function buildMethod(list,isDrink){
+const names=list.map(i=>i.f.n.toLowerCase()),ids=new Set(list.map(i=>i.f.id));
 if(isDrink){
-const base=items[0]?items[0].f:null;
-if(has('gelatin'))steps.push('Bloom '+g('gelatin')+' g gelatin in a splash of cold juice or water.');
-if(base)steps.push(base.milky?('Prepare '+round(g(base.id))+' g '+base.n.toLowerCase()+'; warm gently if you like (do not boil).'):('Prepare '+round(g(base.id))+' g '+base.n.toLowerCase()+'.'));
-if(has('gelatin'))steps.push('Stir the bloomed gelatin into the warm liquid until fully dissolved.');
-if(has('cocoa'))steps.push('Whisk in '+g('cocoa')+' g cocoa powder.');
-if(has('honey'))steps.push('Sweeten with '+g('honey')+' g honey.');
-if(has('sugar'))steps.push('Stir in '+g('sugar')+' g white sugar until dissolved.');
-if(has('coconut'))steps.push('Blend in '+g('coconut')+' g coconut oil so it emulsifies (milk drinks only).');
-FRUITS.forEach(id=>{if(has(id))steps.push('Blend in '+g(id)+' g '+FMAP[id].n.toLowerCase()+'.');});
-steps.push('Blend or whisk until smooth. Drink it with a meal rather than alone.');
-return steps;}
-if(has('rice_dry'))steps.push('Cook '+g('rice_dry')+' g dry rice in salted water (or milk for a pudding) until tender.');
-if(has('rice'))steps.push('Weigh out '+g('rice')+' g cooked white rice.');
-if(has('potato'))steps.push('Boil '+g('potato')+' g peeled potato until tender; salt while hot.');
-if(has('sourdough'))steps.push('Slice '+g('sourdough')+' g sourdough; toast lightly.');
-if(has('yufka'))steps.push('Serve '+g('yufka')+' g flatbread alongside.');
-if(has('vermicelli'))steps.push('Add '+g('vermicelli')+' g vermicelli to simmering stock and cook until tender.');
-if(has('oats'))steps.push('Simmer '+g('oats')+' g oats in milk or water until soft.');
-if(has('carrotsalad'))steps.push('Shred enough raw carrot for '+g('carrotsalad')+' g salad; dress with vinegar, coconut oil and salt.');
-if(has('mushroom'))steps.push('Slice '+g('mushroom')+' g trimmed mushrooms and cook thoroughly in butter or coconut oil.');
-if(has('beef'))steps.push('Brown '+g('beef')+' g raw diced beef, add water and simmer until tender.');
-if(has('beef_cooked'))steps.push('Weigh '+g('beef_cooked')+' g cooked lean beef / steak and warm gently.');
-if(has('mince'))steps.push('Cook '+g('mince')+' g raw mince in butter — as a sauce or shaped into meatballs.');
-if(has('mince_cooked'))steps.push('Weigh '+g('mince_cooked')+' g cooked beef mince and warm gently.');
-if(has('lambshank'))steps.push('Braise '+g('lambshank')+' g raw boneless lamb shank slowly in salted water or broth until tender (rich in natural gelatin).');
-if(has('lamb'))steps.push('Sear or slow-cook '+g('lamb')+' g raw lamb meat; pair with gelatin or broth to balance amino acids.');
-if(has('lamb_cooked'))steps.push('Weigh '+g('lamb_cooked')+' g cooked lamb meat; pair with gelatin or broth to balance amino acids.');
-if(has('chicken'))steps.push('Poach or gently sear '+g('chicken')+' g raw chicken breast; pair with gelatin to balance the amino acids.');
-if(has('chicken_cooked'))steps.push('Weigh '+g('chicken_cooked')+' g cooked chicken breast; pair with gelatin to balance the amino acids.');
-if(has('chickenthighs'))steps.push('Poach, braise or roast '+g('chickenthighs')+' g raw skinless chicken thighs; pair with gelatin to balance the amino acids.');
-if(has('chickenthighs_cooked'))steps.push('Weigh '+g('chickenthighs_cooked')+' g cooked skinless chicken thighs; pair with gelatin to balance the amino acids.');
-if(has('liver'))steps.push('Slice '+g('liver')+' g raw liver thin and sear briefly (once weekly at most).');
-if(has('shrimp'))steps.push('Weigh '+g('shrimp')+' g cooked peeled shrimp (or quick-sear raw shrimp for 2–3 minutes).');
-if(has('oyster'))steps.push('Warm '+g('oyster')+' g shucked oysters gently in their liquor.');
-if(has('cod'))steps.push('Bake or steam '+g('cod')+' g raw cod until just opaque.');
-if(has('cod_cooked'))steps.push('Weigh '+g('cod_cooked')+' g cooked cod and warm gently.');
-if(has('otherfish'))steps.push('Bake, poach or pan-cook '+g('otherfish')+' g raw fish (5% fat) gently until flaky.');
-items.filter(i=>i.f.unit==='egg').forEach(it=>{
-const isFried=it.f.id.indexOf('fried')===0;
-steps.push((isFried?'Fry ':'Cook ')+it.n+' egg'+(it.n>1?'s':'')+' ('+gramsOf(it)+' g)'+(isFried?' gently in your chosen fat.':' — boiled, or beaten into an omelette.'));
-});
-if(has('onion'))steps.push('Soften '+g('onion')+' g onion in the fat before adding other ingredients.');
-if(has('tomato'))steps.push('Slice or add '+g('tomato')+' g raw tomato.');
-if(has('tomato_cooked'))steps.push('Simmer or add '+g('tomato_cooked')+' g cooked tomato.');
-if(has('carrot'))steps.push('Simmer '+g('carrot')+' g carrot until soft.');
-if(has('squash'))steps.push('Add '+g('squash')+' g squash and cook until tender.');
-if(has('zucchini'))steps.push('Slice '+g('zucchini')+' g raw zucchini fresh on the side.');
-if(has('zucchini_cooked'))steps.push('Sauté or steam '+g('zucchini_cooked')+' g cooked zucchini until tender.');
-if(has('bamboo'))steps.push('Rinse and simmer '+g('bamboo')+' g cooked bamboo shoots until tender.');
-if(has('cucumber'))steps.push('Slice '+g('cucumber')+' g cucumber fresh on the side.');
-if(has('butter'))steps.push('Use '+g('butter')+' g butter for cooking or finishing.');
-if(has('coconut'))steps.push('Use '+g('coconut')+' g coconut oil (stable, low PUFA).');
-if(has('oliveoil'))steps.push('Drizzle '+g('oliveoil')+' g olive oil over the finished plate — do not heat it hard.');
-if(has('cheese'))steps.push('Serve '+g('cheese')+' g kaşar cheese alongside.');
-if(has('feta'))steps.push('Crumble or slice '+g('feta')+' g white cheese / feta over the plate.');
-if(has('tulum'))steps.push('Serve '+g('tulum')+' g Bergama Tulum cheese alongside.');
-if(has('cottage')||has('cottage12'))steps.push('Spoon '+(g('cottage')||g('cottage12'))+' g cottage cheese (12% fat) on the side.');
-if(has('cottage2'))steps.push('Spoon '+g('cottage2')+' g low-fat cottage cheese (2% fat) on the side.');
-if(has('yogurt'))steps.push('Stir in or serve '+g('yogurt')+' g plain yogurt (off the heat).');
-if(has('gelatin'))steps.push('Bloom '+g('gelatin')+' g gelatin in cold liquid, dissolve into the warm dish.');
-if(has('honey'))steps.push('Drizzle '+g('honey')+' g honey over the fruit or dairy.');
-if(has('sugar'))steps.push('Sweeten with '+g('sugar')+' g sugar.');
-if(has('cocoa'))steps.push('Stir in '+g('cocoa')+' g cocoa powder.');
-if(has('icecream'))steps.push('Scoop '+g('icecream')+' g vanilla ice cream as the finish.');
-FRUITS.concat(['grapes']).forEach(id=>{if(has(id))steps.push('Peel/slice '+g(id)+' g '+FMAP[id].n.toLowerCase()+' and serve with the protein.');});
-['oj','pomj','grapej','applej'].forEach(id=>{if(has(id))steps.push('Pour '+g(id)+' g '+FMAP[id].n.toLowerCase()+' — with the meal, not alone.');});
-FOODS.filter(f=>f.cat==='drink').forEach(f=>{
-if(has(f.id)&&!['oj','pomj','grapej','applej'].includes(f.id))
-steps.push('Serve '+g(f.id)+' g '+f.n.toLowerCase()+(f.id==='promilk'?' ('+round(g(f.id)*0.05,1)+' g protein)':'')+'.');});
-return steps.length?steps:['Weigh out the ingredients and serve.'];}
+if(ids.has('coffee')||ids.has('espresso')||ids.has('americano')||ids.has('cappuccino')||ids.has('flatwhite')||ids.has('latte')||ids.has('cortado'))
+return 'Brew the coffee hot; stir in warm milk, honey or sugar, and dissolve gelatin in a splash of warm liquid first if used.';
+const steps=[];
+if(ids.has('gelatin'))steps.push('bloom the gelatin in 2 tbsp cold water, then dissolve in a splash of warm liquid');
+if(ids.has('cocoa'))steps.push('whisk the cocoa smooth with a little warm milk before combining');
+steps.push('blend or stir everything until smooth and serve chilled or warm');
+return steps.join('; ').replace(/^./,c=>c.toUpperCase())+'.';}
+const s=[];
+if(ids.has('potato'))s.push('boil or steam the peeled potatoes until tender');
+if(ids.has('rice')||ids.has('rice_dry'))s.push('cook the white rice in salted water or broth until soft');
+if(ids.has('carrotsalad'))s.push('shred raw peeled carrot lengthwise and dress with coconut oil, salt and vinegar');
+if(ids.has('carrot'))s.push('simmer the peeled carrot until soft');
+if(ids.has('squash'))s.push('bake or steam the peeled squash until sweet and tender');
+if(ids.has('mushroom'))s.push('cook the trimmed mushrooms thoroughly (20+ minutes)');
+if(ids.has('egg')||ids.has('egglarge')||ids.has('eggmedium'))s.push('boil or poach the eggs gently and peel');
+if(ids.has('friedegglarge')||ids.has('friedeggmedium'))s.push('fry the eggs gently in butter until whites are set');
+if(ids.has('beef')||ids.has('mince')||ids.has('lambshank')||ids.has('lamb')||ids.has('chicken'))s.push('cook the meat gently in butter or broth without charring');
+if(ids.has('liver'))s.push('slice liver thin and sear briefly in butter so the centre stays tender');
+if(ids.has('shrimp')||ids.has('cod')||ids.has('otherfish'))s.push('poach or pan-cook the seafood gently in butter');
+if(ids.has('gelatin'))s.push('dissolve the gelatin into warm broth, juice or dairy');
+const raw=names.filter(n=>/orange|mango|kiwi|banana|apple|pear|melon|grapes|berries|cottage|cheese|yogurt|ice cream|milk|juice/.test(n));
+if(raw.length)s.push('serve alongside '+raw.join(', '));
+return (s.length?s.join('; '):'Combine the ingredients as listed')+'.';}
 
-/* ---------- ROW 6 + editing ---------- */
+/* ---------- ROW 6 : entries ---------- */
+function recalc(r){r.tot=totalsOf(r.items);r.method=buildMethod(r.items,r.kind==='drink');}
+function stepOf(it){return it.f.unit==='egg'?1:(it.f.step||5);}
 function renderRecipes(){
 const box=$('recipes');
-if(!S.recipes.length){box.innerHTML='<div class="empty">Nothing yet. Add a meal from Row 3, press <strong>+</strong> on any food, or build a drink.</div>';return;}
-box.innerHTML=S.recipes.map((r,i)=>{
-const rows=r.items.map((it,j)=>{
-const isEgg=it.f.unit==='egg',val=isEgg?it.n:it.g,st=isEgg?1:(it.f.step||5);
-const unit=isEgg?(it.n>1?'eggs':'egg'):'g';
-let subParts=[];
-if(isEgg){
-if(it.f.butterPerEgg){
-const bTot=round(it.n*it.f.butterPerEgg,1);
-subParts.push(gramsOf(it)+' g total (incl. '+bTot+' g butter)');
-}else{
-subParts.push(gramsOf(it)+' g');
-}
-}
-if(it.ov){
-subParts.push('Custom: '+round(itemRate(it,'p'),1)+'% P, '+round(itemRate(it,'f'),1)+'% F');
-}
-const sub=subParts.length?'<div class="hint" style="font-size:11px">'+subParts.join(' · ')+'</div>':'';
-const mod=it.f.mod?' <span class="flag">MOD</span>':'';
-const edFlag=it.ov?' <span class="flag edited" title="Protein/Fat % customized">EDITED</span>':'';
-return '<tr><td><button type="button" class="foodedit" data-act="edit" data-r="'+r.id+'" data-i="'+j+'" title="Click to modify protein or fat %">'+it.f.n+'</button>'+mod+edFlag+sub+'</td>'+
-'<td><div class="qty"><button class="qbtn" data-act="dec" data-r="'+r.id+'" data-i="'+j+'">−</button>'+
-'<input type="number" min="0" step="'+st+'" value="'+val+'" data-act="set" data-r="'+r.id+'" data-i="'+j+'">'+
-'<button class="qbtn" data-act="inc" data-r="'+r.id+'" data-i="'+j+'">+</button><span class="unit">'+unit+'</span></div></td>'+
-'<td>'+round(nut(it,'kcal'))+'</td><td>'+round(nut(it,'c'),1)+'</td><td>'+round(nut(it,'p'),1)+'</td><td>'+round(nut(it,'f'),1)+'</td><td>'+round(nut(it,'pufa'),2)+'</td>'+
-'<td><button class="xdel" data-act="rm" data-r="'+r.id+'" data-i="'+j+'" title="Remove ingredient">×</button></td></tr>';}).join('');
-const t=r.tot,cls=r.kind==='drink'?' drink':(r.kind==='single'?' single':(r.kind==='group'?' group':''));
-const label=r.kind==='drink'?'drink':(r.kind==='single'?'single item':(r.kind==='group'?'selected group':'meal'));
-return '<div class="recipe'+cls+'"><div class="rhead"><div><p class="rname">'+(i+1)+'. '+r.name+'</p>'+
-'<div class="ring">'+round(t.kcal)+' kcal · PUFA '+round(t.pufa,2)+' g · '+label+'</div></div>'+
-'<button class="del" data-del="'+r.id+'">Delete</button></div>'+
-'<table><thead><tr><th>Food</th><th>Portion</th><th>kcal</th><th>Carb g</th><th>Prot g</th><th>Fat g</th><th>PUFA g</th><th></th></tr></thead>'+
-'<tbody>'+rows+'</tbody><tfoot><tr><td>Total</td><td>'+round(r.items.reduce((a,x)=>a+gramsOf(x),0),1)+' g</td><td>'+round(t.kcal)+'</td><td>'+round(t.c,1)+'</td><td>'+round(t.p,1)+'</td><td>'+round(t.f,1)+'</td><td>'+round(t.pufa,2)+'</td><td></td></tr></tfoot></table>'+
-'<details style="margin-top:8px"><summary>Preparation</summary><ol style="font-size:13px;margin:8px 0 0;padding-left:20px">'+r.method.map(s=>'<li>'+s+'</li>').join('')+'</ol></details></div>';}).join('');}
-function recalc(r){r.tot=totalsOf(r.items);r.method=buildMethod(r.items,r.kind==='drink');}
+if(!S.recipes.length){
+box.innerHTML='<div class="empty">Nothing yet. Add a meal from Section 3, press <strong>+</strong> on any food, or build a drink.</div>';
+return;}
+box.innerHTML=S.recipes.map(r=>{
+const cls='recipe'+(r.kind==='drink'?' drink':(r.kind==='single'?' single':(r.kind==='group'?' group':'')));
+const rows=r.items.map((it,idx)=>{
+const isEgg=it.f.unit==='egg';
+const val=isEgg?it.n:it.g;
+const unit=isEgg?(it.n===1?'egg':'eggs'):'g';
+const eggSub=isEgg?'<span class="hint">('+gramsOf(it)+' g net)</span> ':'';
+const hasOv=!!it.ov;
+const effP=round(itemRate(it,'p'),1),effF=round(itemRate(it,'f'),1);
+const badge=hasOv?' <span class="flag edited" title="Modified: Protein '+effP+'%, Fat '+effF+'% (click name to edit)">P '+effP+'% · F '+effF+'%</span>':'';
+return '<tr>'+
+'<td><button type="button" class="foodedit" data-edit="'+r.id+'" data-idx="'+idx+'" title="Click to modify protein or fat %">'+it.f.n+'</button>'+badge+'</td>'+
+'<td>'+eggSub+'<div class="qty"><button class="qbtn" data-dec="'+r.id+'" data-idx="'+idx+'">−</button>'+
+'<input type="number" min="0" max="'+(isEgg?20:2000)+'" step="'+stepOf(it)+'" value="'+val+'" data-inp="'+r.id+'" data-idx="'+idx+'">'+
+'<button class="qbtn" data-inc="'+r.id+'" data-idx="'+idx+'">+</button><span class="unit">'+unit+'</span></div></td>'+
+'<td>'+round(nut(it,'kcal'))+'</td><td>'+round(nut(it,'c'),1)+'</td>'+
+'<td>'+round(nut(it,'p'),1)+'</td><td>'+round(nut(it,'f'),1)+'</td>'+
+'<td>'+round(nut(it,'pufa'),2)+'</td>'+
+'<td>'+(r.items.length>1?'<button class="xdel" data-x="'+r.id+'" data-idx="'+idx+'" title="Remove ingredient">×</button>':'')+'</td></tr>';}).join('');
+return '<div class="'+cls+'"><div class="rhead"><div><h3 class="rname">'+r.name+'</h3>'+
+'<div class="ring">'+r.items.map(i=>i.f.n).join(' · ')+'</div></div>'+
+'<button class="del" data-del="'+r.id+'">Remove</button></div>'+
+'<table><thead><tr><th>Food <span style="font-weight:400;text-transform:none">(click to edit %)</span></th><th>Net portion</th><th>kcal</th><th>Carb</th><th>Prot</th><th>Fat</th><th>PUFA</th><th></th></tr></thead>'+
+'<tbody>'+rows+'</tbody>'+
+'<tfoot><tr><td>Entry total</td><td></td><td>'+round(r.tot.kcal)+'</td><td>'+round(r.tot.c,1)+'</td><td>'+round(r.tot.p,1)+'</td><td>'+round(r.tot.f,1)+'</td><td>'+round(r.tot.pufa,2)+'</td><td></td></tr></tfoot></table>'+
+'<details><summary>Method</summary><div class="note" style="margin-top:5px">'+r.method+'</div></details></div>';}).join('');}
+
 $('recipes').addEventListener('click',e=>{
+const ed=e.target.closest('[data-edit]');
+if(ed){openMacroEditor(ed.dataset.edit,+ed.dataset.idx);return;}
 const del=e.target.closest('[data-del]');
 if(del){S.recipes=S.recipes.filter(r=>r.id!==del.dataset.del);renderRecipes();update();return;}
-const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;
-const r=S.recipes.find(x=>x.id===b.dataset.r);if(!r)return;
-const idx=+b.dataset.i;
-const it=r.items[idx];if(!it)return;
-const act=b.dataset.act;
-if(act==='edit'){openMacroEditor(r.id,idx);return;}
-if(act==='rm')r.items.splice(idx,1);
-else{const st=it.f.unit==='egg'?1:(it.f.step||5),d=act==='inc'?st:-st;
-if(it.f.unit==='egg')it.n=Math.max(0,it.n+d);else it.g=Math.max(0,round(it.g+d,1));}
-r.items=r.items.filter(x=>x.f.unit==='egg'?x.n>0:x.g>0);
-if(!r.items.length)S.recipes=S.recipes.filter(x=>x.id!==r.id);else recalc(r);
-renderRecipes();update();});
+const xi=e.target.closest('[data-x]');
+if(xi){const r=S.recipes.find(x=>x.id===xi.dataset.x);if(!r)return;
+r.items.splice(+xi.dataset.idx,1);recalc(r);renderRecipes();update();return;}
+const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
+if(inc||dec){
+const id=(inc||dec).dataset.inc||(inc||dec).dataset.dec;
+const idx=+((inc||dec).dataset.idx);
+const r=S.recipes.find(x=>x.id===id);if(!r)return;
+const it=r.items[idx],st=stepOf(it);
+if(it.f.unit==='egg'){it.n=Math.max(1,it.n+(inc?1:-1));}
+else{it.g=Math.max(5,round(it.g+(inc?st:-st)));}
+recalc(r);renderRecipes();update();}});
 $('recipes').addEventListener('change',e=>{
-const inp=e.target.closest('input[data-act="set"]');if(!inp)return;
-const r=S.recipes.find(x=>x.id===inp.dataset.r);if(!r)return;
-const it=r.items[+inp.dataset.i];if(!it)return;
-let v=parseFloat(inp.value);if(!isFinite(v)||v<0)v=0;
-if(it.f.unit==='egg')it.n=Math.max(0,Math.round(v));else it.g=round(v,1);
-r.items=r.items.filter(x=>x.f.unit==='egg'?x.n>0:x.g>0);
-if(!r.items.length)S.recipes=S.recipes.filter(x=>x.id!==r.id);else recalc(r);
-renderRecipes();update();});
-$('clearAll').onclick=()=>{S.recipes=[];renderRecipes();update();};
+const inp=e.target.closest('[data-inp]');if(!inp)return;
+const r=S.recipes.find(x=>x.id===inp.dataset.inp);if(!r)return;
+const it=r.items[+inp.dataset.idx];
+const v=parseFloat(inp.value);
+if(it.f.unit==='egg'){it.n=isFinite(v)&&v>=1?Math.round(v):1;}
+else{it.g=isFinite(v)&&v>0?round(v):5;}
+recalc(r);renderRecipes();update();});
+$('clearAll').onclick=()=>{S.recipes=[];renderRecipes();update();toast('All entries cleared.');};
 
-/* ---------- Start a new day & 30-day trailing history ---------- */
-function pruneHistory30(){
-const cutoff=Date.now()-30*864e5;
-S.history=(S.history||[]).filter(h=>h&&typeof h.ts==='number'&&h.ts>=cutoff);}
-function computeTrailing30(todayKcal,todayMicros){
-pruneHistory30();
-const past=S.history||[];
-const hasToday=todayKcal>0||S.recipes.length>0;
-const count=past.length+(hasToday?1:0);
-if(!count)return {days:0,completedDays:past.length,kcal:0,micros:emptyMicros()};
-let sumK=past.reduce((a,h)=>a+(h.kcal||0),0)+(hasToday?todayKcal:0);
-const sumM=emptyMicros();
-past.forEach(h=>{
-MICRO_DEFS.forEach(m=>{sumM[m.k]+=((h.micros&&h.micros[m.k])||0);});
-});
-if(hasToday){
-MICRO_DEFS.forEach(m=>{sumM[m.k]+=(todayMicros[m.k]||0);});
-}
-const avgM=emptyMicros();
-MICRO_DEFS.forEach(m=>{avgM[m.k]=sumM[m.k]/count;});
-return {days:count,completedDays:past.length,kcal:sumK/count,micros:avgM};}
-function executeNewDay(){
-const t=usedTotals();
-const m=usedMicros();
-const hasEntries=S.recipes.length>0||t.kcal>0;
-if(hasEntries){
-S.history.push({date:todayKey(),ts:Date.now(),kcal:round(t.kcal,1),c:round(t.c,1),p:round(t.p,1),f:round(t.f,1),pufa:round(t.pufa,2),micros:m});
-pruneHistory30();
-}
-S.lastResetDate=todayKey();
-S.recipes=[];
-renderRecipes();
-update();
-toast(hasEntries?'New day started — previous intake logged to 30-day average.':'New day started — Row 7 is ready.');}
-$('newDayBtn').onclick=e=>{
-e.preventDefault();
-e.stopPropagation();
-const today=todayKey();
-const t=usedTotals();
-const alreadyToday=S.lastResetDate===today;
-if(alreadyToday){
-const warnings=[
-'You already pressed <strong>Start a new day</strong> earlier today ('+today+').',
-S.recipes.length
-?'Logging another reset today will record an additional entry ('+round(t.kcal)+' kcal) into your trailing 30-day average and clear Row 6.'
-:'Row 6 is currently empty — resetting again will clear your current day without adding new calories.'
-];
-askConfirm(
-'Start another new day today?',
-'Second reset detected on the same calendar date.',
-warnings,
-S.recipes.length?['Current Row 6: '+round(t.kcal)+' kcal','30-day logged days: '+S.history.length]:['Row 6 is empty'],
-executeNewDay
-);
-}else{
-executeNewDay();
-}};
-
-/* ---------- save / load & cookies ---------- */
-const KEY='peatPlannerPlans_v6',AUTO='peatPlannerAutosave_v6',COOKIE_KEY='peatPlannerPrefs_v1';
-function setCookie(name,val,days){
-try{
-const d=new Date();d.setTime(d.getTime()+(days||365)*864e5);
-document.cookie=name+'='+encodeURIComponent(val)+';expires='+d.toUTCString()+';path=/;SameSite=Lax';
-}catch(e){}}
-function getCookie(name){
-try{
-const prefix=name+'=';
-const parts=document.cookie.split(';');
-for(let i=0;i<parts.length;i++){
-const c=parts[i].trim();
-if(c.indexOf(prefix)===0)return decodeURIComponent(c.substring(prefix.length));
-}}catch(e){}
-return null;}
-function savePrefsCookie(){
-const prefs={
-profile:{age:S.age,gender:S.gender,height:S.height,weight:S.weight,act:S.act,goal:S.goal,excl:[...S.excl]},
-sel:[...S.sel],
-topOrder:S.topOrder.slice(0,40),
-sm:S.sm
-};
-setCookie(COOKIE_KEY,JSON.stringify(prefs),365);}
-function store(){try{return window.localStorage;}catch(e){return null;}}
-function readPlans(){const ls=store();if(!ls)return [];try{return JSON.parse(ls.getItem(KEY)||'[]');}catch(e){return [];}}
-function writePlans(p){const ls=store();if(!ls){toast('Storage unavailable — use Export instead.');return false;}
-try{ls.setItem(KEY,JSON.stringify(p));return true;}catch(e){toast('Could not save (storage full).');return false;}}
-function snapshot(name){
-return {v:6,name:name||'Untitled plan',savedAt:new Date().toISOString(),
-profile:{age:S.age,gender:S.gender,height:S.height,weight:S.weight,act:S.act,goal:S.goal,excl:[...S.excl]},
-sm:S.sm,sel:[...S.sel],topOrder:S.topOrder,
-history:S.history,lastResetDate:S.lastResetDate,
-library:{overrides:foodOverrides,custom:customFoods},
-recipes:S.recipes.map(r=>({id:r.id,name:r.name,kind:r.kind,slot:r.slot,items:r.items.map(it=>{
-const obj={id:it.f.id,g:it.g,n:it.n};
-if(it.ov)obj.ov=Object.assign({},it.ov);
-return obj;})}))};}
-function restore(p){
-if(!p||!p.profile)return false;
-if(p.library&&typeof p.library==='object'){
-if(p.library.overrides)foodOverrides=Object.assign({},p.library.overrides);
-if(Array.isArray(p.library.custom)){
-const existingIds=new Set(customFoods.map(x=>x.id));
-p.library.custom.forEach(cf=>{if(cf&&cf.id&&!existingIds.has(cf.id))customFoods.push(cf);});
-}
-saveLibraryStorage();
-applyLibraryState();
-}
-S.age=p.profile.age;S.gender=p.profile.gender||'';S.height=p.profile.height;S.weight=p.profile.weight;
-S.act=p.profile.act;S.goal=p.profile.goal;S.excl=new Set(p.profile.excl||[]);
-S.sel=new Set((p.sel||[]).filter(id=>FMAP[id]));
-S.topOrder=Array.isArray(p.topOrder)?p.topOrder.filter(id=>FMAP[id]):[];
-S.history=Array.isArray(p.history)?p.history:[];
-S.lastResetDate=p.lastResetDate||'';
-pruneHistory30();
-if(p.sm){
-S.sm=Object.assign({base:'milk',vol:300,fruit:'banana'},p.sm);
-S.sm.on=Object.assign({fruit:true,cocoa:true,honey:true,sugar:false,gelatin:false,coconut:false},p.sm.on||{});
-S.sm.amt=Object.assign({fruit:100,cocoa:5,honey:15,sugar:10,gelatin:10,coconut:5},p.sm.amt||{});}
-S.recipes=(p.recipes||[]).map(r=>{
-const items=(r.items||[]).map(x=>{const f=FMAP[x.id];if(!f)return null;
-const it=f.unit==='egg'?{f:f,n:x.n||1}:{f:f,g:x.g||f.std};
-if(x.ov)it.ov=Object.assign({},x.ov);
-return it;}).filter(Boolean);
-if(!items.length)return null;
-const kind=r.kind||'meal';
-return {id:r.id||uid(),name:r.name||'Entry',kind:kind,slot:r.slot||null,items:items,tot:totalsOf(items),method:buildMethod(items,kind==='drink')};}).filter(Boolean);
-$('age').value=S.age||'';$('gender').value=S.gender;$('height').value=S.height||'';$('weight').value=S.weight||'';
-[...$('act').children].forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.a)===S.act));
-[...$('goal').children].forEach(b=>b.classList.toggle('on',b.dataset.g===S.goal));
-if(S.act)$('actdesc').textContent=ACTDESC[String(S.act)]||'';
-[...$('excl').children].forEach(c=>c.classList.toggle('on',S.excl.has(c.dataset.x)));
-renderAll();return true;}
-function renderSaved(){
-const plans=readPlans();
-$('savedList').innerHTML=plans.length?plans.map(p=>{
-const kc=(p.recipes||[]).reduce((a,r)=>a+(r.items||[]).reduce((s,x)=>{const f=FMAP[x.id];
-if(!f)return s;
-const kRate=(x.ov&&typeof x.ov.kcal==='number')?x.ov.kcal:f.kcal;
-const gVal=f.unit==='egg'?(x.n||1)*(f.eggG||50):(x.g||0);
-return s+kRate*(gVal/100);},0),0);
-return '<div class="saveditem"><div><strong>'+p.name+'</strong><div class="meta">'+
-new Date(p.savedAt).toLocaleString()+' · '+(p.recipes||[]).length+' entries · '+round(kc)+' kcal</div></div>'+
-'<div style="display:flex;gap:6px"><button class="btn ghost sm" data-load="'+p.savedAt+'">Load</button>'+
-'<button class="btn ghost sm" data-exp="'+p.savedAt+'">Export</button>'+
-'<button class="del" data-erase="'+p.savedAt+'">Delete</button></div></div>';}).join('')
-:'<div class="empty">No saved plans yet.</div>';}
-$('savePlan').onclick=()=>{
-const name=($('planName').value||'').trim()||('Plan '+new Date().toLocaleDateString());
-const plans=readPlans().filter(p=>p.name!==name);
-plans.unshift(snapshot(name));
-if(writePlans(plans.slice(0,20))){renderSaved();toast('Saved "'+name+'".');$('planName').value='';}};
-$('savedList').addEventListener('click',e=>{
-const l=e.target.closest('[data-load]'),x=e.target.closest('[data-erase]'),ex=e.target.closest('[data-exp]');
-const plans=readPlans();
-if(l){const p=plans.find(q=>q.savedAt===l.dataset.load);if(p&&restore(p))toast('Loaded "'+p.name+'".');}
-if(ex){const p=plans.find(q=>q.savedAt===ex.dataset.exp);if(p)download(p);}
-if(x){writePlans(plans.filter(q=>q.savedAt!==x.dataset.erase));renderSaved();toast('Plan deleted.');}});
-function download(obj){
-const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-a.download=(obj.name||'peat-plan').replace(/[^\w\-]+/g,'_')+'.json';
-document.body.appendChild(a);a.click();document.body.removeChild(a);
-setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-$('exportPlan').onclick=()=>download(snapshot($('planName').value.trim()||'Current day'));
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').addEventListener('change',e=>{
-const file=e.target.files[0];if(!file)return;
-const rd=new FileReader();
-rd.onload=()=>{try{const p=JSON.parse(rd.result);
-if(restore(p)){const plans=readPlans();plans.unshift(Object.assign({},p,{savedAt:new Date().toISOString()}));
-writePlans(plans.slice(0,20));renderSaved();toast('Imported "'+(p.name||'plan')+'".');}
-else toast('That file is not a valid plan.');}catch(err){toast('Could not read that file.');}
-$('importFile').value='';};
-rd.readAsText(file);});
-let autoTimer=null;
-function autosave(){
-savePrefsCookie();
-const ls=store();if(!ls)return;
-clearTimeout(autoTimer);
-autoTimer=setTimeout(()=>{try{ls.setItem(AUTO,JSON.stringify(snapshot('Autosave')));
-$('saveState').textContent='Autosaved '+new Date().toLocaleTimeString();}catch(e){}},600);}
-
-/* ---------- master update ---------- */
-function pctToneClass(pct){
-if(pct<50)return 'pct-red';
-if(pct<90)return 'pct-yellow';
-if(pct<=130)return 'pct-green';
+/* ---------- progress & update ---------- */
+function pct(a,b){return b>0?Math.min(100,round(a/b*100)):0;}
+function colorClassForPct(val,target){
+if(!(target>0))return 'pct-yellow';
+const p=(val/target)*100;
+if(p<70)return 'pct-red';
+if(p<100)return 'pct-yellow';
+if(p<=120)return 'pct-green';
 return 'pct-turq';
 }
-function fmtPctBadge(pct,prefix){
-return '<span class="pct-badge '+pctToneClass(pct)+'">'+(prefix||'')+pct+'%</span>';
+function formatPctBadge(val,target){
+if(!(target>0))return '<span class="pct-badge pct-yellow">—</span>';
+const p=round((val/target)*100);
+const cls=colorClassForPct(val,target);
+return '<span class="pct-badge '+cls+'" title="'+p+'% of target">'+p+'%</span>';
 }
 function update(){
-const T=computeTargets();S.targets=T;const ready=!!T;
-$('calcLock').classList.toggle('locked',!ready);
-$('calcMsg').style.display=ready?'none':'block';
-refreshSelCount();
-if(!ready){
-const missing=[];
-if(!S.age)missing.push('age');if(!S.gender)missing.push('gender');
-if(!S.height)missing.push('height');if(!S.weight)missing.push('weight');
-if(!S.act)missing.push('activity');if(!S.goal)missing.push('goal');
-$('calcMsg').textContent='Still needed in Row 1: '+missing.join(', ')+'.';
-['kcal','cg','pg','fg'].forEach(id=>$(id).textContent='—');
-$('split').innerHTML='';$('pufalimit').textContent=' — targets appear once Row 1 is complete; you can still add meals.';
-}else{
-$('kcal').textContent=T.kcal;
-const floorNote=T.floorHit?(' · '+T.minFloor+' kcal floor applied'):'';
-$('kcalsub').textContent='kcal/day · BMR '+T.bmr+' × '+S.act+(S.goal==='loss'?' × 0.85':S.goal==='gain'?' × 1.12':'')+floorNote;
-$('cg').textContent=T.carb;$('cs').textContent='g · '+round(T.carb*4/T.kcal*100)+'% of energy'+(T.fatFloorHit?' (adjusted for 25g fat floor)':'');
-$('pg').textContent=T.prot;$('ps').textContent='g · 1.8 g/kg · '+round(T.prot*4/T.kcal*100)+'%';
-$('fg').textContent=T.fat;$('fs').textContent='g · '+round(T.fat*9/T.kcal*100)+'% · '+(T.fatFloorHit?'25 g min floor':'keep mostly saturated');
-const pc=T.carb*4/T.kcal*100,pp=T.prot*4/T.kcal*100,pf=Math.max(0,100-pc-pp);
-$('split').innerHTML='<i style="width:'+pc+'%;background:var(--carb)"></i><i style="width:'+pp+'%;background:var(--prot)"></i><i style="width:'+pf+'%;background:var(--fat)"></i>';
-$('pufalimit').textContent=' — keep polyunsaturated fat at or below '+T.pufaCap+' g/day (≈2% of energy).';}
-const t=usedTotals();
-const mToday=usedMicros();
-const avg30=computeTrailing30(t.kcal,mToday);
-$('avg30Kcal').textContent=avg30.days?round(avg30.kcal)+' kcal/day':'—';
-$('avg30Meta').textContent=avg30.days?('('+avg30.days+' day'+(avg30.days===1?'':'s')+' in trailing 30d window)'):'(no days logged yet)';
-
-if(T){
-$('totK').textContent=round(t.kcal);$('barK').style.width=Math.min(100,t.kcal/T.kcal*100)+'%';
-$('totKs').textContent='of '+T.kcal+' kcal · '+round(t.kcal/T.kcal*100)+'%';
-$('totC').textContent=round(t.c,1);$('barC').style.width=Math.min(100,t.c/T.carb*100)+'%';$('totCs').textContent='of '+T.carb+' g';
-$('totP').textContent=round(t.p,1);$('barP').style.width=Math.min(100,t.p/T.prot*100)+'%';$('totPs').textContent='of '+T.prot+' g';
-$('totF').textContent=round(t.f,1);$('barF').style.width=Math.min(100,t.f/T.fat*100)+'%';$('totFs').textContent='of '+T.fat+' g';
-
-const kPct=round(t.kcal/T.kcal*100),cPct=round(t.c/T.carb*100),pPct=round(t.p/T.prot*100),fPct=round(t.f/T.fat*100);
-$('r3TotK').textContent=round(t.kcal);$('r3BarK').style.width=Math.min(100,kPct)+'%';
-$('r3TotKs').innerHTML='of '+T.kcal+' kcal '+fmtPctBadge(kPct);
-$('r3TotC').textContent=round(t.c,1);$('r3BarC').style.width=Math.min(100,cPct)+'%';
-$('r3TotCs').innerHTML='of '+T.carb+' g '+fmtPctBadge(cPct);
-$('r3TotP').textContent=round(t.p,1);$('r3BarP').style.width=Math.min(100,pPct)+'%';
-$('r3TotPs').innerHTML='of '+T.prot+' g '+fmtPctBadge(pPct);
-$('r3TotF').textContent=round(t.f,1);$('r3BarF').style.width=Math.min(100,fPct)+'%';
-$('r3TotFs').innerHTML='of '+T.fat+' g '+fmtPctBadge(fPct);
-
-const pct=Math.min(100,t.pufa/T.pufaCap*100),over=t.pufa>T.pufaCap+0.001;
-$('pufatrack').classList.toggle('over',over);
-$('pufatrack').firstElementChild.style.width=pct+'%';
-$('pufastatus').innerHTML='PUFA today: <span class="'+(over?'bad':'ok')+'">'+round(t.pufa,2)+' g</span> of '+T.pufaCap+' g ceiling ('+round(pct)+'%).'+(over?' <span class="bad">Over the limit — trim olive oil, eggs, cheese, butter or chicken with the − buttons.</span>':'');
-const left=Math.max(0,T.kcal-t.kcal);
-$('remain').innerHTML=left>0?'Remaining today: <strong>'+round(left)+' kcal</strong> · '+round(Math.max(0,T.carb-t.c),1)+' g carbs · '+round(Math.max(0,T.prot-t.p),1)+' g protein · '+round(Math.max(0,T.fat-t.f),1)+' g fat':'<span class="ok">Daily energy target reached.</span>';
-}else{
-$('totK').textContent=round(t.kcal);$('totC').textContent=round(t.c,1);
-$('totP').textContent=round(t.p,1);$('totF').textContent=round(t.f,1);
-['barK','barC','barP','barF'].forEach(id=>$(id).style.width='0%');
-$('totKs').textContent='kcal (no target yet)';
-
-$('r3TotK').textContent=round(t.kcal);$('r3TotC').textContent=round(t.c,1);
-$('r3TotP').textContent=round(t.p,1);$('r3TotF').textContent=round(t.f,1);
-$('r3BarK').style.width='0%';$('r3BarC').style.width='0%';$('r3BarP').style.width='0%';$('r3BarF').style.width='0%';
-$('r3TotKs').textContent='kcal (no target yet)';
-
-$('pufatrack').firstElementChild.style.width='0%';
-$('pufastatus').innerHTML='PUFA so far: <strong>'+round(t.pufa,2)+' g</strong> — complete Row 1 for a ceiling.';
-$('remain').textContent='';}
-
-/* Render Peat Calcium:Phosphorus and Protein:Phosphorus Ratio Gauges */
-const caToday=mToday.ca||0,phToday=mToday.ph||0,proToday=t.p||0;
-const ca30=avg30.days?(avg30.micros.ca||0):0,ph30=avg30.days?(avg30.micros.ph||0):0;
-if(phToday>0){
-const capRatio=caToday/phToday;
-const cap30Str=ph30>0?(' · 30d avg '+round(ca30/ph30,2)+' : 1'):'';
-$('capVal').textContent=round(capRatio,2)+' : 1';
-$('capTotals').textContent=round(caToday)+' mg Ca · '+round(phToday)+' mg P'+cap30Str;
-const capPctPos=Math.max(4,Math.min(98,(capRatio/2.5)*100));
-const capMark=$('capMark');
-capMark.style.left=capPctPos+'%';
-capMark.className='rmark'+(capRatio<0.85?' warn':(capRatio<1.0?' mid':''));
-const capBadge=$('capBadge');
-if(capRatio>=1.2&&capRatio<=2.2){capBadge.textContent='Optimal Peat range';capBadge.className='pct-badge pct-green';}
-else if(capRatio>=1.0){capBadge.textContent='Above 1:1 floor';capBadge.className='pct-badge pct-turq';}
-else if(capRatio>=0.8){capBadge.textContent='Slightly low (<1:1)';capBadge.className='pct-badge pct-yellow';}
-else{capBadge.textContent='Phosphorus-heavy';capBadge.className='pct-badge pct-red';}
-$('capNote').innerHTML=capRatio<1.0
-?'<strong>Tip:</strong> Add milk, cheese or yogurt (or reduce muscle meat/grains) to bring Ca:P ≥ 1.0 : 1 and lower PTH.'
-:'Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens keep parathyroid hormone suppressed.';
-}else{
-$('capVal').textContent=caToday>0?'∞ : 1':'—';
-$('capTotals').textContent=round(caToday)+' mg Ca · 0 mg P';
-$('capBadge').textContent=caToday>0?'High Ca':'No intake';
-$('capBadge').className='pct-badge'+(caToday>0?' pct-green':'');
-$('capMark').style.left=caToday>0?'85%':'0%';
-$('capMark').className='rmark';
-$('capNote').innerHTML='Target <strong>≥ 1.0 : 1</strong> (ideal 1.2–2.0 : 1). Dairy &amp; greens raise Ca; muscle meats &amp; grains add P.';
+const T=computeTargets();S.targets=T;
+$('calcLock').classList.toggle('locked',!T);
+$('calcMsg').style.display=T?'none':'block';
+if(!T){
+$('kcal').textContent='—';$('cg').textContent='—';$('pg').textContent='—';$('fg').textContent='—';
+$('kcalsub').textContent='kcal / day';$('cs').textContent='grams';$('ps').textContent='grams';$('fs').textContent='grams';
+$('split').innerHTML='';
 }
-
-if(phToday>0&&proToday>0){
-const propRatio=(proToday/phToday)*100; // grams protein per 100 mg phosphorus (Peat ideal >= 1.2, i.e., >= 12:1 g:g)
-$('propVal').textContent=round(propRatio,2)+' g / 100 mg P';
-$('propTotals').textContent=round(proToday,1)+' g Pro · '+round(phToday)+' mg P ('+round(proToday*1000/phToday,1)+':1 g/g)';
-const propPctPos=Math.max(4,Math.min(98,(propRatio/2.5)*100));
+if(T){
+$('kcal').textContent=T.kcal;
+const floorNote=T.floorHit?(' · safety floor '+T.minFloor+' kcal'):'';
+$('kcalsub').textContent='kcal / day (BMR '+T.bmr+floorNote+')';
+$('cg').textContent=T.carb+' g';$('cs').textContent=round(T.carb*4/T.kcal*100)+'% of energy ('+T.carb*4+' kcal)';
+$('pg').textContent=T.prot+' g';$('ps').textContent='1.8 g/kg ('+T.prot*4+' kcal)';
+$('fg').textContent=T.fat+' g';$('fs').textContent=round(T.fat*9/T.kcal*100)+'% of energy ('+T.fat*9+' kcal)'+(T.fatFloorHit?' · 25g floor':'');
+const cp=T.carb*4/T.kcal*100,pp=T.prot*4/T.kcal*100,fp=Math.max(0,100-cp-pp);
+$('split').innerHTML='<i style="width:'+cp+'%;background:var(--carb)"></i><i style="width:'+pp+'%;background:var(--prot)"></i><i style="width:'+fp+'%;background:var(--fat)"></i>';
+}
+const u=usedTotals(),m=usedMicros(),adv=computeAdvancedMetrics();
+if(T){
+$('totK').textContent=round(u.kcal);$('totKs').innerHTML='of '+T.kcal+' kcal'+formatPctBadge(u.kcal,T.kcal);
+$('totC').textContent=round(u.c,1);$('totCs').innerHTML='of '+T.carb+' g'+formatPctBadge(u.c,T.carb);
+$('totP').textContent=round(u.p,1);$('totPs').innerHTML='of '+T.prot+' g'+formatPctBadge(u.p,T.prot);
+$('totF').textContent=round(u.f,1);$('totFs').innerHTML='of '+T.fat+' g'+formatPctBadge(u.f,T.fat);
+$('barK').style.width=pct(u.kcal,T.kcal)+'%';
+$('barC').style.width=pct(u.c,T.carb)+'%';
+$('barP').style.width=pct(u.p,T.prot)+'%';
+$('barF').style.width=pct(u.f,T.fat)+'%';
+const rk=T.kcal-u.kcal;
+$('remain').innerHTML=rk>=0?'Remaining today: <strong>'+round(rk)+' kcal</strong> ('+round(T.carb-u.c,1)+' g C · '+round(T.prot-u.p,1)+' g P · '+round(T.fat-u.f,1)+' g F)':'<span class="bad">Over target by '+round(-rk)+' kcal</span>';
+}else{
+$('totK').textContent=round(u.kcal);$('totKs').textContent='kcal';
+$('totC').textContent=round(u.c,1);$('totCs').textContent='g';
+$('totP').textContent=round(u.p,1);$('totPs').textContent='g';
+$('totF').textContent=round(u.f,1);$('totFs').textContent='g';
+$('barK').style.width='0%';$('barC').style.width='0%';$('barP').style.width='0%';$('barF').style.width='0%';
+$('remain').textContent='';
+}
+// Update Row 2 Daily Progress & Trailing 30-Day Average
+const hist=Array.isArray(S.history)?S.history:[];
+const todayHasIntake=u.kcal>0||u.c>0||u.p>0||u.f>0;
+const sumHistKcal=hist.reduce((a,d)=>a+(Number(d.kcal)||0),0);
+const avgDays=hist.length+(todayHasIntake?1:0);
+const avgKcal=avgDays>0?round((sumHistKcal+(todayHasIntake?u.kcal:0))/avgDays):0;
+if(avgDays>0){
+const pctAvg=T?(' · '+round(avgKcal/T.kcal*100)+'% of target'):'';
+$('avg30Kcal').innerHTML='<strong>'+avgKcal+' kcal</strong>'+pctAvg;
+$('avg30Meta').textContent='('+hist.length+' saved '+(hist.length===1?'day':'days')+(todayHasIntake?' + today':'')+')';
+}else{
+$('avg30Kcal').textContent='—';
+$('avg30Meta').textContent='(0 logged days)';
+}
+if(T){
+$('r3TotK').textContent=round(u.kcal);$('r3TotKs').innerHTML='of '+T.kcal+' kcal'+formatPctBadge(u.kcal,T.kcal);
+$('r3TotC').textContent=round(u.c,1);$('r3TotCs').innerHTML='of '+T.carb+' g'+formatPctBadge(u.c,T.carb);
+$('r3TotP').textContent=round(u.p,1);$('r3TotPs').innerHTML='of '+T.prot+' g'+formatPctBadge(u.p,T.prot);
+$('r3TotF').textContent=round(u.f,1);$('r3TotFs').innerHTML='of '+T.fat+' g'+formatPctBadge(u.f,T.fat);
+$('r3BarK').style.width=pct(u.kcal,T.kcal)+'%';
+$('r3BarC').style.width=pct(u.c,T.carb)+'%';
+$('r3BarP').style.width=pct(u.p,T.prot)+'%';
+$('r3BarF').style.width=pct(u.f,T.fat)+'%';
+}else{
+$('r3TotK').textContent=round(u.kcal);$('r3TotKs').textContent='kcal';
+$('r3TotC').textContent=round(u.c,1);$('r3TotCs').textContent='g';
+$('r3TotP').textContent=round(u.p,1);$('r3TotPs').textContent='g';
+$('r3TotF').textContent=round(u.f,1);$('r3TotFs').textContent='g';
+$('r3BarK').style.width='0%';$('r3BarC').style.width='0%';$('r3BarP').style.width='0%';$('r3BarF').style.width='0%';
+}
+// Update Ray Peat Mineral & Protein-to-Phosphorus Ratio Cards
+const caVal=m.ca||0,phVal=m.ph||0,proVal=u.p||0;
+$('capTotals').textContent=round(caVal)+' mg Ca · '+round(phVal)+' mg P';
+if(phVal>0){
+const capRatio=caVal/phVal;
+$('capVal').textContent=round(capRatio,2)+' : 1';
+const capPos=Math.min(100,Math.max(0,(capRatio/2.5)*100));
+const capMark=$('capMark');
+capMark.style.left=capPos+'%';
+capMark.className='rmark'+(capRatio>=1.0?'':(capRatio>=0.75?' mid':' warn'));
+const capBadge=$('capBadge');
+if(capRatio>=1.2&&capRatio<=2.2){capBadge.className='pct-badge pct-green';capBadge.textContent='Optimal';}
+else if(capRatio>=1.0){capBadge.className='pct-badge pct-green';capBadge.textContent='Balanced';}
+else if(capRatio>=0.75){capBadge.className='pct-badge pct-yellow';capBadge.textContent='Slightly low';}
+else{capBadge.className='pct-badge pct-red';capBadge.textContent='Low Ca:P';}
+}else{
+$('capVal').textContent='—';
+$('capMark').style.left='0%';
+$('capMark').className='rmark';
+$('capBadge').className='pct-badge';
+$('capBadge').textContent='—';
+}
+$('propTotals').textContent=round(proVal,1)+' g Pro · '+round(phVal)+' mg P';
+if(phVal>0){
+const proPer100P=proVal/(phVal/100);
+$('propVal').textContent=round(proPer100P,2)+' g : 100 mg P';
+const propPos=Math.min(100,Math.max(0,(proPer100P/2.5)*100));
 const propMark=$('propMark');
-propMark.style.left=propPctPos+'%';
-propMark.className='rmark'+(propRatio<0.95?' warn':(propRatio<1.2?' mid':''));
+propMark.style.left=propPos+'%';
+propMark.className='rmark'+(proPer100P>=1.2?'':(proPer100P>=0.9?' mid':' warn'));
 const propBadge=$('propBadge');
-if(propRatio>=1.2){propBadge.textContent='High-quality ratio';propBadge.className='pct-badge pct-green';}
-else if(propRatio>=0.95){propBadge.textContent='Moderate';propBadge.className='pct-badge pct-yellow';}
-else{propBadge.textContent='High P per g protein';propBadge.className='pct-badge pct-red';}
-$('propNote').innerHTML=propRatio<1.2
-?'<strong>Tip:</strong> Pair meats/eggs with <strong>gelatin</strong> (~2.4 g Pro/100 mg P) or cheese to lift protein without excess phosphorus.'
-:'Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1 g/g). Gelatin, shrimp &amp; dairy deliver low-phosphorus protein.';
+if(proPer100P>=1.4){propBadge.className='pct-badge pct-green';propBadge.textContent='High quality';}
+else if(proPer100P>=1.2){propBadge.className='pct-badge pct-green';propBadge.textContent='On target';}
+else if(proPer100P>=0.9){propBadge.className='pct-badge pct-yellow';propBadge.textContent='Moderate';}
+else{propBadge.className='pct-badge pct-red';propBadge.textContent='High P load';}
 }else{
 $('propVal').textContent='—';
-$('propTotals').textContent=round(proToday,1)+' g Pro · '+round(phToday)+' mg P';
-$('propBadge').textContent='No protein';
-$('propBadge').className='pct-badge';
 $('propMark').style.left='0%';
 $('propMark').className='rmark';
-$('propNote').innerHTML='Target <strong>≥ 1.2 g / 100 mg P</strong> (≥ 12 : 1). Gelatin, shrimp &amp; dairy boost protein without excess phosphorus.';
+$('propBadge').className='pct-badge';
+$('propBadge').textContent='—';
 }
 
-/* Render Advanced Ray Peat Metrics (items 1, 2, 3, 4, and 6 from Peat Metrics Review) */
-const adv=computeAdvancedMetrics();
-
-// 1. Amino Acid Balance: Collagen / Gelatin Share of Protein
+// Update Advanced Ray Peat Metrics (collapsed panel)
+// 1. Amino Acid Balance: Collagen / Gelatin Share
+$('advGelSub').textContent=round(adv.gelProt,1)+' g gelatin-eq / '+round(adv.totProt,1)+' g protein';
 if(adv.totProt>0){
 const gelPct=(adv.gelProt/adv.totProt)*100;
 $('advGelVal').textContent=round(gelPct,1)+'%';
-$('advGelSub').textContent=round(adv.gelProt,1)+' g gelatin-eq / '+round(adv.totProt,1)+' g protein';
-$('advGelBar').style.width=Math.min(100,(gelPct/30)*100)+'%';
-const gBadge=$('advGelBadge');
-if(gelPct>=15&&gelPct<=30){
-gBadge.textContent='Optimal (15–25%)';gBadge.className='pct-badge pct-green';
-$('advGelBar').style.background='var(--accent2)';
-$('advGelNote').innerHTML='Well-balanced glycine-to-methionine profile supporting thyroid &amp; anti-inflammatory recovery.';
-}else if(gelPct>30){
-gBadge.textContent='High gelatin share';gBadge.className='pct-badge pct-turq';
-$('advGelBar').style.background='#138496';
-$('advGelNote').innerHTML='High collagen share — ensure complete essential amino acids (dairy, eggs, shellfish, meat) are present.';
-}else if(gelPct>=8){
-gBadge.textContent='Moderate (<15%)';gBadge.className='pct-badge pct-yellow';
-$('advGelBar').style.background='var(--accent)';
-$('advGelNote').innerHTML='<strong>Tip:</strong> Add '+round(Math.max(5,(adv.totProt*0.18-adv.gelProt)/0.85))+' g gelatin to reach the 15–25% Peat target.';
+const gelBar=$('advGelBar');
+gelBar.style.width=Math.min(100,gelPct*3.33)+'%';
+const gelBadge=$('advGelBadge');
+if(gelPct>=15&&gelPct<=30){gelBadge.className='pct-badge pct-green';gelBadge.textContent='Optimal';gelBar.style.background='var(--accent2)';}
+else if(gelPct>=8){gelBadge.className='pct-badge pct-yellow';gelBadge.textContent='Moderate';gelBar.style.background='var(--accent)';}
+else if(gelPct>30){gelBadge.className='pct-badge pct-turq';gelBadge.textContent='High collagen';gelBar.style.background='#138496';}
+else{gelBadge.className='pct-badge pct-red';gelBadge.textContent='Low gelatin';gelBar.style.background='var(--warn)';}
 }else{
-gBadge.textContent='Low glycine';gBadge.className='pct-badge pct-red';
-$('advGelBar').style.background='var(--warn)';
-$('advGelNote').innerHTML='<strong>Tip:</strong> Pair muscle meats/eggs with <strong>10–15 g gelatin</strong> or lamb shank to offset methionine &amp; tryptophan.';
-}
-}else{
-$('advGelVal').textContent='—';
-$('advGelSub').textContent='0 g gelatin-eq / 0 g protein';
-$('advGelBadge').textContent='No protein';$('advGelBadge').className='pct-badge';
-$('advGelBar').style.width='0%';
-$('advGelNote').innerHTML='Target <strong>15–25%</strong> of daily protein from gelatin, collagen, or lamb shanks to offset methionine &amp; tryptophan.';
+$('advGelVal').textContent='—';$('advGelBar').style.width='0%';$('advGelBadge').className='pct-badge';$('advGelBadge').textContent='—';
 }
 
-// 2. Carb-to-Protein Ratio
+// 2. Carb : Protein Ratio
+$('advCpSub').textContent=round(adv.totCarb,1)+' g C · '+round(adv.totProt,1)+' g P';
 if(adv.totProt>0){
 const cpRatio=adv.totCarb/adv.totProt;
 $('advCpVal').textContent=round(cpRatio,2)+' : 1';
-$('advCpSub').textContent=round(adv.totCarb,1)+' g C · '+round(adv.totProt,1)+' g P';
-const cpPos=Math.max(4,Math.min(98,(cpRatio/3.5)*100));
+const cpPos=Math.min(100,Math.max(0,(cpRatio/3.5)*100));
 const cpMark=$('advCpMark');
 cpMark.style.left=cpPos+'%';
-cpMark.className='rmark'+(cpRatio<1.0?' warn':(cpRatio<1.5?' mid':''));
+cpMark.className='rmark'+(cpRatio>=1.5?'':(cpRatio>=1.0?' mid':' warn'));
 const cpBadge=$('advCpBadge');
-if(cpRatio>=1.5){
-cpBadge.textContent=cpRatio>=2.0?'Optimal (~2:1+)':'Above 1.5:1';cpBadge.className='pct-badge pct-green';
-}else if(cpRatio>=1.0){
-cpBadge.textContent='Moderate (1–1.5:1)';cpBadge.className='pct-badge pct-yellow';
+if(cpRatio>=1.8){cpBadge.className='pct-badge pct-green';cpBadge.textContent='Anti-stress';}
+else if(cpRatio>=1.5){cpBadge.className='pct-badge pct-green';cpBadge.textContent='On target';}
+else if(cpRatio>=1.0){cpBadge.className='pct-badge pct-yellow';cpBadge.textContent='Borderline';}
+else{cpBadge.className='pct-badge pct-red';cpBadge.textContent='Low carb/pro';}
 }else{
-cpBadge.textContent='Low carb (<1:1)';cpBadge.className='pct-badge pct-red';
-}
-const mealFlag=adv.lowCarbHighProtMeals.length
-?(' <strong>Meal alert:</strong> '+adv.lowCarbHighProtMeals.slice(0,2).join(', ')+' has high protein with minimal carbs.')
-:'';
-$('advCpNote').innerHTML=(cpRatio<1.5
-?'<strong>Tip:</strong> Add juice, fruit, honey or milk alongside protein to prevent cortisol/adrenaline spikes.'
-:'Target <strong>≥ 1.5 : 1</strong> (ideal ~2 : 1). Adequate carbs with protein keep blood sugar steady.')+mealFlag;
-}else{
-$('advCpVal').textContent=adv.totCarb>0?'∞ : 1':'—';
-$('advCpSub').textContent=round(adv.totCarb,1)+' g C · 0 g P';
-$('advCpBadge').textContent=adv.totCarb>0?'Carb only':'No intake';
-$('advCpBadge').className='pct-badge'+(adv.totCarb>0?' pct-turq':'');
-$('advCpMark').style.left=adv.totCarb>0?'90%':'0%';
-$('advCpMark').className='rmark';
-$('advCpNote').innerHTML='Target <strong>≥ 1.5 : 1</strong> (ideal ~2 : 1). Adequate carbs with protein prevent hypoglycemia-driven cortisol spikes.';
+$('advCpVal').textContent='—';$('advCpMark').style.left='0%';$('advCpMark').className='rmark';$('advCpBadge').className='pct-badge';$('advCpBadge').textContent='—';
 }
 
 // 3. Fat Saturation Ratio (SFA : PUFA)
+$('advSfaSub').textContent=round(adv.sfa,1)+' g SFA · '+round(adv.pufa,2)+' g PUFA';
 if(adv.pufa>0.01){
 const sfaRatio=adv.sfa/adv.pufa;
 $('advSfaVal').textContent=round(sfaRatio,1)+' : 1';
-$('advSfaSub').textContent=round(adv.sfa,1)+' g SFA · '+round(adv.pufa,2)+' g PUFA';
-const sfaPos=Math.max(4,Math.min(98,(sfaRatio/12)*100));
+const sfaPos=Math.min(100,Math.max(0,(sfaRatio/12)*100));
 const sfaMark=$('advSfaMark');
 sfaMark.style.left=sfaPos+'%';
-sfaMark.className='rmark'+(sfaRatio<4?' warn':(sfaRatio<6?' mid':''));
+sfaMark.className='rmark'+(sfaRatio>=6?'':(sfaRatio>=3.5?' mid':' warn'));
 const sfaBadge=$('advSfaBadge');
-if(sfaRatio>=8){sfaBadge.textContent='Ideal (≥ 8:1)';sfaBadge.className='pct-badge pct-green';}
-else if(sfaRatio>=6){sfaBadge.textContent='Good (≥ 6:1)';sfaBadge.className='pct-badge pct-turq';}
-else if(sfaRatio>=4){sfaBadge.textContent='Moderate (< 6:1)';sfaBadge.className='pct-badge pct-yellow';}
-else{sfaBadge.textContent='Low saturation';sfaBadge.className='pct-badge pct-red';}
-$('advSfaNote').innerHTML=sfaRatio<6
-?'<strong>Tip:</strong> Favor coconut oil, butter &amp; dairy fat over olive oil, poultry or eggs to lift SFA:PUFA ≥ 6 : 1.'
-:'Target <strong>≥ 6 : 1</strong> (ideal ≥ 8 : 1). Saturated fats protect tissues against lipid peroxidation.';
+if(sfaRatio>=8){sfaBadge.className='pct-badge pct-green';sfaBadge.textContent='Highly saturated';}
+else if(sfaRatio>=6){sfaBadge.className='pct-badge pct-green';sfaBadge.textContent='On target';}
+else if(sfaRatio>=3.5){sfaBadge.className='pct-badge pct-yellow';sfaBadge.textContent='Moderate';}
+else{sfaBadge.className='pct-badge pct-red';sfaBadge.textContent='High PUFA share';}
+}else if(adv.sfa>0){
+$('advSfaVal').textContent='> 20 : 1';$('advSfaMark').style.left='100%';$('advSfaMark').className='rmark';$('advSfaBadge').className='pct-badge pct-green';$('advSfaBadge').textContent='Ultra-low PUFA';
 }else{
-$('advSfaVal').textContent=adv.sfa>0?'∞ : 1':'—';
-$('advSfaSub').textContent=round(adv.sfa,1)+' g SFA · '+round(adv.pufa,2)+' g PUFA';
-$('advSfaBadge').textContent=adv.sfa>0?'Pure SFA':'No fat';
-$('advSfaBadge').className='pct-badge'+(adv.sfa>0?' pct-green':'');
-$('advSfaMark').style.left=adv.sfa>0?'92%':'0%';
-$('advSfaMark').className='rmark';
-$('advSfaNote').innerHTML='Target <strong>≥ 6 : 1</strong> (ideal ≥ 8 : 1). Coconut oil, butter &amp; dairy fats protect tissues against lipid peroxidation.';
+$('advSfaVal').textContent='—';$('advSfaMark').style.left='0%';$('advSfaMark').className='rmark';$('advSfaBadge').className='pct-badge';$('advSfaBadge').textContent='—';
 }
 
-// 4. Iron & Preformed Vitamin A Guardrails
-const feToday=mToday.fe||0,vaToday=mToday.va||0;
-const fe30=avg30.days?(avg30.micros.fe||0):feToday;
-const va30=avg30.days?(avg30.micros.va||0):vaToday;
-const feCeiling=15; // Peat conservative upper guardrail for men / post-menopausal women
-$('advFeVal').textContent=round(feToday,1)+' mg Fe';
-$('advFeSub').textContent='30d avg '+round(fe30,1)+' mg · Vit A '+round(vaToday)+' mcg (30d: '+round(va30)+')';
-$('advFeBar').style.width=Math.min(100,(fe30/20)*100)+'%';
+// 4. Iron & Vitamin A Guardrails (30-day average + today)
+const sumHistFe=hist.reduce((a,d)=>a+(d.micros&&typeof d.micros.fe==='number'?d.micros.fe:0),0);
+const sumHistVa=hist.reduce((a,d)=>a+(d.micros&&typeof d.micros.va==='number'?d.micros.va:0),0);
+const avgFe=avgDays>0?(sumHistFe+(todayHasIntake?(m.fe||0):0))/avgDays:0;
+const avgVa=avgDays>0?(sumHistVa+(todayHasIntake?(m.va||0):0))/avgDays:0;
+$('advFeSub').textContent='30d avg: Iron '+round(avgFe,1)+' mg · Vit A '+round(avgVa)+' mcg'+(adv.liverG>0?' · Liver '+round(adv.liverG)+' g today':'');
+if(avgDays>0){
+$('advFeVal').textContent=round(avgFe,1)+' mg Fe / day';
+const feBar=$('advFeBar');
+feBar.style.width=Math.min(100,(avgFe/18)*100)+'%';
 const feBadge=$('advFeBadge');
-if(fe30>18||feToday>22){
-feBadge.textContent='High iron';feBadge.className='pct-badge pct-red';
-$('advFeBar').style.background='var(--warn)';
-$('advFeNote').innerHTML='<strong>Guardrail alert:</strong> Iron exceeds 18 mg. Pair iron-rich meats with coffee/tea and limit liver to ≤ 100 g/week.';
-}else if(fe30>feCeiling||adv.liverG>120){
-feBadge.textContent='Watch upper limit';feBadge.className='pct-badge pct-yellow';
-$('advFeBar').style.background='var(--accent)';
-$('advFeNote').innerHTML='Approaching Peat\'s <strong>15 mg/day</strong> iron ceiling'+(adv.liverG>120?' (or >120 g liver today — keep liver to a weekly cadence).':'. Coffee with meat reduces non-heme/heme absorption.');
+const highVa=avgVa>3000;
+if(avgFe<=12&&!highVa){feBadge.className='pct-badge pct-green';feBadge.textContent='Safe ceiling';feBar.style.background='var(--accent2)';}
+else if(avgFe<=15&&!highVa){feBadge.className='pct-badge pct-yellow';feBadge.textContent='Near 15 mg cap';feBar.style.background='var(--accent)';}
+else{feBadge.className='pct-badge pct-red';feBadge.textContent=highVa?'High Vit A / Fe':'Over 15 mg Fe';feBar.style.background='var(--warn)';}
 }else{
-feBadge.textContent='Within guardrail';feBadge.className='pct-badge pct-green';
-$('advFeBar').style.background='var(--accent2)';
-$('advFeNote').innerHTML='Keep 30d iron avg <strong>≤ 15 mg/day</strong> and beef liver to ≤ 1×/week (~100 g) to avoid tissue iron/Vit A excess.';
+$('advFeVal').textContent='—';$('advFeBar').style.width='0%';$('advFeBadge').className='pct-badge';$('advFeBadge').textContent='—';
 }
 
-// 6a. Simple Sugars vs. Starch Split
+// 5. Simple Sugars vs. Starch Split
+$('advSugSub').textContent=round(adv.sugarCarb,1)+' g sugars · '+round(adv.starchCarb,1)+' g starch/veg';
 if(adv.totCarb>0){
 const sugPct=(adv.sugarCarb/adv.totCarb)*100;
-const starchPct=Math.max(0,100-sugPct);
-$('advSugVal').textContent=round(sugPct)+'% sugar · '+round(starchPct)+'% starch';
-$('advSugSub').textContent=round(adv.sugarCarb,1)+' g simple sugars · '+round(adv.starchCarb,1)+' g starch/veg';
+const starchPct=100-sugPct;
+$('advSugVal').textContent=round(sugPct)+'% sugar / '+round(starchPct)+'% starch';
 $('advSugBar').style.width=sugPct+'%';
 $('advStarchBar').style.width=starchPct+'%';
 const sugBadge=$('advSugBadge');
-if(sugPct>=65){sugBadge.textContent='Sugar-led (≥65%)';sugBadge.className='pct-badge pct-green';}
-else if(sugPct>=45){sugBadge.textContent='Balanced split';sugBadge.className='pct-badge pct-yellow';}
-else{sugBadge.textContent='Starch-heavy';sugBadge.className='pct-badge pct-red';}
-$('advSugNote').innerHTML=sugPct<50
-?'<strong>Tip:</strong> Swap part of rice/bread/potato for ripe fruit, orange juice, honey or milk to support liver glycogen &amp; T3.'
-:'Peat favors <strong>≥ 65–75% simple sugars</strong> (fruit, juice, milk, honey) over heavy starch to support thyroid conversion.';
+if(sugPct>=65){sugBadge.className='pct-badge pct-green';sugBadge.textContent='Sugar-led';}
+else if(sugPct>=45){sugBadge.className='pct-badge pct-yellow';sugBadge.textContent='Balanced';}
+else{sugBadge.className='pct-badge pct-red';sugBadge.textContent='Starch-heavy';}
 }else{
-$('advSugVal').textContent='—';
-$('advSugSub').textContent='0 g sugars · 0 g starch';
-$('advSugBadge').textContent='No carbs';$('advSugBadge').className='pct-badge';
-$('advSugBar').style.width='0%';$('advStarchBar').style.width='0%';
-$('advSugNote').innerHTML='Peat favors <strong>≥ 65–75% simple sugars</strong> (fruit, juice, milk, honey) over heavy starch to support liver glycogen &amp; T3.';
+$('advSugVal').textContent='—';$('advSugBar').style.width='0%';$('advStarchBar').style.width='0%';$('advSugBadge').className='pct-badge';$('advSugBadge').textContent='—';
 }
 
-// 6b. Gut / Endotoxin Hygiene Check
+// 6. Gut / Endotoxin Hygiene
 const gutCount=adv.gutHits.size;
-const gutBadge=$('advGutBadge');
-if(gutCount>0){
-gutBadge.textContent='Active ('+gutCount+'/3)';gutBadge.className='pct-badge pct-green';
-const labels=[];
-if(adv.gutHits.has('carrotsalad'))labels.push('Raw carrot salad');
-if(adv.gutHits.has('mushroom'))labels.push('Cooked mushrooms');
-if(adv.gutHits.has('bamboo'))labels.push('Bamboo shoots');
-$('advGutVal').textContent='Logged: '+labels.join(' + ');
-}else{
-gutBadge.textContent='None today';gutBadge.className='pct-badge pct-yellow';
-$('advGutVal').textContent='Not logged yet';
-}
-[...$('advGutPills').children].forEach(el=>{
-el.classList.toggle('hit',adv.gutHits.has(el.dataset.gut));
+[...$('advGutPills').children].forEach(p=>{
+p.classList.toggle('hit',adv.gutHits.has(p.dataset.gut));
 });
+const gutBadge=$('advGutBadge');
+if(gutCount>=1){
+const labels=[];
+if(adv.gutHits.has('carrotsalad'))labels.push('Carrot salad');
+if(adv.gutHits.has('mushroom'))labels.push('Mushrooms');
+if(adv.gutHits.has('bamboo'))labels.push('Bamboo shoots');
+$('advGutVal').textContent=labels.join(' + ');
+gutBadge.className='pct-badge pct-green';
+gutBadge.textContent=gutCount+' active';
+}else{
+$('advGutVal').textContent='None logged today';
+gutBadge.className='pct-badge pct-yellow';
+gutBadge.textContent='Pending';
+}
 
-/* Render Row 2 Micronutrients Grid:
-   - Top-right badge & main figure: 30-day trailing average % of target (red <50%, yellow 50-89%, green 90-130%, turquoise >130%)
-   - Bottom progress bar & secondary line: Today's daily intake % of target */
 const isFem=S.gender==='female';
-$('microGrid').innerHTML=MICRO_DEFS.map(m=>{
-const rda=(isFem&&m.rdaF)?m.rdaF:m.rda;
-const cur=mToday[m.k]||0;
-const avg=avg30.days?(avg30.micros[m.k]||0):0;
-const todayPct=rda>0?round(cur/rda*100):0;
-const avgPct=rda>0?round(avg/rda*100):0;
-const barWidth=rda>0?Math.min(100,cur/rda*100):0;
-const barCls=cur<rda*0.5?' low':(m.k==='na'&&cur>2300?' high':(todayPct>130?' turq':''));
-const toneCls=pctToneClass(avgPct);
-return '<div class="mic" data-mk="'+m.k+'" role="button" tabindex="0" title="Click to see percentage breakdown by food for '+m.n+'">'+
-'<div class="mh"><span>'+m.n+'</span><span class="tpct '+toneCls+'" title="30-day trailing average percentage of daily target">30d avg: '+avgPct+'%</span></div>'+
-'<div class="mv">'+round(avg,m.d)+' <span class="ms">/ '+rda+' '+m.u+' (30d avg)</span></div>'+
-'<div class="ms">Today: <strong>'+round(cur,m.d)+' '+m.u+'</strong> ('+todayPct+'%)</div>'+
-'<div class="mbar'+barCls+'" title="Today\'s daily intake: '+todayPct+'% of daily target"><i style="width:'+barWidth+'%"></i></div>'+
-'</div>';}).join('');
-
+$('microGrid').innerHTML=MICRO_DEFS.map(def=>{
+const todayVal=m[def.k]||0;
+const sumHistM=hist.reduce((a,d)=>a+(d.micros&&typeof d.micros[def.k]==='number'?d.micros[def.k]:0),0);
+const avgVal=avgDays>0?(sumHistM+(todayHasIntake?todayVal:0))/avgDays:0;
+const rda=(isFem&&def.rdaF)?def.rdaF:def.rda;
+const todayP=rda>0?round(todayVal/rda*100):0;
+const avgP=rda>0?round(avgVal/rda*100):0;
+const avgCls=avgDays>0?colorClassForPct(avgVal,rda):'pct-yellow';
+const avgBadgeTxt=avgDays>0?(avgP+'%'):'—';
+let barCls='mbar';
+if(todayP>120)barCls='mbar turq';
+else if(def.k==='na'&&todayP>115)barCls='mbar high';
+else if(todayP<70)barCls='mbar low';
+const mainDisp=avgDays>0?(round(avgVal,def.d)+' '+def.u):'—';
+return '<div class="mic" data-mk="'+def.k+'" role="button" tabindex="0" title="Click to view today\'s food % breakdown for '+def.n+' · 30d avg: '+round(avgVal,def.d)+' '+def.u+' ('+avgP+'%) · Today: '+round(todayVal,def.d)+' '+def.u+' ('+todayP+'%)">'+
+'<div class="mh"><span>'+def.n+'</span><span class="tpct '+avgCls+'" title="30-day trailing average % of target">'+avgBadgeTxt+'</span></div>'+
+'<div class="mv">'+mainDisp+'</div>'+
+'<div class="ms">30d avg · Today: '+round(todayVal,def.d)+' / '+rda+' '+def.u+' ('+todayP+'%)</div>'+
+'<div class="'+barCls+'"><i style="width:'+Math.min(100,todayP)+'%"></i></div></div>';
+}).join('');
+refreshSelCount();
 autosave();}
 
-/* ---------- master render & startup ---------- */
-function renderAll(){
-renderMeals();
-renderLibrary();
-renderDrinks();
-fillBuilder();
-renderRecipes();
-renderSaved();
-update();
+/* ---------- ROW 7 : save & restore ---------- */
+const KEY='peatPlannerPlans_v1',CUR='peatPlannerCurrent_v1';
+function store(){try{const ls=window.localStorage;if(!ls)return null;ls.setItem('_t','1');ls.removeItem('_t');return ls;}catch(e){return null;}}
+function snapshot(){
+return {age:S.age,gender:S.gender,height:S.height,weight:S.weight,act:S.act,goal:S.goal,
+excl:[...S.excl],sel:[...S.sel],topOrder:[...S.topOrder],openSlots:[...S.openSlots],sm:JSON.parse(JSON.stringify(S.sm)),
+history:JSON.parse(JSON.stringify(S.history||[])),lastResetDate:S.lastResetDate||todayKey(),
+recipes:S.recipes.map(r=>({name:r.name,kind:r.kind,slot:r.slot,
+items:r.items.map(it=>it.f.unit==='egg'?{id:it.f.id,n:it.n,ov:it.ov||null}:{id:it.f.id,g:it.g,ov:it.ov||null})}))};}
+function restore(d){
+if(!d||typeof d!=='object')return;
+S.age=d.age||null;S.gender=d.gender||'';S.height=d.height||null;S.weight=d.weight||null;
+S.act=d.act||null;S.goal=d.goal||null;
+$('age').value=S.age||'';$('gender').value=S.gender;$('height').value=S.height||'';$('weight').value=S.weight||'';
+S.excl=new Set(d.excl||[]);[...$('excl').children].forEach(c=>c.classList.toggle('on',S.excl.has(c.dataset.x)));
+[...$('act').children].forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.a)===S.act));
+$('actdesc').textContent=S.act?ACTDESC[String(S.act)]:'Pick the description that matches a typical week.';
+[...$('goal').children].forEach(b=>b.classList.toggle('on',b.dataset.g===S.goal));
+S.sel=new Set((d.sel||[]).filter(id=>FMAP[id]));
+S.topOrder=(d.topOrder||[]).filter(id=>FMAP[id]);
+S.openSlots=new Set((d.openSlots||[]).filter(s=>SLOTS.includes(s)));
+S.history=Array.isArray(d.history)?d.history.slice(-30):[];
+S.lastResetDate=d.lastResetDate||todayKey();
+if(d.sm)S.sm=Object.assign(S.sm,d.sm);
+S.recipes=(d.recipes||[]).map(r=>{
+const items=(r.items||[]).map(it=>{
+const f=FMAP[it.id];if(!f)return null;
+return makeItem(f,it.n?it.n*(f.eggG||50):it.g,it.ov||null);
+}).filter(Boolean);
+const rec={id:uid(),name:r.name||'Entry',kind:r.kind||'meal',slot:r.slot||null,items,tot:{},method:''};
+recalc(rec);return rec;}).filter(r=>r.items.length);
+checkAutoNewDay(false);
+renderAll();}
+function archiveCurrentDay(dateStr){
+const u=usedTotals();
+if(!(u.kcal>0||u.c>0||u.p>0||u.f>0))return false;
+const m=usedMicros();
+const entry={date:dateStr||S.lastResetDate||todayKey(),kcal:round(u.kcal),c:round(u.c,1),p:round(u.p,1),f:round(u.f,1),micros:{}};
+MICRO_DEFS.forEach(def=>{entry.micros[def.k]=round(m[def.k]||0,def.d);});
+if(!Array.isArray(S.history))S.history=[];
+S.history.push(entry);
+if(S.history.length>30)S.history=S.history.slice(-30);
+return true;
 }
+function checkAutoNewDay(shouldRender=true){
+const today=todayKey();
+if(!S.lastResetDate){S.lastResetDate=today;return;}
+if(S.lastResetDate!==today){
+const archived=archiveCurrentDay(S.lastResetDate);
+S.recipes=[];
+S.lastResetDate=today;
+if(shouldRender){renderRecipes();update();}
+if(archived)toast('New day detected — yesterday\'s totals were added to your 30-day average.');
+}
+}
+function startNewDay(){
+const u=usedTotals();
+const hasData=S.recipes.length>0&&(u.kcal>0||u.c>0||u.p>0||u.f>0);
+const commit=()=>{
+const archived=archiveCurrentDay(todayKey());
+S.recipes=[];
+S.lastResetDate=todayKey();
+renderRecipes();update();
+toast(archived?'Day logged to 30-day average & entries cleared.':'Entries cleared for your new day.');
+};
+if(hasData){
+askConfirm('Start a new day?',
+'Today\'s totals ('+round(u.kcal)+' kcal · C '+round(u.c,1)+' g · P '+round(u.p,1)+' g · F '+round(u.f,1)+' g) will be saved to your 30-day trailing average and Section 6 will be cleared.',
+['This keeps your trailing 30-day average up to date while giving you a clean slate for today.'],
+['Current 30d log: '+S.history.length+' day'+(S.history.length===1?'':'s'),'Today: '+round(u.kcal)+' kcal'],
+commit);
+}else{
+commit();
+}
+}
+$('newDayBtn').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();startNewDay();});
+function autosave(){const ls=store();if(ls){try{ls.setItem(CUR,JSON.stringify(snapshot()));}catch(e){}}}
+function readPlans(){const ls=store();if(!ls)return [];try{return JSON.parse(ls.getItem(KEY)||'[]');}catch(e){return [];}}
+function writePlans(a){const ls=store();if(!ls)return false;try{ls.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
+function renderSaved(){
+const ls=store(),box=$('savedList');
+$('saveState').textContent=ls?'':'Browser storage unavailable — use Export / Import below.';
+if(!ls){box.innerHTML='';return;}
+const a=readPlans();
+if(!a.length){box.innerHTML='<div class="hint">No saved plans in this browser yet.</div>';return;}
+box.innerHTML=a.map(p=>{
+const t=(p.data.recipes||[]).reduce((s,r)=>s+(r.items||[]).reduce((x,it)=>{
+const f=FMAP[it.id];if(!f)return x;
+const rateK=(it.ov&&typeof it.ov.kcal==='number')?it.ov.kcal:f.kcal;
+const g=it.n?it.n*(f.eggG||50):it.g;
+return x+rateK*g/100;},0),0);
+return '<div class="saveditem"><div><strong>'+p.name+'</strong><div class="meta">'+p.date+' · '+(p.data.recipes||[]).length+' entries · '+round(t)+' kcal</div></div>'+
+'<div style="display:flex;gap:6px"><button class="btn green sm" data-load="'+p.id+'">Load</button>'+
+'<button class="del" data-delp="'+p.id+'">Delete</button></div></div>';}).join('');}
+$('savePlan').onclick=()=>{
+const name=($('planName').value||'').trim()||('Plan '+new Date().toLocaleDateString());
+const a=readPlans();a.unshift({id:uid(),name,date:new Date().toLocaleString(),data:snapshot()});
+if(writePlans(a)){$('planName').value='';renderSaved();toast('Saved “'+name+'”.');}
+else toast('Could not write to browser storage — use Export instead.');};
+$('savedList').addEventListener('click',e=>{
+const ld=e.target.closest('[data-load]'),dl=e.target.closest('[data-delp]');
+if(ld){const p=readPlans().find(x=>x.id===ld.dataset.load);if(p){restore(p.data);toast('Loaded “'+p.name+'”.');}}
+if(dl){writePlans(readPlans().filter(x=>x.id!==dl.dataset.delp));renderSaved();}});
+$('exportPlan').onclick=()=>{
+const blob=new Blob([JSON.stringify({app:'PeatDailyPlanner',version:1,data:snapshot()},null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='peat-day-'+new Date().toISOString().slice(0,10)+'.json';
+a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').addEventListener('change',e=>{
+const f=e.target.files[0];if(!f)return;
+const r=new FileReader();r.onload=()=>{
+try{const j=JSON.parse(r.result);restore(j.data||j);toast('Plan imported.');}
+catch(err){toast('Could not read that file.');}};
+r.readAsText(f);e.target.value='';});
 
-(function init(){
+/* ---------- boot ---------- */
+function renderAll(){renderMeals();renderLibrary();renderDrinks();fillBuilder();renderRecipes();renderSaved();update();}
 loadLibraryStorage();
-let restored=false;
-try{
-const ls=store();
-if(ls){
-const autoRaw=ls.getItem(AUTO);
-if(autoRaw)restored=restore(JSON.parse(autoRaw));
-}
-}catch(e){}
-if(!restored){
-try{
-const cRaw=getCookie(COOKIE_KEY);
-if(cRaw){
-const prefs=JSON.parse(cRaw);
-if(prefs&&prefs.profile){
-restore({profile:prefs.profile,sel:prefs.sel||[],topOrder:prefs.topOrder||[],sm:prefs.sm,recipes:[]});
-restored=true;
-}
-}
-}catch(e){}
-}
-if(!restored)renderAll();
-})();
+renderAll();
+const ls0=store();
+if(ls0){try{const c=ls0.getItem(CUR);if(c)restore(JSON.parse(c));else{S.lastResetDate=todayKey();autosave();}}catch(e){}}
+else{S.lastResetDate=todayKey();}
+setInterval(()=>checkAutoNewDay(true),60000);
 </script>
 </body>
 </html>
