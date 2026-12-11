@@ -246,7 +246,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--muted)}
 <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f6d3ab"/><path d="M20 6a14 14 0 0 1 0 28z" fill="#d98324"/><circle cx="20" cy="20" r="4.5" fill="#fffdf9"/></svg>
 <div><h1>Peat-Style Daily Planner</h1>
 <div class="sub">Meal library · custom foods · drinks builder · editable portions · daily progress · save your day</div></div>
-<div class="verbadge" aria-label="Version and last updated date"><strong>v3.2</strong><span>Updated 2026-12-11</span></div>
+<div class="verbadge" aria-label="Version and last updated date"><strong>v3.3</strong><span>Updated 2026-12-11</span></div>
 </header>
 
 <!-- ROW 1 (Body metrics, lifestyle, goal & daily macro targets) -->
@@ -2528,38 +2528,169 @@ refreshSelCount();
 autosave();}
 
 /* ---------- ROW 7 : save & restore ---------- */
-const KEY='peatPlannerPlans_v1',CUR='peatPlannerCurrent_v1';
-function store(){try{const ls=window.localStorage;if(!ls)return null;ls.setItem('_t','1');ls.removeItem('_t');return ls;}catch(e){return null;}}
+const KEY='peatPlannerPlans_v1',CUR='peatPlannerCurrent_v1',AUTO='peatPlannerAutosave_v6',DAY_KEY='peatPlannerDayState_v1',DAY_COOKIE='peatPlannerDayCookie_v1';
+let isBooting=true;
+let autosaveTimer=null;
+
+function store(){
+try{
+const ls=window.localStorage;
+if(!ls)return null;
+ls.setItem('_t','1');
+ls.removeItem('_t');
+return ls;
+}catch(e){return null;}
+}
+
+function writeDayCookie(dayObj){
+try{
+if(typeof document==='undefined')return;
+const raw=JSON.stringify(dayObj);
+if(!raw||raw.length>3400)return;
+const maxAge=60*60*24*35;
+document.cookie=DAY_COOKIE+'='+encodeURIComponent(raw)+'; max-age='+maxAge+'; path=/; SameSite=Lax';
+}catch(e){}
+}
+
+function readDayCookie(){
+try{
+if(typeof document==='undefined'||!document.cookie)return null;
+const prefix=DAY_COOKIE+'=';
+const parts=document.cookie.split(';');
+for(let i=0;i<parts.length;i++){
+const c=parts[i].trim();
+if(c.indexOf(prefix)===0){
+const decoded=decodeURIComponent(c.slice(prefix.length));
+const parsed=JSON.parse(decoded);
+if(parsed&&typeof parsed==='object')return parsed;
+}
+}
+}catch(e){}
+return null;
+}
+
+function serializeRecipes(){
+return S.recipes.map(r=>({
+name:r.name,
+kind:r.kind,
+slot:r.slot,
+items:r.items.map(it=>{
+const fId=it.f&&it.f.id?it.f.id:'';
+if(!fId)return null;
+return it.f.unit==='egg'
+?{id:fId,n:it.n,ov:it.ov?Object.assign({},it.ov):null}
+:{id:fId,g:it.g,ov:it.ov?Object.assign({},it.ov):null};
+}).filter(Boolean)
+}));
+}
+
+function dayStatePayload(){
+return {
+lastResetDate:S.lastResetDate||todayKey(),
+history:Array.isArray(S.history)?S.history.slice(-30):[],
+recipes:serializeRecipes()
+};
+}
+
 function snapshot(){
-return {age:S.age,gender:S.gender,height:S.height,weight:S.weight,act:S.act,goal:S.goal,
-excl:[...S.excl],sel:[...S.sel],topOrder:[...S.topOrder],openSlots:[...S.openSlots],sm:JSON.parse(JSON.stringify(S.sm)),
-history:JSON.parse(JSON.stringify(S.history||[])),lastResetDate:S.lastResetDate||todayKey(),
-recipes:S.recipes.map(r=>({name:r.name,kind:r.kind,slot:r.slot,
-items:r.items.map(it=>it.f.unit==='egg'?{id:it.f.id,n:it.n,ov:it.ov||null}:{id:it.f.id,g:it.g,ov:it.ov||null})}))};}
-function restore(d){
-if(!d||typeof d!=='object')return;
-S.age=d.age||null;S.gender=d.gender||'';S.height=d.height||null;S.weight=d.weight||null;
-S.act=d.act||null;S.goal=d.goal||null;
-$('age').value=S.age||'';$('gender').value=S.gender;$('height').value=S.height||'';$('weight').value=S.weight||'';
-S.excl=new Set(d.excl||[]);[...$('excl').children].forEach(c=>c.classList.toggle('on',S.excl.has(c.dataset.x)));
-[...$('act').children].forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.a)===S.act));
-$('actdesc').textContent=S.act?ACTDESC[String(S.act)]:'Pick the description that matches a typical week.';
-[...$('goal').children].forEach(b=>b.classList.toggle('on',b.dataset.g===S.goal));
-S.sel=new Set((d.sel||[]).filter(id=>FMAP[id]));
-S.topOrder=(d.topOrder||[]).filter(id=>FMAP[id]);
-S.openSlots=new Set((d.openSlots||[]).filter(s=>SLOTS.includes(s)));
-S.history=Array.isArray(d.history)?d.history.slice(-30):[];
-S.lastResetDate=d.lastResetDate||todayKey();
-if(d.sm)S.sm=Object.assign(S.sm,d.sm);
-S.recipes=(d.recipes||[]).map(r=>{
+return {
+age:S.age,gender:S.gender,height:S.height,weight:S.weight,act:S.act,goal:S.goal,
+excl:[...S.excl],sel:[...S.sel],topOrder:[...S.topOrder],openSlots:[...S.openSlots],
+sm:JSON.parse(JSON.stringify(S.sm)),
+history:Array.isArray(S.history)?JSON.parse(JSON.stringify(S.history.slice(-30))):[],
+lastResetDate:S.lastResetDate||todayKey(),
+recipes:serializeRecipes()
+};
+}
+
+function parseRecipesFromRaw(rawRecipes){
+if(!Array.isArray(rawRecipes))return [];
+return rawRecipes.map(r=>{
+if(!r||typeof r!=='object')return null;
 const items=(r.items||[]).map(it=>{
-const f=FMAP[it.id];if(!f)return null;
-return makeItem(f,it.n?it.n*(f.eggG||50):it.g,it.ov||null);
+if(!it||typeof it!=='object')return null;
+const f=FMAP[it.id];
+if(!f)return null;
+const netVal=it.n?it.n*(f.eggG||50):it.g;
+return makeItem(f,netVal,it.ov||null);
 }).filter(Boolean);
 const rec={id:uid(),name:r.name||'Entry',kind:r.kind||'meal',slot:r.slot||null,items,tot:{},method:''};
-recalc(rec);return rec;}).filter(r=>r.items.length);
+recalc(rec);
+return rec;
+}).filter(r=>r&&r.items.length);
+}
+
+function restore(p){
+if(!p||typeof p!=='object')return;
+// Support both flat snapshots and nested { profile, library, day, ... } payloads
+const src=p.data&&typeof p.data==='object'?p.data:p;
+const prof=src.profile&&typeof src.profile==='object'?src.profile:src;
+
+// Ensure custom/overridden library items are loaded before resolving recipe food IDs
+if(src.library&&typeof src.library==='object'){
+let libChanged=false;
+if(src.library.overrides&&typeof src.library.overrides==='object'){
+foodOverrides=Object.assign({},foodOverrides,src.library.overrides);
+libChanged=true;
+}
+if(Array.isArray(src.library.custom)&&src.library.custom.length){
+const existingIds=new Set(customFoods.map(x=>x.id));
+src.library.custom.forEach(cf=>{
+if(cf&&cf.id&&!existingIds.has(cf.id)){
+customFoods.push(cf);
+existingIds.add(cf.id);
+libChanged=true;
+}
+});
+}
+if(libChanged){
+saveLibraryStorage();
+applyLibraryState();
+}
+}
+
+S.age=('age' in prof)?(prof.age||null):(S.age||null);
+S.gender=('gender' in prof)?(prof.gender||''):(S.gender||'');
+S.height=('height' in prof)?(prof.height||null):(S.height||null);
+S.weight=('weight' in prof)?(prof.weight||null):(S.weight||null);
+S.act=('act' in prof)?(prof.act||null):(S.act||null);
+S.goal=('goal' in prof)?(prof.goal||null):(S.goal||null);
+
+$('age').value=S.age||'';
+$('gender').value=S.gender;
+$('height').value=S.height||'';
+$('weight').value=S.weight||'';
+if(Array.isArray(src.excl)){
+S.excl=new Set(src.excl);
+[...$('excl').children].forEach(c=>c.classList.toggle('on',S.excl.has(c.dataset.x)));
+}
+[...$('act').children].forEach(b=>b.classList.toggle('on',S.act!==null&&parseFloat(b.dataset.a)===S.act));
+$('actdesc').textContent=S.act?ACTDESC[String(S.act)]:'Pick the description that matches a typical week.';
+[...$('goal').children].forEach(b=>b.classList.toggle('on',b.dataset.g===S.goal));
+
+if(Array.isArray(src.sel))S.sel=new Set(src.sel.filter(id=>FMAP[id]));
+if(Array.isArray(src.topOrder))S.topOrder=src.topOrder.filter(id=>FMAP[id]);
+if(Array.isArray(src.openSlots))S.openSlots=new Set(src.openSlots.filter(s=>SLOTS.includes(s)));
+if(src.sm&&typeof src.sm==='object')S.sm=Object.assign(S.sm,src.sm);
+
+// Always restore history, lastResetDate, and recipes even if profile is incomplete
+const daySrc=src.day&&typeof src.day==='object'?src.day:src;
+if(Array.isArray(daySrc.history)){
+S.history=daySrc.history.slice(-30);
+}
+if(typeof daySrc.lastResetDate==='string'&&daySrc.lastResetDate){
+S.lastResetDate=daySrc.lastResetDate;
+}else if(!S.lastResetDate){
+S.lastResetDate=todayKey();
+}
+if(Array.isArray(daySrc.recipes)){
+S.recipes=parseRecipesFromRaw(daySrc.recipes);
+}
+
 checkAutoNewDay(false);
-renderAll();}
+renderAll();
+}
+
 function archiveCurrentDay(dateStr){
 const u=usedTotals();
 if(!(u.kcal>0||u.c>0||u.p>0||u.f>0))return false;
@@ -2571,6 +2702,7 @@ S.history.push(entry);
 if(S.history.length>30)S.history=S.history.slice(-30);
 return true;
 }
+
 function checkAutoNewDay(shouldRender=true){
 const today=todayKey();
 if(!S.lastResetDate){S.lastResetDate=today;return;}
@@ -2582,6 +2714,7 @@ if(shouldRender){renderRecipes();update();}
 if(archived)toast('New day detected — yesterday\'s totals were added to your 30-day average.');
 }
 }
+
 function startNewDay(){
 const u=usedTotals();
 const hasData=S.recipes.length>0&&(u.kcal>0||u.c>0||u.p>0||u.f>0);
@@ -2603,7 +2736,34 @@ commit();
 }
 }
 $('newDayBtn').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();startNewDay();});
-function autosave(){const ls=store();if(ls){try{ls.setItem(CUR,JSON.stringify(snapshot()));}catch(e){}}}
+
+function flushPersistence(){
+const snap=snapshot();
+const dayPay=dayStatePayload();
+writeDayCookie(dayPay);
+const ls=store();
+if(ls){
+try{
+const rawSnap=JSON.stringify(snap);
+ls.setItem(CUR,rawSnap);
+ls.setItem(AUTO,rawSnap);
+ls.setItem(DAY_KEY,JSON.stringify(dayPay));
+}catch(e){}
+}
+}
+
+function autosave(immediate=false){
+if(isBooting)return;
+if(immediate){
+if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=null;}
+flushPersistence();
+return;
+}
+flushPersistence();
+if(autosaveTimer)clearTimeout(autosaveTimer);
+autosaveTimer=setTimeout(flushPersistence,400);
+}
+
 function readPlans(){const ls=store();if(!ls)return [];try{return JSON.parse(ls.getItem(KEY)||'[]');}catch(e){return [];}}
 function writePlans(a){const ls=store();if(!ls)return false;try{ls.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
 function renderSaved(){
@@ -2613,12 +2773,13 @@ if(!ls){box.innerHTML='';return;}
 const a=readPlans();
 if(!a.length){box.innerHTML='<div class="hint">No saved plans in this browser yet.</div>';return;}
 box.innerHTML=a.map(p=>{
-const t=(p.data.recipes||[]).reduce((s,r)=>s+(r.items||[]).reduce((x,it)=>{
+const pData=(p&&p.data&&typeof p.data==='object')?p.data:{};
+const t=(pData.recipes||[]).reduce((s,r)=>s+(r.items||[]).reduce((x,it)=>{
 const f=FMAP[it.id];if(!f)return x;
 const rateK=(it.ov&&typeof it.ov.kcal==='number')?it.ov.kcal:f.kcal;
 const g=it.n?it.n*(f.eggG||50):it.g;
 return x+rateK*g/100;},0),0);
-return '<div class="saveditem"><div><strong>'+p.name+'</strong><div class="meta">'+p.date+' · '+(p.data.recipes||[]).length+' entries · '+round(t)+' kcal</div></div>'+
+return '<div class="saveditem"><div><strong>'+p.name+'</strong><div class="meta">'+p.date+' · '+(pData.recipes||[]).length+' entries · '+round(t)+' kcal</div></div>'+
 '<div style="display:flex;gap:6px"><button class="btn green sm" data-load="'+p.id+'">Load</button>'+
 '<button class="del" data-delp="'+p.id+'">Delete</button></div></div>';}).join('');}
 $('savePlan').onclick=()=>{
@@ -2628,7 +2789,7 @@ if(writePlans(a)){$('planName').value='';renderSaved();toast('Saved “'+name+'�
 else toast('Could not write to browser storage — use Export instead.');};
 $('savedList').addEventListener('click',e=>{
 const ld=e.target.closest('[data-load]'),dl=e.target.closest('[data-delp]');
-if(ld){const p=readPlans().find(x=>x.id===ld.dataset.load);if(p){restore(p.data);toast('Loaded “'+p.name+'”.');}}
+if(ld){const p=readPlans().find(x=>x.id===ld.dataset.load);if(p){restore(p.data);autosave(true);toast('Loaded “'+p.name+'”.');}}
 if(dl){writePlans(readPlans().filter(x=>x.id!==dl.dataset.delp));renderSaved();}});
 $('exportPlan').onclick=()=>{
 const blob=new Blob([JSON.stringify({app:'PeatDailyPlanner',version:1,data:snapshot()},null,2)],{type:'application/json'});
@@ -2638,17 +2799,85 @@ $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').addEventListener('change',e=>{
 const f=e.target.files[0];if(!f)return;
 const r=new FileReader();r.onload=()=>{
-try{const j=JSON.parse(r.result);restore(j.data||j);toast('Plan imported.');}
+try{const j=JSON.parse(r.result);restore(j.data||j);autosave(true);toast('Plan imported.');}
 catch(err){toast('Could not read that file.');}};
 r.readAsText(f);e.target.value='';});
 
 /* ---------- boot ---------- */
 function renderAll(){renderMeals();renderLibrary();renderDrinks();fillBuilder();renderRecipes();renderSaved();update();}
+
+function init(){
+isBooting=true;
 loadLibraryStorage();
 renderAll();
+
 const ls0=store();
-if(ls0){try{const c=ls0.getItem(CUR);if(c)restore(JSON.parse(c));else{S.lastResetDate=todayKey();autosave();}}catch(e){}}
-else{S.lastResetDate=todayKey();}
+let restoredFromStorage=false;
+const keysToTry=[CUR,AUTO];
+if(ls0){
+for(let i=0;i<keysToTry.length;i++){
+try{
+const raw=ls0.getItem(keysToTry[i]);
+if(raw){
+const parsed=JSON.parse(raw);
+if(parsed&&typeof parsed==='object'){
+restore(parsed);
+restoredFromStorage=true;
+break;
+}
+}
+}catch(e){}
+}
+// Recover dedicated day state (recipes, history, lastResetDate) if missing or empty
+try{
+const rawDay=ls0.getItem(DAY_KEY);
+if(rawDay){
+const dayParsed=JSON.parse(rawDay);
+if(dayParsed&&typeof dayParsed==='object'){
+if(Array.isArray(dayParsed.history)&&dayParsed.history.length>S.history.length){
+S.history=dayParsed.history.slice(-30);
+}
+if(typeof dayParsed.lastResetDate==='string'&&dayParsed.lastResetDate){
+S.lastResetDate=dayParsed.lastResetDate;
+}
+if(Array.isArray(dayParsed.recipes)&&dayParsed.recipes.length&&!S.recipes.length){
+S.recipes=parseRecipesFromRaw(dayParsed.recipes);
+}
+}
+}
+}catch(e){}
+}
+
+// Cookie fallback if localStorage was empty or unavailable
+const cookieDay=readDayCookie();
+if(cookieDay){
+if(Array.isArray(cookieDay.history)&&cookieDay.history.length>S.history.length){
+S.history=cookieDay.history.slice(-30);
+}
+if(typeof cookieDay.lastResetDate==='string'&&cookieDay.lastResetDate&&!S.lastResetDate){
+S.lastResetDate=cookieDay.lastResetDate;
+}
+if(Array.isArray(cookieDay.recipes)&&cookieDay.recipes.length&&!S.recipes.length){
+S.recipes=parseRecipesFromRaw(cookieDay.recipes);
+}
+}
+
+if(!S.lastResetDate)S.lastResetDate=todayKey();
+checkAutoNewDay(false);
+renderRecipes();
+update();
+
+isBooting=false;
+if(restoredFromStorage||S.recipes.length||S.history.length){
+autosave(true);
+}else{
+autosave(true);
+}
+}
+
+init();
+window.addEventListener('beforeunload',()=>autosave(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')autosave(true);});
 setInterval(()=>checkAutoNewDay(true),60000);
 </script>
 </body>
